@@ -61,17 +61,28 @@ step start_clean_besu start_chain
 docker_tools() { docker compose --profile tools -f network/docker-compose.generated.yml run --rm tools "$@"; }
 # Validation of old-vs-new bytecode and both missing timeout transitions.
 step liveness_probe docker_tools python review/termination_liveness_probe.py --output "$OUT/liveness/liveness_probe.json"
-if [[ "$MODE" == smoke ]]; then
- SPECS=("n10_r1_chain" "n10_r1_clean")
+if [[ "${CONTESTFL_PROFILE:-reference}" == recovery ]]; then
+  if [[ "$MODE" == smoke ]]; then
+   CASCADE_SEED=90800101
+   SPECS=("n10_r1_chain" "n10_r1_clean")
+  else
+   CASCADE_SEED=70800101
+   SPECS=("n25_r15_chain" "n100_r15_chain" "n500_r15_chain" "n100_r15_clean")
+  fi
 else
- SPECS=("n25_r5_chain" "n100_r10_chain" "n500_r5_chain" "n100_r5_clean")
+  CASCADE_SEED=20261112
+  if [[ "$MODE" == smoke ]]; then
+   SPECS=("n10_r1_chain" "n10_r1_clean")
+  else
+   SPECS=("n25_r5_chain" "n100_r10_chain" "n500_r5_chain" "n100_r5_clean")
+  fi
 fi
 for spec in "${SPECS[@]}"; do
  IFS=_ read -r n r workload <<<"$spec"
  clients="${n#n}";reps="${r#r}"
  step "compare_${spec}" docker_tools python review/compare_cascade_onchain.py \
    --clients "$clients" --rounds "$reps" --warmup 0 --workload "$workload" \
-   --update-dim "${FINAL_UPDATE_DIM:-4096}" --seed 20261112 \
+   --update-dim "${FINAL_UPDATE_DIM:-4096}" --seed "$CASCADE_SEED" \
    --challenge-blocks 11 --response-blocks 120 --retry-budget 3 \
    --output-dir "$OUT/cascade/$spec" --tag "${BASE_RUN_ID}_${spec}"
 done

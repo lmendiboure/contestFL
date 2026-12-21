@@ -28,7 +28,7 @@ step() {
   printf '%s\t%s\t%s\n' "$label" "$([[ $rc -eq 0 ]] && echo PASS || echo FAIL_$rc)" "$(date -u +%FT%TZ)" >> "$OUT/STAGE_STATUS.tsv"
   if [[ $rc -ne 0 ]]; then echo "FAILED $label; results retained: $OUT" >&2; exit "$rc"; fi
 }
-step offline_checks "$0" check
+step offline_checks bash "$0" check
 source scripts/common.sh
 ensure_env_file "$ROOT"
 for cmd in docker make python3; do require_command "$cmd"; done
@@ -43,7 +43,7 @@ if ! docker image inspect "$FLOWER_IMAGE" >/dev/null 2>&1; then
   step build_flower docker build -t "$FLOWER_IMAGE" -f Dockerfile.flower .
 fi
 mkdir -p ml/cache
-chmod a+rwx ml/cache
+
 cleanup() { make down >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 start_chain() {
@@ -55,15 +55,25 @@ start_chain() {
   make status VALIDATORS=4
   make deploy
 }
-if [[ "$MODE" == smoke ]]; then
-  SEEDS=(20261201); ROUNDS=2; FAULTS=2
+if [[ "${CONTESTFL_PROFILE:-reference}" == recovery ]]; then
+  first=1
+  if [[ "$MODE" == smoke ]]; then
+    SEEDS=(20990001); ROUNDS=2; FAULTS=2
+  else
+    SEEDS=(20300101 20300202 20300303 20300404 20300505); ROUNDS=20; FAULTS=6,13,19
+  fi
 else
-  SEEDS=(20261201 20261302 20261403 20261504 20261605); ROUNDS=20; FAULTS=6,13,19
+  first=0
+  if [[ "$MODE" == smoke ]]; then
+    SEEDS=(20261201); ROUNDS=2; FAULTS=2
+  else
+    SEEDS=(20261201 20261302 20261403 20261504 20261605); ROUNDS=20; FAULTS=6,13,19
+  fi
 fi
 # Alternate order per seed to reduce the systematic warm-host confound.
 for idx in "${!SEEDS[@]}"; do
   seed="${SEEDS[$idx]}"
-  if ((idx % 2 == 0)); then POLICIES=(contestfl eager_full)
+  if ((idx % 2 == first)); then POLICIES=(contestfl eager_full)
   else POLICIES=(eager_full contestfl); fi
   for policy in "${POLICIES[@]}"; do
     tag="s${seed}_${policy}"

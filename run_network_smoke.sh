@@ -31,7 +31,7 @@ mkdir -p "$RESULT_DIR/raw"
 
 cleanup() {
   if [[ "$ACTIVE_VALIDATORS" -gt 0 ]]; then
-    tools/netem.sh clear "$ACTIVE_VALIDATORS" >/dev/null 2>&1 || true
+    bash tools/netem.sh clear "$ACTIVE_VALIDATORS" >/dev/null 2>&1 || true
   fi
   make down >/dev/null 2>&1 || true
 }
@@ -57,12 +57,12 @@ start_network() {
 
 run_case() {
   local validators="$1" rtt="$2" scenarios="$3" tag="$4"
-  tools/netem.sh clear "$validators" >/dev/null
+  bash tools/netem.sh clear "$validators" >/dev/null
   if [[ "$rtt" -gt 0 ]]; then
-    tools/netem.sh apply "$validators" "$rtt" 0
+    bash tools/netem.sh apply "$validators" "$rtt" 0
   fi
   sleep 2
-  tools/netem.sh probe "$validators" "$rtt" "$RESULT_DIR/network_probe.csv" >/dev/null
+  bash tools/netem.sh probe "$validators" "$rtt" "$RESULT_DIR/network_probe.csv" >/dev/null
   make status VALIDATORS="$validators"
   make benchmark \
     VALIDATORS="$validators" CLIENTS="$NETWORK_CLIENTS" \
@@ -73,27 +73,43 @@ run_case() {
     UPDATE_DIM="${UPDATE_DIM:-1024}" SMT_DEPTH="${SMT_DEPTH:-32}" \
     FLOOD_COUNT=1 FLOOD_PARALLELISM=1 FLOOD_CHALLENGE_BLOCKS=12 \
     TAG="$tag" NETWORK_RTT_MS="$rtt"
-  tools/netem.sh clear "$validators" >/dev/null
+  bash tools/netem.sh clear "$validators" >/dev/null
 }
 
 make selftest
 
-# Four validators: nominal and the longest correction path.
-start_network 4
-tools/netem.sh preflight 4 "$NETWORK_RTT_MS"
-run_case 4 0 "nominal,correction_laundering" "rtt0_v4"
-run_case 4 "$NETWORK_RTT_MS" "nominal,correction_laundering" "rtt${NETWORK_RTT_MS}_v4"
-make down
-ACTIVE_VALIDATORS=0
+if [[ "${CONTESTFL_PROFILE:-reference}" == recovery ]]; then
+  for validators in 4 7; do
+    start_network "$validators"
+    bash tools/netem.sh preflight "$validators" 50
+    delays=(0 100 50 150)
+    if [[ "$validators" == 7 ]]; then delays=(150 50 100 0); fi
+    if [[ "$NETWORK_ROUNDS" == 1 ]]; then delays=(0 100); fi
+    for delay in "${delays[@]}"; do
+      NETWORK_CLIENTS=100
+      if [[ "$validators" == 4 && ( "$delay" == 0 || "$delay" == 100 ) ]]; then NETWORK_CLIENTS=100,500; fi
+      run_case "$validators" "$delay" "nominal,correction_laundering" "rtt${delay}_v${validators}"
+    done
+    make down
+    ACTIVE_VALIDATORS=0
+  done
+else
+  # Four validators: nominal and the longest correction path.
+  start_network 4
+  bash tools/netem.sh preflight 4 "$NETWORK_RTT_MS"
+  run_case 4 0 "nominal,correction_laundering" "rtt0_v4"
+  run_case 4 "$NETWORK_RTT_MS" "nominal,correction_laundering" "rtt${NETWORK_RTT_MS}_v4"
+  make down
+  ACTIVE_VALIDATORS=0
 
-# Seven validators: nominal path only, to avoid conflating committee and fault-path effects.
-start_network 7
-tools/netem.sh preflight 7 "$NETWORK_RTT_MS"
-run_case 7 0 "nominal" "rtt0_v7"
-run_case 7 "$NETWORK_RTT_MS" "nominal" "rtt${NETWORK_RTT_MS}_v7"
-make down
-ACTIVE_VALIDATORS=0
-
+  # Seven validators: nominal path only, to avoid conflating committee and fault-path effects.
+  start_network 7
+  bash tools/netem.sh preflight 7 "$NETWORK_RTT_MS"
+  run_case 7 0 "nominal" "rtt0_v7"
+  run_case 7 "$NETWORK_RTT_MS" "nominal" "rtt${NETWORK_RTT_MS}_v7"
+  make down
+  ACTIVE_VALIDATORS=0
+fi
 run_tools_python bench/analyze_network_smoke.py --run-dir "$RESULT_DIR"
 run_tools_python -c "import shutil; shutil.make_archive('$RESULT_DIR', 'zip', '$RESULT_DIR')"
 

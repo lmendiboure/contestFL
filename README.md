@@ -20,6 +20,8 @@ cp .env.example .env
 
 The smoke test verifies the workflow; it does not reproduce the full published sample sizes. For a complete reproduction, follow [the experiment guide](docs/experiments.md).
 
+The [extended recovery suite](docs/experiments.md#4-extended-recovery-and-network-experiments) compares recovery with full and cached restarts, measures full-level auditing costs, and runs network and Flower experiments. Start with `bash review/run_recovery_suite.sh check`.
+
 ## Where to look
 
 | Topic | Location |
