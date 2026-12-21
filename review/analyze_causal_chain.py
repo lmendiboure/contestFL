@@ -16,7 +16,7 @@ from collections import defaultdict
 from pathlib import Path
 
 BASE = "contestfl"
-POLICIES = {BASE, "abort_restart", "aggregate_reaudit"}
+POLICIES = {BASE, "abort_restart", "aggregate_reaudit", "cached_restart"}
 METRICS = ("gas_total", "wall_ms", "verification_cpu_ms", "tx_count")
 
 

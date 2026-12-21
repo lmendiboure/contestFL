@@ -84,6 +84,7 @@ def evidence_for(ctx: Context, stage: int, state: list[int], checkpoint: bytes):
 
 def run_case(w3: Web3, contracts: tuple, keys: dict[str, str], args: argparse.Namespace,
              rep: int, seed: int, first_id: int, policy: str, data: RoundData) -> dict[str, Any]:
+    restart = policy in ("abort_restart", "cached_restart")
     initial_states = [3] * args.clients
     correct_checkpoint = data.checkpoint(initial_states)
     contexts: list[Context] = []
@@ -103,7 +104,10 @@ def run_case(w3: Web3, contracts: tuple, keys: dict[str, str], args: argparse.Na
             states, checkpoint = candidate(initial_states, stage, data)
             if planned.prior_epoch != stage:
                 raise AssertionError("static causal plan changed unexpectedly")
-            if stage == 0 or policy == "abort_restart":
+            if stage > 0 and policy == "cached_restart":
+                from review.cached_restart import reopen
+                reopen(ctx, contexts[-2], states, checkpoint)
+            elif stage == 0 or restart:
                 # A new round resends the same underlying client updates.
                 ctx.open_contract_round(states, checkpoint)
             else:
@@ -112,7 +116,7 @@ def run_case(w3: Web3, contracts: tuple, keys: dict[str, str], args: argparse.Na
             status_before = ctx.contract.functions.getRoundStatus(ctx.round_id).call()
             if int(status_before[0]) != 2:  # ContestFL Phase.CHALLENGE
                 raise AssertionError(f"candidate not in CHALLENGE at stage {stage}")
-            if policy != "abort_restart" and int(status_before[1]) != stage:
+            if not restart and int(status_before[1]) != stage:
                 raise AssertionError("unexpected replacement epoch")
             if bytes(status_before[9]) != checkpoint:
                 raise AssertionError("published checkpoint mismatch")
@@ -143,7 +147,7 @@ def run_case(w3: Web3, contracts: tuple, keys: dict[str, str], args: argparse.Na
                                            evidence_hash=evidence.evidence_hash)
             ctx.record_adapter(challenge, evidence)
             verified_faults += 1
-            if policy == "abort_restart":
+            if restart:
                 ctx.abort(f"abort_after_causal_fault_{stage}")
                 if int(ctx.contract.functions.getRoundStatus(ctx.round_id).call()[0]) != 6:
                     raise AssertionError("restart policy failed to abort current round")
@@ -161,7 +165,9 @@ def run_case(w3: Web3, contracts: tuple, keys: dict[str, str], args: argparse.Na
                     if actual_version != state_version_expected:
                         raise AssertionError("decisionVersion not incremented")
         final_states, final_cp = candidate(initial_states, 3, data)
-        if policy == "abort_restart":
+        if policy == "cached_restart":
+            reopen(ctx, contexts[-2], final_states, final_cp)
+        elif restart:
             ctx.open_contract_round(final_states, final_cp)
         else:
             ctx.publish_replacement(final_states, final_cp)
@@ -174,7 +180,7 @@ def run_case(w3: Web3, contracts: tuple, keys: dict[str, str], args: argparse.Na
         final_ok = (final_phase == 5 and bytes(final_status[9]) == correct_checkpoint
                     and actual_state == 3 and int(final_status[4]) == 0
                     and (int(final_status[1]) == 3 and state_version == 3
-                         if policy != "abort_restart" else int(final_status[1]) == 0 and state_version == 1)
+                         if not restart else int(final_status[1]) == 0 and state_version == 1)
                     and verified_faults == 3)
         if not final_ok:
             raise AssertionError("final checkpoint/version/open-challenge invariant failed")
@@ -241,7 +247,7 @@ def main() -> int:
     p.add_argument("--allow-failures", action="store_true")
     args = p.parse_args()
     policies = [p.strip() for p in args.designs.split(",") if p.strip()]
-    if set(policies) - set(POLICIES) or len(set(policies)) != len(policies) or not policies:
+    if set(policies) - set(POLICIES) - {"cached_restart"} or len(set(policies)) != len(policies) or not policies:
         p.error(f"unique policies required among {POLICIES}")
     if args.clients < 2 or args.rounds < 1 or args.warmup < 0 or args.retry_budget < 3:
         p.error("clients>=2, rounds>=1, warmup>=0 and retry-budget>=3 required")
@@ -253,6 +259,9 @@ def main() -> int:
     contracts = load_contracts(w3)[:3]
     addresses = json.loads((ROOT / "network/secrets/addresses.json").read_text())
     keys = {name: private_key(name) for name in addresses}
+    if "cached_restart" in policies:
+        from review.cached_restart import deploy
+        cached = deploy(w3, keys, args.output_dir)
     measurements: list[dict[str, Any]] = []
     transactions: list[dict[str, Any]] = []
     adapter_records: list[dict[str, Any]] = []
@@ -267,7 +276,13 @@ def main() -> int:
         random.Random(seed).shuffle(order)
         for policy in order:
             serial += 1000  # reserve 4 distinct round IDs per policy
-            row = run_case(w3, contracts, keys, args, rep, seed, serial, policy, data)
+            arm = (cached, *contracts[1:]) if policy == "cached_restart" else contracts
+            row = run_case(w3, arm, keys, args, rep, seed, serial, policy, data)
+            if policy == "cached_restart" and row["correct_checkpoint_finalized"]:
+                if any(cached.functions.receiptSource(serial+i).call() != serial for i in range(1,4)):
+                    raise AssertionError("incorrect receipt reference")
+                if sum(t["phase"]=="submit" for t in row["_tx_receipts"]) != args.clients:
+                    raise AssertionError("incorrect cached submission count")
             print(json.dumps({k: row[k] for k in (
                 "repetition", "design", "correct_checkpoint_finalized", "verified_fault_count",
                 "wall_ms", "gas_total", "error")}), flush=True)
@@ -292,6 +307,7 @@ def main() -> int:
         "scope": [
             "three adversarial revisions across same logical round, vs three full restarts",
             "aggregate_reaudit shares the same on-chain path as ContestFL; extra aggregate verification is off-chain",
+            "cached_restart reuses the initial receipt set and republishes decisions on fresh rounds",
             "compressed decisionState contract; does not prove arbitrary dynamic DAG support",
             "restart sees staged faults on each reposting; no claim about faults that eager prevents",
             "the v3 Eager experiment is reported separately, not falsely paired to later-stage faults",
