@@ -36,3 +36,38 @@ class Recovery(unittest.TestCase):
             (folder/'b.json').symlink_to(folder/'network.key')
             with zipfile.ZipFile(collect(root,name)) as z:
                 self.assertEqual({Path(p).name for p in z.namelist()},{'a.csv','status.txt','CONTENTS.json'})
+
+    def test_one_fault_reopens_directly_at_finalization(self):
+        import runpy
+        import sys
+        from unittest.mock import patch
+        # Run the actual policy loop with a simulated ledger and no RPC.
+        with patch.dict(sys.modules, {'web3': Mock(), 'bench.run_scenarios': Mock()}):
+            run_case = runpy.run_path(str(Path(__file__).resolve().parents[1] /
+                                          'review/causal_chain.py'))['run_case']
+        data = NS(client_ids=[b'a', b'b'], checkpoint=bytes,
+                  trees=lambda states: [NS(root=r) for r in range(3)])
+        args = NS(faults=1, clients=2, challenge_blocks=11, response_blocks=120,
+                  retry_budget=3, update_dim=4096)
+        contexts = []
+        for rid in (100,101):
+            c = Mock(round_id=rid, clients=2, batch_size=50, data=data,
+                     keys={'coordinator':'key'}, challenge_wait_ms=0, adapter_metrics=[])
+            c.sender.metrics=[]
+            contexts.append(c)
+        old, new = contexts
+        old.contract.functions.getRoundStatus.return_value.call.side_effect = [
+            [2]+[0]*8+[bytes([1,3])], [6]]
+        f = new.contract.functions
+        f.getRoundStatus.return_value.call.return_value = [5]+[0]*8+[bytes([3,3])]
+        f.decisionVersion.return_value.call.return_value = 1
+        f.decisionState.return_value.call.return_value = 3
+        evidence = NS(evidence_hash=b'x', evidence_generation_cpu_ms=0, verification_cpu_ms=0,
+                      evidence_generation_ms=0, verification_ms=0, verdict='REVISED',
+                      corrected_state=3, valid_evidence=True)
+        old.admission_evidence.return_value = evidence
+        with patch.dict(run_case.__globals__, context=Mock(side_effect=contexts)):
+            row = run_case(None, (), {}, args, 0, 123, 100, 'cached_restart', data)
+        self.assertTrue(row['correct_checkpoint_finalized'], row['error'])
+        f.restartDecisions.assert_called_once_with(100,101)
+        self.assertEqual(row['rounds_created'], 2)

@@ -39,6 +39,7 @@ if str(ROOT) not in sys.path:
 
 from bench.run_scenarios import Context, RoundData, load_contracts, private_key
 from review.causal_chain_plan import candidate, chain_plan, verify_plan
+from review.cached_restart import reopen
 
 POLICIES = ("contestfl", "abort_restart", "aggregate_reaudit")
 WORKLOAD = "reject_admit_include_aggregate_chain"
@@ -110,7 +111,6 @@ def run_case(w3: Web3, contracts: tuple, keys: dict[str, str], args: argparse.Na
             if planned.prior_epoch != stage:
                 raise AssertionError("static causal plan changed unexpectedly")
             if stage > 0 and policy == "cached_restart":
-                from review.cached_restart import reopen
                 reopen(ctx, contexts[-2], states, checkpoint)
             elif stage == 0 or restart:
                 # A new round resends the same underlying client updates.
