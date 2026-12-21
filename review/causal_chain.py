@@ -5,7 +5,7 @@ This is an intentionally adversarial repeated-fault workload, not the average
 failure rate of an FL deployment.  It exercises the experimental contract's
 compressed state (not a fully dynamic on-chain dependency DAG):
 
-  initial reject(1) -> admission revision to admitted/excluded(2)
+  Full sequence: initial reject(1) -> admission revision to admitted/excluded(2)
   -> inclusion revision to admitted/included(3)
   -> aggregate checkpoint revision -> finalization.
 
@@ -44,12 +44,16 @@ POLICIES = ("contestfl", "abort_restart", "aggregate_reaudit")
 WORKLOAD = "reject_admit_include_aggregate_chain"
 
 
+def workload(args):
+    return {1: "admission_only", 2: "admission_inclusion", 3: WORKLOAD}[getattr(args, "faults", 3)]
+
+
 def context(w3: Web3, contracts: tuple, keys: dict[str, str], args: argparse.Namespace,
             round_id: int, data: RoundData, rep: int, policy: str) -> Context:
     return Context(
         w3=w3, contract=contracts[0], logging_contract=contracts[1],
         evidence_contract=contracts[2], validators=args.validators,
-        clients=args.clients, repetition=rep, scenario=WORKLOAD + "_" + policy,
+        clients=args.clients, repetition=rep, scenario=workload(args) + "_" + policy,
         round_id=round_id, data=data, batch_size=args.batch_size,
         challenge_blocks=args.challenge_blocks, response_blocks=args.response_blocks,
         retry_budget=args.retry_budget, flood_count=0, flood_parallelism=1,
@@ -58,10 +62,10 @@ def context(w3: Web3, contracts: tuple, keys: dict[str, str], args: argparse.Nam
     )
 
 
-def evidence_for(ctx: Context, stage: int, state: list[int], checkpoint: bytes):
+def evidence_for(ctx: Context, stage: int, state: list[int], checkpoint: bytes, admission_target=2):
     if stage == 0:
-        evidence = ctx.admission_evidence(0, observed_state=1, policy_state=2)
-        kind, client_id, corrected_state = "ADMIT", ctx.data.client_ids[0], 2
+        evidence = ctx.admission_evidence(0, observed_state=1, policy_state=admission_target)
+        kind, client_id, corrected_state = "ADMIT", ctx.data.client_ids[0], admission_target
     elif stage == 1:
         # In the preceding epoch, the admitted root includes this client but
         # the aggregate-input root does not. This is a *newly active* INCLUDE.
@@ -84,6 +88,7 @@ def evidence_for(ctx: Context, stage: int, state: list[int], checkpoint: bytes):
 
 def run_case(w3: Web3, contracts: tuple, keys: dict[str, str], args: argparse.Namespace,
              rep: int, seed: int, first_id: int, policy: str, data: RoundData) -> dict[str, Any]:
+    depth = getattr(args, "faults", 3)
     restart = policy in ("abort_restart", "cached_restart")
     initial_states = [3] * args.clients
     correct_checkpoint = data.checkpoint(initial_states)
@@ -100,7 +105,7 @@ def run_case(w3: Web3, contracts: tuple, keys: dict[str, str], args: argparse.Na
     try:
         ctx = context(w3, contracts, keys, args, first_id, data, rep, policy)
         contexts.append(ctx)
-        for stage, planned in enumerate(chain_plan()):
+        for stage, planned in enumerate(chain_plan(depth)):
             states, checkpoint = candidate(initial_states, stage, data)
             if planned.prior_epoch != stage:
                 raise AssertionError("static causal plan changed unexpectedly")
@@ -137,7 +142,7 @@ def run_case(w3: Web3, contracts: tuple, keys: dict[str, str], args: argparse.Na
                 recheck_wall_ms += extra.evidence_generation_ms + extra.verification_ms
             publication_epochs.append(int(status_before[1]))
             checkpoints.append(checkpoint.hex())
-            evidence, kind, cid, corrected_state = evidence_for(ctx, stage, states, checkpoint)
+            evidence, kind, cid, corrected_state = evidence_for(ctx, stage, states, checkpoint, planned.corrected_state)
             if kind != planned.kind or corrected_state != planned.corrected_state:
                 raise AssertionError("runtime evidence diverged from the causal plan")
             proof_cpu_ms += evidence.evidence_generation_cpu_ms + evidence.verification_cpu_ms
@@ -179,9 +184,9 @@ def run_case(w3: Web3, contracts: tuple, keys: dict[str, str], args: argparse.Na
         actual_state = int(ctx.contract.functions.decisionState(ctx.round_id, data.client_ids[0]).call())
         final_ok = (final_phase == 5 and bytes(final_status[9]) == correct_checkpoint
                     and actual_state == 3 and int(final_status[4]) == 0
-                    and (int(final_status[1]) == 3 and state_version == 3
+                    and (int(final_status[1]) == depth and state_version == min(depth + 1, 3)
                          if not restart else int(final_status[1]) == 0 and state_version == 1)
-                    and verified_faults == 3)
+                    and verified_faults == depth and len(contexts) == (depth + 1 if restart else 1))
         if not final_ok:
             raise AssertionError("final checkpoint/version/open-challenge invariant failed")
     except Exception as exc:
@@ -189,7 +194,7 @@ def run_case(w3: Web3, contracts: tuple, keys: dict[str, str], args: argparse.Na
     elapsed = (time.perf_counter_ns() - started) / 1e6
     txs = [tx for c in contexts for tx in c.sender.metrics]
     return {
-        "workload": WORKLOAD, "design": policy, "client_count": args.clients,
+        "workload": workload(args), "design": policy, "client_count": args.clients,
         "repetition": rep, "seed": seed, "round_id": first_id,
         "correct_checkpoint_finalized": final_ok, "wall_ms": round(elapsed, 3),
         "gas_total": sum(m.gas_used for m in txs), "tx_count": len(txs),
@@ -205,7 +210,7 @@ def run_case(w3: Web3, contracts: tuple, keys: dict[str, str], args: argparse.Na
         "retry_budget": args.retry_budget, "update_dim": args.update_dim,
         "error": error,
         "_tx_receipts": [
-            {"workload": WORKLOAD, "design": policy, "repetition": rep,
+            {"workload": workload(args), "design": policy, "repetition": rep,
              "seed": seed, "round_id": ctx.round_id, "phase": tx.phase,
              "tx_hash": tx.tx_hash, "block_number": tx.block_number,
              "gas_used": tx.gas_used, "status": tx.status,
@@ -230,6 +235,7 @@ def store_csv(path: Path, rows: list[dict[str, Any]]) -> None:
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--faults", type=int, choices=(1,2,3), default=3)
     p.add_argument("--validators", type=int, default=4)
     p.add_argument("--clients", type=int, default=100)
     p.add_argument("--rounds", type=int, default=20)
@@ -279,7 +285,7 @@ def main() -> int:
             arm = (cached, *contracts[1:]) if policy == "cached_restart" else contracts
             row = run_case(w3, arm, keys, args, rep, seed, serial, policy, data)
             if policy == "cached_restart" and row["correct_checkpoint_finalized"]:
-                if any(cached.functions.receiptSource(serial+i).call() != serial for i in range(1,4)):
+                if any(cached.functions.receiptSource(serial+i).call() != serial for i in range(1,args.faults+1)):
                     raise AssertionError("incorrect receipt reference")
                 if sum(t["phase"]=="submit" for t in row["_tx_receipts"]) != args.clients:
                     raise AssertionError("incorrect cached submission count")
@@ -297,7 +303,7 @@ def main() -> int:
                     store_csv(args.output_dir / "causal_chain_evidence.csv", adapter_records)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     (args.output_dir / "causal_chain_metadata.json").write_text(json.dumps({
-        "description": __doc__, "workload": WORKLOAD, "policies": policies,
+        "faults": args.faults, "stages": [step.kind for step in chain_plan(args.faults)], "workload": workload(args), "policies": policies,
         "rounds": args.rounds, "warmup": args.warmup, "clients": args.clients,
         "seed": args.seed, "challenge_blocks": args.challenge_blocks,
         "response_blocks": args.response_blocks, "retry_budget": args.retry_budget,
@@ -305,7 +311,7 @@ def main() -> int:
         "client_version": w3.client_version,
         "contracts_json_sha256": hashlib.sha256((ROOT / "network/contracts.json").read_bytes()).hexdigest(),
         "scope": [
-            "three adversarial revisions across same logical round, vs three full restarts",
+            "matched staged faults with full or cached restart controls",
             "aggregate_reaudit shares the same on-chain path as ContestFL; extra aggregate verification is off-chain",
             "cached_restart reuses the initial receipt set and republishes decisions on fresh rounds",
             "compressed decisionState contract; does not prove arbitrary dynamic DAG support",

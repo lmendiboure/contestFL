@@ -48,7 +48,7 @@ def parse_ping_average(text: str) -> float:
     return float(match.group(1))
 
 
-def apply_delay(interface: str, delay_us: int, jitter_us: int) -> None:
+def apply_delay(interface: str, delay_us: int, jitter_us: int, loss_pct: float = 0) -> None:
     if delay_us < 0 or jitter_us < 0:
         raise ValueError("delay and jitter must be non-negative")
     command = [
@@ -64,6 +64,10 @@ def apply_delay(interface: str, delay_us: int, jitter_us: int) -> None:
     ]
     if jitter_us > 0:
         command.extend([f"{jitter_us}us", "distribution", "normal"])
+    if not 0 <= loss_pct < 100:
+        raise ValueError("invalid packet loss")
+    if loss_pct:
+        command.extend(["loss", "random", f"{loss_pct:g}%"])
     run(command)
 
 
@@ -109,6 +113,7 @@ def probe(peer_ip: str, packets: int, timeout_seconds: int) -> dict[str, Any]:
     result = run(
         [
             "ping",
+            "-i", "0.2",
             "-n",
             "-q",
             "-c",
@@ -118,7 +123,13 @@ def probe(peer_ip: str, packets: int, timeout_seconds: int) -> dict[str, Any]:
             peer_ip,
         ]
     )
+    count = re.search(r"(\d+) packets transmitted, (\d+) (?:packets )?received",result.stdout)
+    spread = re.search(r"/([\d.]+) ms",result.stdout)
+    if not count or not spread:
+        raise ValueError("Missing probe statistics")
     return {
+        "sent": int(count[1]), "received": int(count[2]),
+        "rttMdevMs": float(spread[1]),
         "peerIp": peer_ip,
         "packets": packets,
         "averageRttMs": parse_ping_average(result.stdout),
@@ -131,6 +142,7 @@ def main() -> None:
     parser.add_argument("action", choices=["apply", "clear", "show", "probe"])
     parser.add_argument("--p2p-ip", required=True)
     parser.add_argument("--delay-us", type=int, default=0)
+    parser.add_argument("--loss-pct",type=float,default=0)
     parser.add_argument("--jitter-us", type=int, default=0)
     parser.add_argument("--peer-ip")
     parser.add_argument("--packets", type=int, default=5)
@@ -141,12 +153,12 @@ def main() -> None:
     payload: dict[str, Any] = {"interface": interface, "p2pIp": args.p2p_ip}
 
     if args.action == "apply":
-        apply_delay(interface, args.delay_us, args.jitter_us)
+        apply_delay(interface, args.delay_us, args.jitter_us, args.loss_pct)
         payload.update(
             {
                 "action": "apply",
                 "delayUs": args.delay_us,
-                "jitterUs": args.jitter_us,
+                "jitterUs": args.jitter_us, "lossPct":args.loss_pct,
                 "qdisc": show_delay(interface),
             }
         )

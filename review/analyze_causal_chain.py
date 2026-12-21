@@ -112,8 +112,7 @@ def fmt(x, scale=1, decimals=2):
 def report(groups: list[dict], pairs: list[dict]) -> str:
     lines = [
         "# ContestFL v4: causal-chain paired comparison", "",
-        "**Scope:** Three intentionally staged faults, in order reject→admit/excluded",
-        "(state 1→2), newly active INCLUDE 2→3, and a bad aggregate root.",
+        "**Workloads:** " + ", ".join(sorted({g["workload"] for g in groups})),
         "All policies use identical generated updates and seeded instances.",
         "Results are *not* a measurement of general random fault rates.", "",
         "## Protocol finalization and ledger cost", "",

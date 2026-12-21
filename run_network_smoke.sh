@@ -57,12 +57,20 @@ start_network() {
 
 run_case() {
   local validators="$1" rtt="$2" scenarios="$3" tag="$4"
+  local jitter="${5:-0}" loss="${6:-0}"
   bash tools/netem.sh clear "$validators" >/dev/null
   if [[ "$rtt" -gt 0 ]]; then
-    bash tools/netem.sh apply "$validators" "$rtt" 0
+    bash tools/netem.sh apply "$validators" "$rtt" "$jitter" "$loss"
   fi
   sleep 2
-  bash tools/netem.sh probe "$validators" "$rtt" "$RESULT_DIR/network_probe.csv" >/dev/null
+  if [[ "$tag" == stress* ]]; then
+    bash tools/netem.sh show "$validators" > "$RESULT_DIR/$tag.qdisc.txt"
+    PROBE_JSON="$RESULT_DIR/$tag.probe.json" NETWORK_PROBE_PACKETS="${STRESS_PACKETS:-100}" \
+      bash tools/netem.sh probe "$validators" "$rtt" "$RESULT_DIR/network_probe.csv"
+    python3 review/check_wan_matrix.py "$RESULT_DIR" "$NETWORK_ROUNDS" "$tag" probe
+  else
+    bash tools/netem.sh probe "$validators" "$rtt" "$RESULT_DIR/network_probe.csv" >/dev/null
+  fi
   make status VALIDATORS="$validators"
   make benchmark \
     VALIDATORS="$validators" CLIENTS="$NETWORK_CLIENTS" \
@@ -78,7 +86,29 @@ run_case() {
 
 make selftest
 
-if [[ "${CONTESTFL_PROFILE:-reference}" == recovery ]]; then
+if [[ "${CONTESTFL_PROFILE:-reference}" == stress || "${CONTESTFL_PROFILE:-reference}" == scale ]]; then
+  start_network 4
+  if [[ "$CONTESTFL_PROFILE" == stress ]]; then
+    NETWORK_CLIENTS=100
+    bash tools/netem.sh preflight 4 50
+    for profile in "100 10 0.1" "150 20 0.5"; do
+      read -r delay jitter loss <<<"$profile"
+      tag="stress$delay"
+      run_case 4 "$delay" "nominal,correction_laundering" "$tag" "$jitter" "$loss"
+      python3 review/check_wan_matrix.py "$RESULT_DIR" "$NETWORK_ROUNDS" "$tag"
+    done
+  else
+    NETWORK_CLIENTS=1000
+    retained="$NETWORK_ROUNDS"
+    NETWORK_ROUNDS=1 NETWORK_WARMUP=0 run_case 4 0 "nominal,correction_laundering" pilot
+    python3 review/check_wan_matrix.py "$RESULT_DIR" 1 pilot
+    if (( retained > 1 )); then
+      run_case 4 0 "nominal,correction_laundering" scale
+      python3 review/check_wan_matrix.py "$RESULT_DIR" "$retained" scale
+    fi
+  fi
+  exit 0
+elif [[ "${CONTESTFL_PROFILE:-reference}" == recovery ]]; then
   for validators in 4 7; do
     start_network "$validators"
     bash tools/netem.sh preflight "$validators" 50

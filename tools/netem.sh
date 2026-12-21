@@ -70,7 +70,7 @@ clear_all() {
 }
 
 apply_all() {
-  local validators="$1" requested_rtt_ms="$2" jitter_ms="${3:-0}"
+  local validators="$1" requested_rtt_ms="$2" jitter_ms="${3:-0}" loss="${4:-0}"
   require_runtime
   awk -v rtt="$requested_rtt_ms" -v jitter="$jitter_ms" 'BEGIN { if (rtt < 0 || jitter < 0) exit 1 }' \
     || fail "RTT and jitter must be non-negative"
@@ -90,7 +90,7 @@ apply_all() {
     cid="$(container_id "$node")"
     ip="$(p2p_ip "$cid")"
     run_namespace_helper "$cid" apply \
-      --p2p-ip "$ip" --delay-us "$one_way_us" --jitter-us "$jitter_us" >/dev/null
+      --p2p-ip "$ip" --delay-us "$one_way_us" --jitter-us "$jitter_us" --loss-pct "$loss" >/dev/null
   done
   echo "netem active on P2P only: validators=$validators requested_RTT=${requested_rtt_ms}ms egress_delay=${one_way_us}us jitter=${jitter_us}us"
 }
@@ -119,6 +119,7 @@ probe_once() {
   payload="$(run_namespace_helper "$cid1" probe \
     --p2p-ip "$ip1" --peer-ip "$ip2" \
     --packets "$PROBE_PACKETS" --timeout-seconds "$PROBE_TIMEOUT")"
+  if [[ -n "${PROBE_JSON:-}" ]]; then printf '%s\n' "$payload" > "$PROBE_JSON"; fi
   observed="$(sed -nE 's/.*"averageRttMs": ([0-9.]+).*/\1/p' <<<"$payload")"
   [[ -n "$observed" ]] || fail "unable to parse probe result: $payload"
   echo "P2P probe: validators=$validators requested_RTT=${requested_rtt_ms}ms observed_RTT=${observed}ms packets=$PROBE_PACKETS"
@@ -165,7 +166,7 @@ preflight() {
 usage() {
   cat >&2 <<'EOF_USAGE'
 Usage:
-  tools/netem.sh apply <validators> <requested-rtt-ms> [jitter-ms]
+  tools/netem.sh apply <validators> <requested-rtt-ms> [egress-jitter-ms] [egress-loss-percent]
   tools/netem.sh clear <validators>
   tools/netem.sh show <validators>
   tools/netem.sh probe <validators> <requested-rtt-ms> [output.csv]
@@ -176,7 +177,7 @@ EOF_USAGE
 
 ACTION="${1:-}"
 case "$ACTION" in
-  apply) [[ $# -ge 3 ]] || usage; apply_all "$2" "$3" "${4:-0}" ;;
+  apply) [[ $# -ge 3 ]] || usage; apply_all "$2" "$3" "${4:-0}" "${5:-0}" ;;
   clear) [[ $# -eq 2 ]] || usage; clear_all "$2" ;;
   show) [[ $# -eq 2 ]] || usage; show_all "$2" ;;
   probe) [[ $# -ge 3 ]] || usage; probe_once "$2" "$3" "${4:-}" ;;

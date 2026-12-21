@@ -16,13 +16,17 @@ class Step:
     activated: str
 
 
-def chain_plan() -> tuple[Step, ...]:
+def chain_plan(faults: int = 3) -> tuple[Step, ...]:
     """Pure protocol plan. Only compressed experimental state is claimed."""
+    if faults not in (1, 2, 3):
+        raise ValueError("one, two or three faults required")
+    if faults == 1:
+        return (Step("ADMIT", 1, 3, 0, "included"),)
     return (
         Step("ADMIT", 1, 2, 0, "inclusion_available"),
         Step("INCLUDE", 2, 3, 1, "aggregate_input_changed"),
         Step("AGGREGATE", 0, 0, 2, "checkpoint_corrected"),
-    )
+    )[:faults]
 
 
 def candidate(states: list[int], stage: int, data: Any) -> tuple[list[int], bytes]:

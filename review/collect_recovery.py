@@ -15,7 +15,7 @@ def collect(root, name):
         raise FileNotFoundError(main/'status.txt')
     mode = name.split('_')[1]
     folders = [main,out/f'{name}_flower_multiround_{mode}',out/f'{name}_final_assurance_{mode}',
-               root/'results'/'runs'/f'{name}_wan']
+               *(root/'results'/'runs'/f'{name}_{part}' for part in ('wan','stress','scale'))]
     dest=out/(name+'_results.zip')
     records={}
     with zipfile.ZipFile(dest,'x',zipfile.ZIP_DEFLATED) as z:
@@ -24,7 +24,7 @@ def collect(root, name):
                 rel=path.relative_to(root)
                 if any(x in rel.parts for x in ('logs','secrets','network','.env')): continue
                 if path.resolve()!=root.resolve()/rel or not path.is_file(): continue
-                if path.suffix not in {'.csv','.tsv','.md','.json','.sol'} and path.name!='status.txt': continue
+                if path.suffix not in {'.csv','.tsv','.md','.json','.sol'} and path.name!='status.txt' and not path.name.endswith('.qdisc.txt'): continue
                 data=path.read_bytes()
                 records[str(rel)]=hashlib.sha256(data).hexdigest()
                 z.writestr(str(rel),data)
