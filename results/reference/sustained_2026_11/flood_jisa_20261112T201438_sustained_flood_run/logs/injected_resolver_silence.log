@@ -1,0 +1,6 @@
+ Container contestfl-eval-tools-run-d23ea7544aef Creating 
+ Container contestfl-eval-tools-run-d23ea7544aef Created 
+{"repetition": 1, "flood": 0, "quota": 1, "honest_success": true, "sustained": false, "error": false}
+{"repetition": 1, "flood": 360, "quota": 1, "honest_success": true, "sustained": false, "error": false}
+{"repetition": 2, "flood": 360, "quota": 1, "honest_success": true, "sustained": false, "error": false}
+{"repetition": 2, "flood": 0, "quota": 1, "honest_success": true, "sustained": false, "error": false}

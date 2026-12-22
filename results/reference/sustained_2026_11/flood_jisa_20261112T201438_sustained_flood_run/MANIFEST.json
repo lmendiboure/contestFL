@@ -1,0 +1,32 @@
+{
+  "profile": "sustained-flood-jisa-r4-v1",
+  "complete": true,
+  "files_sha256": {
+    "STAGE_STATUS.tsv": "b482c6f94805b1bda04d0618fd4dd4ced70c8f6b278cc314eedbcab6ffc7ad1e",
+    "analysis/SUSTAINED_FLOOD_ANALYSIS.json": "2cc4600b99f049414bafa2d8b8a675a953319e2634b04981dbb693a8f7ad9ccc",
+    "analysis/SUSTAINED_FLOOD_AUDIT.md": "fa744e5429f569dfc0e8abaad8b4ed81ce024c3981d698f6e044a5188a84e9ea",
+    "analysis/flood_group_summary.csv": "75dd662613f39dafe037b16eb56de2fc0fe3aa9b15c281c4aad43cc997aa4afb",
+    "forced_outage/late_challenge_metadata.json": "ff1018d5e71cd89ec7dedbcc42535b5df3454aea98f2108040f919d7c6016b04",
+    "forced_outage/late_challenge_raw.csv": "d08270180996be2a00744ad17f594fc672dc8842b4f991537b74ceebdf063388",
+    "forced_outage/late_challenge_summary.csv": "890f7fc1187648511cdf7c80d1bd4ab8525dd7509f6d0a24a23d05a9e6963e22",
+    "lead_1/late_challenge_metadata.json": "a4e0681485d49932089b3e135dd4e07c6c2d1caa9c186bf19d6d79e4c4f1b9b1",
+    "lead_1/late_challenge_raw.csv": "66f8c5b1367b3e60345f1f33a3ea213516be8313509edcc7835750ca586d0361",
+    "lead_1/late_challenge_summary.csv": "2af5c1d6f5e65730adf5d86961eb0159472cd2929b96493c276e1e7079b9923d",
+    "lead_3/late_challenge_metadata.json": "f8a842cda115ed2cad98db1890fafa38f15067100f42eb580115339bb2e15e44",
+    "lead_3/late_challenge_raw.csv": "48db49f2c5370380970f5d66070894594d2a82365bb5b6faf317e0d9901ecaf5",
+    "lead_3/late_challenge_summary.csv": "1329686e3cce5dff012a603f3d953180c455ebd462fffea7b6c7b201ebe891cb",
+    "logs/injected_resolver_silence.log": "ccce82c5ac9d69fa4319866b98c9aedacb478d1008b799e863f4761d091ace16",
+    "logs/late_honest_lead_1.log": "7853266bb90877269d70cd29c3707898980769e3789ad5658b4710624645e895",
+    "logs/late_honest_lead_3.log": "c65bd055a134bc67734fea869e105a3b7bd4d7cf3bda5e41ec1fb6d3934f2db8",
+    "logs/start_besu_5mgas.log": "717463ef1626613cfa88f5ea8520dc2d87dfe68cac53ee92d1bb9f328107c6f1",
+    "logs/stop_network.log": "6d229c571935c7a70acee4e6202ea97ff6110681b7a4da40de9e9146438f6660",
+    "logs/summarize.log": "0d3ed73c90fb465b61b65345705292fdc6d165a09ec5d73d15ab8f08ce7d3d59"
+  },
+  "source_sha256": {
+    "contracts/ContestFLExperiment.sol": "a0f9c03ba39e3ce92ce505e3b3b17c7f6a3c7c7e42da18efa5ee8339d42f567b",
+    "review/late_challenge_flood.py": "0348ab4a4d0071a2a408feabf8bf4594a6d29368d37e5e65c1b469fe6f35f916",
+    "review/flood_metrics.py": "4b6ffe931252b8895a88a5bf39846cc52ae41a4276e33e6e333f428d9cc109e7",
+    "review/analyze_sustained_flood.py": "beb3a36e638732319f04c210e1635412bddabd370a4eb436ad28945aa9ddaad1",
+    "review/run_sustained_flood.sh": "8ed4fcb78ef4e4bc6695756b79ca70037b23b0af0f18498062be1787fe92bcac"
+  }
+}

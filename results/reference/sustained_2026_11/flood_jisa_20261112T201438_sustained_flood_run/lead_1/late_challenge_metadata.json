@@ -1,0 +1,22 @@
+{
+  "chain_id": 20260807,
+  "client_version": "besu/v26.7.0/linux-x86_64/openjdk-java-25",
+  "parameters": {
+    "validators": 4,
+    "flood_counts": "0,360,720",
+    "quotas": "0,1",
+    "rounds": 8,
+    "attacker_identities": 4,
+    "waves": 8,
+    "wave_spacing_blocks": 2,
+    "lead_blocks": 1,
+    "challenge_blocks": 56,
+    "response_blocks": 120,
+    "update_dim": 1024,
+    "receipt_timeout": 300,
+    "resolver_timeout_probe": false,
+    "output_dir": "review_outputs/flood_jisa_20261112T201438_sustained_flood_run/lead_1",
+    "rpc": "http://node1:8545"
+  },
+  "note": "Honest inclusion and optional forced-resolver-outage terminal state are distinct. When injected, timeout_abort is an observed expireChallenge on chain conditional on intentionally withheld resolution, NOT a naturally occurring resolver-timeout probability. A challenge missed at deadline is a C1 coverage loss, NOT a timeout abort. All cleanup aborts excluded. Quotas are per address, not Sybil-proof."
+}

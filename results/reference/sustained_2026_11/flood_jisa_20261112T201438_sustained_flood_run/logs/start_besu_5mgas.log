@@ -1,0 +1,4020 @@
+{
+  "validators": 4,
+  "chainId": 20260807,
+  "blockGasLimit": 5000000,
+  "blockGasLimitHex": "0x4c4b40",
+  "targetGasLimit": 5000000,
+  "accounts": {
+    "admin": "0xf6Dcc6DdE6DF91831e0896e3aC3fD2EA1927AEE0",
+    "coordinator": "0x58bDD49141B16E2A71ba1A781aea291fE3f8e636",
+    "resolver": "0x05FBAE13f0E89589fca1FD07360217ce89F07D99",
+    "submitter": "0xb309E5B9421056C193D3f973a60e16bCf827d682",
+    "challenger0": "0xe933c48948d86de31C3162C0A89AFEe38465a01C",
+    "challenger1": "0x91D649c00bFB7EBDbD5657777b1E7aF2A039bD06",
+    "challenger2": "0x11d7058547f003F576B2C71E607Fe5E6E685E3fd",
+    "challenger3": "0xdc0CcE5CE8B1B9a95630D59203a4FB05483d54d7",
+    "challenger4": "0x855A71342b145b7bde4Ed6dc166e44156822D3Ce",
+    "challenger5": "0x5bE53fd92efa14acfd90c3A78f0C5E0fBcf40433",
+    "challenger6": "0xAA282c5109841A89B511E2D6667be83Ee65a4ed6",
+    "challenger7": "0x7B69dF3A669D19B32b3dC7C92BA3e2b2A379a55B",
+    "challenger8": "0x3F3017A853Da210598a7fd91D623e5d38B245707",
+    "challenger9": "0xC05aee2E13bEF8cf67BAc7c036a737464dd700C5",
+    "challenger10": "0x7Ff28965598414A34fEE2eE87E3B9386a61D4ADe",
+    "challenger11": "0x63c6E53EBa8E39A802676B820E05692D9cEC3BC3",
+    "challenger12": "0x1d34B242B1E370DD9595f932e3B2cec12ebf2546",
+    "challenger13": "0xc65e985bB0bec8eC84fB6616B60BFE3B41a1b0a2",
+    "challenger14": "0xaBEd7fB3f2C27bD75863fE76070f6598E40BdfB7",
+    "challenger15": "0x817D9eaE53321b399Ccb9dFB00381ddA8986AEcd"
+  }
+}
+[2m2026-11-12 20:14:41.946+0000[m[2m | [m[2mmain[m[2m | [m[32mINFO [m[2m | [m[2mGenerateBlockchainConfig[m[2m | [m[32mGenerating 4 nodes keys.
+[m[2m2026-11-12 20:14:41.950+0000[m[2m | [m[2mmain[m[2m | [m[32mINFO [m[2m | [m[2mGenerateBlockchainConfig[m[2m | [m[32mGenerating keypair for node 0.
+[m[2m2026-11-12 20:14:42.643+0000[m[2m | [m[2mmain[m[2m | [m[32mINFO [m[2m | [m[2mGenerateBlockchainConfig[m[2m | [m[32mGenerating keypair for node 1.
+[m[2m2026-11-12 20:14:42.646+0000[m[2m | [m[2mmain[m[2m | [m[32mINFO [m[2m | [m[2mGenerateBlockchainConfig[m[2m | [m[32mGenerating keypair for node 2.
+[m[2m2026-11-12 20:14:42.648+0000[m[2m | [m[2mmain[m[2m | [m[32mINFO [m[2m | [m[2mGenerateBlockchainConfig[m[2m | [m[32mGenerating keypair for node 3.
+[m[2m2026-11-12 20:14:42.651+0000[m[2m | [m[2mmain[m[2m | [m[32mINFO [m[2m | [m[2mGenerateBlockchainConfig[m[2m | [m[32mGenerating QBFT extra data.
+[m[2m2026-11-12 20:14:42.654+0000[m[2m | [m[2mmain[m[2m | [m[32mINFO [m[2m | [m[2mGenerateBlockchainConfig[m[2m | [m[32mWriting genesis file.
+[mnetwork prepared in /workspace/network/runtime; compose file: /workspace/network/docker-compose.generated.yml
+ Network contestfl-control-net Creating 
+ Network contestfl-control-net Creating 
+ Network contestfl-p2p-net Creating 
+ Network contestfl-p2p-net Creating 
+ Network contestfl-control-net Created 
+ Network contestfl-control-net Created 
+ Network contestfl-p2p-net Created 
+ Network contestfl-p2p-net Created 
+ Container contestfl-eval-node1-1 Creating 
+ Container contestfl-eval-node3-1 Creating 
+ Container contestfl-eval-node4-1 Creating 
+ Container contestfl-eval-node2-1 Creating 
+ Container contestfl-eval-node1-1 Created 
+ Container contestfl-eval-node3-1 Created 
+ Container contestfl-eval-node2-1 Created 
+ Container contestfl-eval-node4-1 Created 
+ Container contestfl-eval-node4-1 Starting 
+ Container contestfl-eval-node1-1 Starting 
+ Container contestfl-eval-node2-1 Starting 
+ Container contestfl-eval-node3-1 Starting 
+ Container contestfl-eval-node4-1 Started 
+ Container contestfl-eval-node1-1 Started 
+ Container contestfl-eval-node2-1 Started 
+ Container contestfl-eval-node3-1 Started 
+ Container contestfl-eval-tools-run-8d4215a475d7 Creating 
+ Container contestfl-eval-tools-run-8d4215a475d7 Created 
+[
+  {
+    "node": 1,
+    "url": "http://node1:8545",
+    "clientVersion": "besu/v26.7.0/linux-x86_64/openjdk-java-25",
+    "peerCount": 3,
+    "adminPeerCount": 3,
+    "peerRemoteAddresses": [
+      "172.31.0.14:30303",
+      "172.31.0.13:59184",
+      "172.31.0.12:37298"
+    ],
+    "p2pPathOk": true,
+    "blockNumber": 0,
+    "chainId": 20260807
+  },
+  {
+    "node": 2,
+    "url": "http://node2:8545",
+    "clientVersion": "besu/v26.7.0/linux-x86_64/openjdk-java-25",
+    "peerCount": 3,
+    "adminPeerCount": 3,
+    "peerRemoteAddresses": [
+      "172.31.0.11:30303",
+      "172.31.0.14:30303",
+      "172.31.0.13:56044"
+    ],
+    "p2pPathOk": true,
+    "blockNumber": 0,
+    "chainId": 20260807
+  },
+  {
+    "node": 3,
+    "url": "http://node3:8545",
+    "clientVersion": "besu/v26.7.0/linux-x86_64/openjdk-java-25",
+    "peerCount": 3,
+    "adminPeerCount": 3,
+    "peerRemoteAddresses": [
+      "172.31.0.14:30303",
+      "172.31.0.11:30303",
+      "172.31.0.12:30303"
+    ],
+    "p2pPathOk": true,
+    "blockNumber": 0,
+    "chainId": 20260807
+  },
+  {
+    "node": 4,
+    "url": "http://node4:8545",
+    "clientVersion": "besu/v26.7.0/linux-x86_64/openjdk-java-25",
+    "peerCount": 3,
+    "adminPeerCount": 3,
+    "peerRemoteAddresses": [
+      "172.31.0.11:58300",
+      "172.31.0.13:50786",
+      "172.31.0.12:50530"
+    ],
+    "p2pPathOk": true,
+    "blockNumber": 0,
+    "chainId": 20260807
+  }
+]
+ Container contestfl-eval-tools-run-7066e0fe3597 Creating 
+ Container contestfl-eval-tools-run-7066e0fe3597 Created 
+{
+  "chainId": 20260807,
+  "clientVersion": "besu/v26.7.0/linux-x86_64/openjdk-java-25",
+  "solc": "0.8.24",
+  "viaIR": true,
+  "optimizerRuns": 200,
+  "contracts": {
+    "ContestFLExperiment": {
+      "address": "0x1568Eb4FF230EBC0EC96A7f05CAf046e40F618f4",
+      "abi": [
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "initialCoordinator",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "initialResolver",
+              "type": "address"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "constructor"
+        },
+        {
+          "inputs": [],
+          "name": "AdminOnly",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "ChallengeQuotaExceeded",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "ChallengeWindowClosed",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "ChallengeWindowOpen",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "CoordinatorOnly",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "DuplicateDecision",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "DuplicateSubmission",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "InvalidArgument",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "InvalidChallenge",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "InvalidMootDescendant",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "InvalidPhase",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "MissingSubmission",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "OpenChallengesRemain",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "ReplacementDeadlineExpired",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "ReplacementDeadlineOpen",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "ResolverOnly",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "ResponseDeadlineExpired",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "ResponseDeadlineOpen",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "RetryExhausted",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "SubmissionDeadlineExpired",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "SubmissionDeadlineOpen",
+          "type": "error"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "challengeId",
+              "type": "uint256"
+            },
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            }
+          ],
+          "name": "ChallengeExpired",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "challengeId",
+              "type": "uint256"
+            },
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "indexed": true,
+              "internalType": "uint32",
+              "name": "epoch",
+              "type": "uint32"
+            },
+            {
+              "indexed": false,
+              "internalType": "enum ContestFLExperiment.DecisionKind",
+              "name": "kind",
+              "type": "uint8"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "clientId",
+              "type": "bytes32"
+            },
+            {
+              "indexed": false,
+              "internalType": "address",
+              "name": "challenger",
+              "type": "address"
+            }
+          ],
+          "name": "ChallengeOpened",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": false,
+              "internalType": "uint32",
+              "name": "maxChallengesPerIdentity",
+              "type": "uint32"
+            }
+          ],
+          "name": "ChallengeQuotaChanged",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "challengeId",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "enum ContestFLExperiment.ChallengeOutcome",
+              "name": "outcome",
+              "type": "uint8"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint8",
+              "name": "correctedState",
+              "type": "uint8"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "certificateHash",
+              "type": "bytes32"
+            }
+          ],
+          "name": "ChallengeResolved",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "indexed": true,
+              "internalType": "bytes32",
+              "name": "clientId",
+              "type": "bytes32"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint8",
+              "name": "state",
+              "type": "uint8"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint32",
+              "name": "version",
+              "type": "uint32"
+            }
+          ],
+          "name": "DecisionPublished",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "challengeId",
+              "type": "uint256"
+            }
+          ],
+          "name": "DescendantChallengeMoot",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint64",
+              "name": "deadline",
+              "type": "uint64"
+            }
+          ],
+          "name": "ReplacementWindowOpened",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "address",
+              "name": "coordinator",
+              "type": "address"
+            },
+            {
+              "indexed": true,
+              "internalType": "address",
+              "name": "resolver",
+              "type": "address"
+            }
+          ],
+          "name": "RolesChanged",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "reason",
+              "type": "bytes32"
+            }
+          ],
+          "name": "RoundAborted",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "checkpointHash",
+              "type": "bytes32"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint32",
+              "name": "epoch",
+              "type": "uint32"
+            }
+          ],
+          "name": "RoundFinalized",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint32",
+              "name": "expectedSubmissions",
+              "type": "uint32"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint8",
+              "name": "retryBudget",
+              "type": "uint8"
+            }
+          ],
+          "name": "RoundOpened",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "indexed": true,
+              "internalType": "uint32",
+              "name": "epoch",
+              "type": "uint32"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "submissionRoot",
+              "type": "bytes32"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "admittedRoot",
+              "type": "bytes32"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "aggregateInputRoot",
+              "type": "bytes32"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "checkpointHash",
+              "type": "bytes32"
+            },
+            {
+              "indexed": false,
+              "internalType": "bool",
+              "name": "terminalCheckpoint",
+              "type": "bool"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint64",
+              "name": "challengeEndBlock",
+              "type": "uint64"
+            }
+          ],
+          "name": "StatePublished",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "indexed": true,
+              "internalType": "bytes32",
+              "name": "clientId",
+              "type": "bytes32"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "updateHash",
+              "type": "bytes32"
+            }
+          ],
+          "name": "SubmissionReceived",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint64",
+              "name": "deadline",
+              "type": "uint64"
+            }
+          ],
+          "name": "SubmissionWindowOpened",
+          "type": "event"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "reason",
+              "type": "bytes32"
+            }
+          ],
+          "name": "abortRound",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "admin",
+          "outputs": [
+            {
+              "internalType": "address",
+              "name": "",
+              "type": "address"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "name": "challenges",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint32",
+              "name": "epoch",
+              "type": "uint32"
+            },
+            {
+              "internalType": "enum ContestFLExperiment.DecisionKind",
+              "name": "kind",
+              "type": "uint8"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "clientId",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint8",
+              "name": "claimedState",
+              "type": "uint8"
+            },
+            {
+              "internalType": "address",
+              "name": "challenger",
+              "type": "address"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "reason",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "evidenceHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "certificateHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint64",
+              "name": "openedBlock",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint64",
+              "name": "responseDeadline",
+              "type": "uint64"
+            },
+            {
+              "internalType": "enum ContestFLExperiment.ChallengeOutcome",
+              "name": "outcome",
+              "type": "uint8"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "bytes32",
+              "name": "",
+              "type": "bytes32"
+            }
+          ],
+          "name": "challengesByIdentityEpoch",
+          "outputs": [
+            {
+              "internalType": "uint32",
+              "name": "",
+              "type": "uint32"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "coordinator",
+          "outputs": [
+            {
+              "internalType": "address",
+              "name": "",
+              "type": "address"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "",
+              "type": "bytes32"
+            }
+          ],
+          "name": "decisionState",
+          "outputs": [
+            {
+              "internalType": "uint8",
+              "name": "",
+              "type": "uint8"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "",
+              "type": "bytes32"
+            }
+          ],
+          "name": "decisionVersion",
+          "outputs": [
+            {
+              "internalType": "uint32",
+              "name": "",
+              "type": "uint32"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "bytes32",
+              "name": "",
+              "type": "bytes32"
+            }
+          ],
+          "name": "duplicateChallenge",
+          "outputs": [
+            {
+              "internalType": "bool",
+              "name": "",
+              "type": "bool"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "challengeId",
+              "type": "uint256"
+            }
+          ],
+          "name": "expireChallenge",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            }
+          ],
+          "name": "expireReplacement",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            }
+          ],
+          "name": "expireSubmission",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            }
+          ],
+          "name": "finalize",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            }
+          ],
+          "name": "getLivenessDeadlines",
+          "outputs": [
+            {
+              "internalType": "uint64",
+              "name": "submissionDeadline",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint64",
+              "name": "replacementDeadline",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint32",
+              "name": "replacementBlocks",
+              "type": "uint32"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            }
+          ],
+          "name": "getRoundStatus",
+          "outputs": [
+            {
+              "internalType": "enum ContestFLExperiment.Phase",
+              "name": "phase",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint32",
+              "name": "epoch",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint8",
+              "name": "retriesUsed",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint8",
+              "name": "retryBudget",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint32",
+              "name": "openChallenges",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint64",
+              "name": "challengeEndBlock",
+              "type": "uint64"
+            },
+            {
+              "internalType": "bool",
+              "name": "statePublished",
+              "type": "bool"
+            },
+            {
+              "internalType": "bool",
+              "name": "terminalCheckpoint",
+              "type": "bool"
+            },
+            {
+              "internalType": "bool",
+              "name": "needsReplacement",
+              "type": "bool"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "checkpointHash",
+              "type": "bytes32"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "maxChallengesPerIdentity",
+          "outputs": [
+            {
+              "internalType": "uint32",
+              "name": "",
+              "type": "uint32"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "nextChallengeId",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "enum ContestFLExperiment.DecisionKind",
+              "name": "kind",
+              "type": "uint8"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "clientId",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint8",
+              "name": "claimedState",
+              "type": "uint8"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "reason",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "evidenceHash",
+              "type": "bytes32"
+            }
+          ],
+          "name": "openChallenge",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "challengeId",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint32",
+              "name": "expectedSubmissions",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "challengeBlocks",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "responseBlocks",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint8",
+              "name": "retryBudget",
+              "type": "uint8"
+            }
+          ],
+          "name": "openRound",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint32",
+              "name": "expectedSubmissions",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "challengeBlocks",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "responseBlocks",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint8",
+              "name": "retryBudget",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint32",
+              "name": "submissionBlocks",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "replacementBlocks",
+              "type": "uint32"
+            }
+          ],
+          "name": "openRoundWithTimeouts",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "submissionRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "admittedRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "aggregateInputRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "checkpointHash",
+              "type": "bytes32"
+            }
+          ],
+          "name": "publishCoordinatorReplacement",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32[]",
+              "name": "clientIds",
+              "type": "bytes32[]"
+            },
+            {
+              "internalType": "uint8[]",
+              "name": "states",
+              "type": "uint8[]"
+            }
+          ],
+          "name": "publishDecisions",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "submissionRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "admittedRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "aggregateInputRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "checkpointHash",
+              "type": "bytes32"
+            }
+          ],
+          "name": "publishInitialState",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "submissionRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "admittedRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "aggregateInputRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "checkpointHash",
+              "type": "bytes32"
+            }
+          ],
+          "name": "publishResolverFallback",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "challengeId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "enum ContestFLExperiment.ChallengeOutcome",
+              "name": "outcome",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint8",
+              "name": "correctedState",
+              "type": "uint8"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "certificateHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint256[]",
+              "name": "mootChallengeIds",
+              "type": "uint256[]"
+            }
+          ],
+          "name": "resolveChallenge",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "resolver",
+          "outputs": [
+            {
+              "internalType": "address",
+              "name": "",
+              "type": "address"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "name": "rounds",
+          "outputs": [
+            {
+              "internalType": "uint32",
+              "name": "expectedSubmissions",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "submissionCount",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "decisionCount",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "challengeBlocks",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "responseBlocks",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "epoch",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "openChallenges",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint8",
+              "name": "retryBudget",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint8",
+              "name": "retriesUsed",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint64",
+              "name": "challengeEndBlock",
+              "type": "uint64"
+            },
+            {
+              "internalType": "enum ContestFLExperiment.Phase",
+              "name": "phase",
+              "type": "uint8"
+            },
+            {
+              "internalType": "bool",
+              "name": "statePublished",
+              "type": "bool"
+            },
+            {
+              "internalType": "bool",
+              "name": "terminalCheckpoint",
+              "type": "bool"
+            },
+            {
+              "internalType": "bool",
+              "name": "needsReplacement",
+              "type": "bool"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "submissionRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "admittedRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "aggregateInputRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "checkpointHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint64",
+              "name": "submissionDeadline",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint64",
+              "name": "replacementDeadline",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint32",
+              "name": "replacementBlocks",
+              "type": "uint32"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint32",
+              "name": "maximum",
+              "type": "uint32"
+            }
+          ],
+          "name": "setMaxChallengesPerIdentity",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "nextCoordinator",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "nextResolver",
+              "type": "address"
+            }
+          ],
+          "name": "setRoles",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "",
+              "type": "bytes32"
+            }
+          ],
+          "name": "submissionHash",
+          "outputs": [
+            {
+              "internalType": "bytes32",
+              "name": "",
+              "type": "bytes32"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "clientId",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "updateHash",
+              "type": "bytes32"
+            }
+          ],
+          "name": "submit",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        }
+      ],
+      "bytecode": "60a0346200010657601f6200264638819003918201601f19168301916001600160401b038311848410176200010b57808492604094855283398101031262000106576200005a6020620000528362000121565b920162000121565b60016002556001600160a01b039182169182158015620000fb575b620000e9573360805260018060a01b031991838360005416176000551680916001541617600155604051917fb0889c5ecf4af869862d2f4b3263cf46f8fb93994a367f4477c21c2972209127600080a361250f90816200013782396080518181816101d80152818161023e0152611cc40152f35b60405163a9cb9e0d60e01b8152600490fd5b508082161562000075565b600080fd5b634e487b7160e01b600052604160045260246000fd5b51906001600160a01b0382168203620001065756fe608080604052600436101561001357600080fd5b60003560e01c90816304f3bcec14612142575080630503a203146120c057806305261aea14611f5d5780630735ffac14611e3d5780630a00909714611e145780631086bfdc14611d605780632705792614611d2e5780632eb15e7c14611ca057806331bc9d3c14611c675780634b3efc3c14611b4757806352a12eb514611b145780635367bd0414611a5a57806354581d25146115da5780635ecdd9e1146114e7578063659882d5146112c45780637107cc1c14610d1757806373a9890714610cc45780637c2be6f314610c935780638c65c81f14610b5c5780638f1d377614610a88578063901d99f814610a64578063aa716f4f14610855578063b752baf114610687578063cd607e1d14610556578063d0192ed21461036a578063dcd57b64146102e7578063f6072a1014610207578063f851a440146101c2578063fc67aa50146101a45763fc89482a1461016957600080fd5b3461019f57610177366121de565b906000526007602052604060002090600052602052602060ff60406000205416604051908152f35b600080fd5b3461019f57600036600319011261019f576020600254604051908152f35b3461019f57600036600319011261019f576040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b3461019f57604036600319011261019f576001600160a01b036004358181169081900361019f576024359180831680930361019f577f00000000000000000000000000000000000000000000000000000000000000001633036102d557801580156102cd575b6102bb57816bffffffffffffffffffffffff60a01b8281600054161760005560015416176001557fb0889c5ecf4af869862d2f4b3263cf46f8fb93994a367f4477c21c2972209127600080a3005b60405163a9cb9e0d60e01b8152600490fd5b50811561026d565b604051633057182d60e21b8152600490fd5b3461019f5760e036600319011261019f57610300612166565b610308612179565b61031061218c565b61031861219f565b60a4359163ffffffff9384841680940361019f5760c435948516850361019f576000546001600160a01b0316330361035857610356956004356122e9565b005b604051631af29fe760e31b8152600490fd5b3461019f5760208060031936011261019f576004359081600052600981526040600020600781019081549160ff8360801c16600581101561051c57610544576001600160401b038360401c16431115610532578154600052600584526040600020916001830160ff815460401c16600781101561051c5760028114159081610510575b506104fe5760ff60801b19909416600360801b17909155815463ffffffff60c01b19811660c091821c63ffffffff166000190190911b63ffffffff60c01b161790915582916000916104b991805460ff60401b1916600360411b17905554604051909586817f4d62699e0f3e4b621cb2d1e53db306029e3bbbe8423e9dc49ec97143ccc92efc8680a37f436f6e74657374464c3a7265736f6c7665722d74696d656f757400000000000085830152603a820152603a81526104ad81612259565b60405191828092612274565b039060025afa156104f2577f6296fcd08c2af60a95c8fcca9184bff9a6ef03f94aacc057bfe2da18473a260c90600051604051908152a2005b6040513d6000823e3d90fd5b60405163268dbf6760e21b8152600490fd5b600391501415886103ed565b634e487b7160e01b600052602160045260246000fd5b6040516311bd312d60e21b8152600490fd5b6040516392fa6fd360e01b8152600490fd5b3461019f57606036600319011261019f57600435602435906044358160005260206005815260406000209160ff600184015460401c16600781101561051c576001036104fe576001600160401b036006840154164311610675578415801561066d575b6102bb578360005260068252604060002085600052825260406000205461065b5782549263ffffffff938480821691851c1610156102bb577f448a120771c26a1fb749ef0aee1ebafa32cdff1491b28271ab91c3973728231493856000526006845260406000208760005284528260406000205567ffffffff00000000600183549283871c1601851b169067ffffffff000000001916179055604051908152a3005b604051638daa9e4960e01b8152600490fd5b5080156105b9565b604051636e7ceac760e01b8152600490fd5b3461019f57610695366121af565b60015492949390926001600160a01b03163303610844578360005260056020526040600020926001840192835460ff8160401c16600781101561051c5760031490811591610835575b506104fe57600685016001600160401b03815460401c16801590811561082b575b506108195785549063ffffffff91828160c01c1661080757875463ffffffff60a01b191660a091821c8416600101841690911b63ffffffff60a01b16178755805467ffffffffffffffff60401b19169055831580156107ff575b80156107f7575b80156107ef575b6102bb578560c0958560027f1043d273ea0963cdf0668af1579fc3e9c7f2972037e448926b3960198620ef399901558960038301558360048301558460058301556a010104000000000000000063ffffffff60401b198254161790555460a01c169660405193845260208401526040830152606082015260016080820152600060a0820152a3005b508215610767565b508115610760565b508715610759565b604051635937839560e01b8152600490fd5b604051637651600b60e11b8152600490fd5b90504311896106ff565b60ff915060581c1615886106de565b60405162f6250b60e81b8152600490fd5b3461019f57610863366121af565b6000549394939091906001600160a01b031633036103585783600052600560205260406000206001810190815460ff8160401c16600781101561051c5760031490811591610a55575b506104fe5760068101936001600160401b039384865460401c168015908115610a4b575b506108195782549563ffffffff96878160c01c166108075760ff8160e81c1660ff8260e01c16811015610a395769ff0000000000ffffffff60a01b198216600191820160e81b60ff60e81b1690811760ff60e81b199093161760a090811c8a169091018916901b63ffffffff60a01b16178455805467ffffffffffffffff60401b1916905588158015610a31575b8015610a29575b8015610a21575b6102bb577f1043d273ea0963cdf0668af1579fc3e9c7f2972037e448926b3960198620ef3996610a1c948a6002860155816003860155826004860155836005860155608160411b81549554976109c68a8a60601c166124bc565b1680966bffffffffffffffffffffffff19161717905560405196879660a01c1699869360a0936001600160401b03939796929760c087019887526020870152604086015260608501526000608085015216910152565b0390a3005b50811561096c565b508015610965565b50861561095e565b6040516351f99d0760e11b8152600490fd5b905043118a6108d0565b60ff915060581c1615886108ac565b3461019f57600036600319011261019f57602063ffffffff60035416604051908152f35b3461019f57602036600319011261019f5760043560005260096020526101806040600020610b5a8154916001810154600282015491600381015460048201546005830154916007600685015494015495610b066001600160401b03966040519a8b5263ffffffff811660208c015260ff60408c019160201c16612224565b606089015260ff8116608089015260018060a01b039060081c1660a088015260c087015260e08601526101008501528082166101208501528160401c1661014084015260ff61016084019160801c16612231565bf35b3461019f57602036600319011261019f5760043560005260056020526102a0604060002080549063ffffffff9060ff6001820154916001600160401b039160028201546003830154906004840154926006600586015495015496816040519a8a81168c528a8160201c1660208d01528a8160401c1660408d01528a8160601c1660608d01528a8160801c1660808d01528a8160a01c1660a08d01528a8160c01c1660c08d0152818160e01c1660e08d015260e81c166101008b01528681166101208b0152610c336101408b01838360401c166121d1565b818160481c1615156101608b0152818160501c1615156101808b015260581c1615156101a08901526101c08801526101e08701526102008601526102208501528082166102408501528160401c1661026084015260801c16610280820152f35b3461019f57602036600319011261019f57600435600052600a602052602060ff604060002054166040519015158152f35b3461019f57602036600319011261019f576004356000526005602052606060066040600020015463ffffffff6001600160401b03916040519280821684528160401c16602084015260801c166040820152f35b3461019f5760a036600319011261019f576005602435101561019f5760443560ff8116810361019f576084356001600160401b03811161019f57610d5f9036906004016121f4565b6001546001600160a01b0316330361084457600435600052600960205260406000209160078301549160ff8360801c16600581101561051c576105445760009260016024351415806112b3575b84816112a0575b506102bb57606435156102bb5760401c6001600160401b0316431161128e578354600052600560205260406000209260ff600185015460401c16600781101561051c5760028114159081611282575b506104fe57610e166024356007870161229f565b6064356006860155835463ffffffff60c01b19811660c091821c63ffffffff166000190190911b63ffffffff60c01b1617845561051c57600260243514611130575b80151580611123575b6110655760005b818110610f855750505060ff600182015460581c1680610f73575b80610f5b575b610ed8575b60405160ff84610ea083602435612231565b16602082015260643560408201527f5f76b12d218e0d1bc6a93eca76c0f7048d0307d1fd09a65c528ad85808facd81606060043592a2005b60206001600160401b0360067f276d8a5082c23c22c4835046e2ac847055d08184e7a9156de20060e6659933b3930193610f46610f1e63ffffffff875460801c166124bc565b865467ffffffffffffffff60401b191660409190911b67ffffffffffffffff60401b16178655565b54935460401c16604051908152a28180610e8e565b506001600160401b03600682015460401c1615610e89565b5063ffffffff815460c01c1615610e83565b610f908183856122c3565b3560005260096020526040600020908154865414801590611105575b80156110e9575b6105445760ff600187015460201c16600381101561051c5780158091816110ca575b826110b7575b8215611077575b50501561106557600791909101805460ff60801b1916600160821b179055835463ffffffff60c01b19811660c091821c63ffffffff166000190190911b63ffffffff60c01b161784556001906110398184866122c3565b357fbe302322103936cb42061a4d60d468c56b521f5511ee1a0e5fe72d5b6611b463600080a201610e68565b604051632718f0ad60e11b8152600490fd5b90915081156110ac575b508061108f575b8880610fe2565b5060ff600183015460201c16600381101561051c57600214611088565b600191501488611081565b9150600284015460028901541491610fdb565b915060ff600185015460201c16600381101561051c5760011491610fd5565b5060ff600783015460801c16600581101561051c571515610fb3565b5063ffffffff60018301541663ffffffff6001880154161415610fac565b5060026024351415610e61565b60ff600185015460201c16600381101561051c57600203611176575b6001830180546bffffffff000000000000000019166b010000030000000000000000179055610e58565b600160ff8616108015611275575b6102bb5783548060005260076020526040600020906002860154918260005260205260ff871660ff60406000205416146102bb576000526007602052604060002090600052602052604060002060ff861660ff1982541617905583546000526008602052604060002060028501546000526020526040600020805463ffffffff600181831601169063ffffffff191617905583546002850154908060005260086020526040600020826000526020527f183179bb2f04f0b6fb7bb3e982c4de99efd3fd9064eef6afacc311fc0c1e66bb604063ffffffff81600020541681519060ff8b1682526020820152a361114c565b50600360ff861611611184565b60039150141587610e02565b6040516308119c4b60e41b8152600490fd5b905061051c576003602435141584610db3565b506000935060243560021415610dac565b3461019f57606036600319011261019f576001600160401b0360243581811161019f576112f59036906004016121f4565b9060443583811161019f5761130e9036906004016121f4565b60005490939192906001600160a01b0316330361035857600435600052600560205260406000209460ff600187015460401c16600781101561051c576001036104fe57600686015416431161067557811580156114dd575b6102bb5760005b82811061137657005b6113818184846122c3565b359061138e8187876122c3565b359160ff8316830361019f576004356000526006602052604060002081600052602052604060002054156114cb57600435600052600760205260406000208160005260205260ff604060002054166114b957600160ff84161080156114ac575b6102bb576001926004356000526007602052604060002082600052602052604060002060ff821660ff19825416179055600435600052600860205260406000208260005260205260406000208463ffffffff19825416179055885463ffffffff60401b8563ffffffff8360401c160160401b169063ffffffff60401b191617895560ff604051911681528360208201527f183179bb2f04f0b6fb7bb3e982c4de99efd3fd9064eef6afacc311fc0c1e66bb604060043592a30161136d565b50600360ff8416116113ee565b6040516313a936f760e21b8152600490fd5b60405163100f4ec560e11b8152600490fd5b5083821415611366565b3461019f57602036600319011261019f576004358060005260056020526040600020600181019081549060ff8260401c16600781101561051c576001036104fe57600601546001600160401b03164311156115c857600360411b9060ff60401b19161790556020600061158e6040517f436f6e74657374464c3a7375626d697373696f6e2d74696d656f7574000000008482015284603c820152603c81526104ad81612259565b039060025afa156104f2577f6296fcd08c2af60a95c8fcca9184bff9a6ef03f94aacc057bfe2da18473a260c6020600051604051908152a2005b604051631d22ae5560e01b8152600490fd5b3461019f5760c036600319011261019f576003602435101561019f5760643560ff8116810361019f5760043560005260056020526040600020600181015460ff8160401c16600781101561051c576002036104fe576001600160401b03164311611a48576002602435141580611a22575b6114cb57805460405190600435602083015263ffffffff8160a01c16604083015261167b60608301602435612224565b604435608083015260843560a083015260a082528160c08101106001600160401b0360c0840111176119565760c08201604052815160208301209182600052600a60205260ff60406000205416611a0e575063ffffffff600354169081611982575b5050600052600a6020526040600020600160ff1982541617905560025490600019821461196c576001820160025580549261172063ffffffff8560801c166124bc565b60405194856101808101106001600160401b0361018088011117611956576001600160401b039263ffffffff60ff926101808901604052600435895260a01c166020880152602435604088015260443560608801521660808601523360a086015260843560c086015260a43560e0860152600061010086015281431661012086015216610140840152600061016084015281600052600960205260406000208351815563ffffffff60208501511690600181015490604086015191600383101561051c576101609364ff0000000060079460201b169164ffffffffff191617176001820155606086015160028201556003810160ff608088015116815490610100600160a81b0360a08a015160081b16916affffffffffffffffffffff60a81b161717905560c0860151600482015560e08601516005820155610100860151600682015501936001600160401b03610120820151166001600160401b03198654161785556118bf6001600160401b0361014083015116869067ffffffffffffffff60401b82549160401b169067ffffffffffffffff60401b1916179055565b015190600582101561051c576118dc63ffffffff9260209561229f565b805463ffffffff60c01b19811660c091821c8416600101841690911b63ffffffff60c01b161781555460a01c1660405161191881602435612224565b60443584820152336040820152827fb617e91c59a87590c460c461f1a59c524036614962c4720263c7105ca7af1b46606060043593a4604051908152f35b634e487b7160e01b600052604160045260246000fd5b634e487b7160e01b600052601160045260246000fd5b60405163ffffffff6020820192600435845260a01c166040820152336060820152606081526119b08161223e565b5190209081600052600460205263ffffffff6040600020541610156119fc5760005260046020526040600020805463ffffffff600181831601169063ffffffff191617905583806116dd565b60405163120b494560e31b8152600490fd5b60c06004916392fa6fd360e01b8282015201fd5b50600435600052600660205260406000206044356000526020526040600020541561164b565b604051631588dee160e11b8152600490fd5b3461019f57611a68366121de565b6001546001600160a01b031633036108445781600052600560205260016040600020019081549060ff8260401c166007811015908161051c5760058114918215611b06575b8215611af7575b50506104fe577f6296fcd08c2af60a95c8fcca9184bff9a6ef03f94aacc057bfe2da18473a260c92600360411b60209360ff60401b1916179055604051908152a2005b90915061051c57158580611ab4565b506006811491506000611aad565b3461019f57611b22366121de565b9060005260066020526040600020906000526020526020604060002054604051908152f35b3461019f57602036600319011261019f57600435806000526005602052604060002060018101805460ff8160401c16600781101561051c57600314801590611c59575b8015611c46575b8015611c2e575b6104fe576001600160401b03600684015460401c16431115611c1c57602092600092600360411b61158e9360ff60401b191617905554604051907f436f6e74657374464c3a7265706c6163656d656e742d74696d656f75740000008583015285603d83015263ffffffff60e01b9060401b16605d820152604181526104ad8161223e565b604051637556bb2f60e11b8152600490fd5b506001600160401b03600684015460401c1615611b98565b5063ffffffff835460c01c161515611b91565b5060ff8160581c1615611b8a565b3461019f57611c75366121de565b906000526008602052604060002090600052602052602063ffffffff60406000205416604051908152f35b3461019f57602036600319011261019f5760043563ffffffff811680910361019f577f00000000000000000000000000000000000000000000000000000000000000006001600160a01b031633036102d5576020817f5ccabe2bb092e5a8eae6b7a9c26c6b41e5a307d0be32d6c86bc866830e53e9df9263ffffffff196003541617600355604051908152a1005b3461019f57602036600319011261019f576004356000526004602052602063ffffffff60406000205416604051908152f35b3461019f57602036600319011261019f576004356000526005602052610140604060002060018101549060ff815492600563ffffffff9301549260405194611dad86858560401c166121d1565b818160a01c166020870152838160e81c166040870152838160e01c16606087015260c01c1660808501526001600160401b03811660a0850152818160481c16151560c0850152818160501c16151560e085015260581c161515610100830152610120820152f35b3461019f57600036600319011261019f576000546040516001600160a01b039091168152602090f35b3461019f57611e4b366121af565b600054939493919290916001600160a01b0316330361035857836000526005602052604060002092600184019283549060ff8260401c16600781101561051c576001036104fe576001600160401b03928360068801541643116106755786549463ffffffff9687871680898960201c161490811591611f4d575b506102bb578a158015611f45575b8015611f3d575b8015611f35575b6102bb57608160411b610a1c968560058c8f60027f1043d273ea0963cdf0668af1579fc3e9c7f2972037e448926b3960198620ef399f015586600382015587600482015501556109c68a8a60601c166124bc565b508315611ee1565b508215611eda565b508115611ed3565b9050888860401c1614158c611ec5565b3461019f57602036600319011261019f576004358060005260056020526040600020600181019081549060ff808360401c16600781101561051c576002810361205357506001600160401b0383164311156120415763ffffffff825460c01c161590811591612032575b8115612025575b506104fe577fc63d25f3b4efbfba470780b1e42a647850fd4b42752bf948c909e51284e6213192600560401b6040935b60ff60401b191617905560058101549054825191825260a01c63ffffffff166020820152a2005b90508260581c1685611fce565b8091508360481c161590611fc7565b60405163fa7bc54760e01b8152600490fd5b6004036104fe57808360501c16159081156120b1575b81156120a4575b506104fe577fc63d25f3b4efbfba470780b1e42a647850fd4b42752bf948c909e51284e6213192600560401b604093611ffe565b90508260581c1685612070565b8091508360481c161590612069565b3461019f5760a036600319011261019f576120d9612166565b6120e1612179565b906120ea61218c565b906120f361219f565b6000546001600160a01b03163303610358576401fffffffe8260011b16916020830180931161196c5761035694849163ffffffff821680861061213a575b506004356122e9565b945087612131565b3461019f57600036600319011261019f576001546001600160a01b03168152602090f35b6024359063ffffffff8216820361019f57565b6044359063ffffffff8216820361019f57565b6064359063ffffffff8216820361019f57565b6084359060ff8216820361019f57565b60a090600319011261019f576004359060243590604435906064359060843590565b90600782101561051c5752565b604090600319011261019f576004359060243590565b9181601f8401121561019f578235916001600160401b03831161019f576020808501948460051b01011161019f57565b90600382101561051c5752565b90600582101561051c5752565b608081019081106001600160401b0382111761195657604052565b606081019081106001600160401b0382111761195657604052565b9081519160005b83811061228c575050016000815290565b806020809284010151818501520161227b565b90600581101561051c57815460ff60801b191660809190911b60ff60801b16179055565b91908110156122d35760051b0190565b634e487b7160e01b600052603260045260246000fd5b959493919092938660005260056020526040948560002090600182019360ff8554891c16600781101561051c576124ab5763ffffffff8097169687159081156124a0575b8115612495575b811561248c575b8115612481575b5061247057825463ffffffff60801b19881673ffffffffffffffff0000000000000000ffffffff199091161760609190911b63ffffffff60601b161760809190911b63ffffffff60801b161781557fcbc92508c12477a37ecbfe4628266b2040dba2413825d1acb7e628c21ebb781a966020969095909489947ff695c47e4e69a8d62d4aaf9c829ad446ece9a191a64a837585535f597141e84994879460ff9392916001600160401b0391612436919061243190600690805460e08a811b19909116898b1690911b17815501805463ffffffff60801b191660809e909e1b63ffffffff60801b169d909d178d55565b6124bc565b1698896001600160401b03198254161790556801000000000000000060ff60401b1982541617905583519283521687820152a251908152a2565b875163a9cb9e0d60e01b8152600490fd5b905089161538612342565b8515915061233b565b838116159150612334565b82811615915061232d565b875163268dbf6760e21b8152600490fd5b430180431161196c576001600160401b03908181116102bb57169056fea2646970667358221220f65671b28a8dc3715679e47dbb9c1073baad17a97cf09655a8c7d9adc3640fbf64736f6c63430008180033",
+      "deploymentTx": "83a4be6ebf5361f4010d4a814b2cfec3fd0bd52cec0eaaba3972ceaa2820db2c",
+      "deploymentGas": 2173755
+    },
+    "LoggingOnly": {
+      "address": "0x175b95e57b187d944558892c637cE3251F113942",
+      "abi": [
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "initialCoordinator",
+              "type": "address"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "constructor"
+        },
+        {
+          "inputs": [],
+          "name": "CoordinatorOnly",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "InvalidArgument",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "InvalidState",
+          "type": "error"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "checkpointHash",
+              "type": "bytes32"
+            }
+          ],
+          "name": "RoundFinalized",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint32",
+              "name": "expectedSubmissions",
+              "type": "uint32"
+            }
+          ],
+          "name": "RoundOpened",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "checkpointHash",
+              "type": "bytes32"
+            }
+          ],
+          "name": "StatePublished",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "indexed": true,
+              "internalType": "bytes32",
+              "name": "clientId",
+              "type": "bytes32"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "updateHash",
+              "type": "bytes32"
+            }
+          ],
+          "name": "SubmissionReceived",
+          "type": "event"
+        },
+        {
+          "inputs": [],
+          "name": "coordinator",
+          "outputs": [
+            {
+              "internalType": "address",
+              "name": "",
+              "type": "address"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            }
+          ],
+          "name": "finalize",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint32",
+              "name": "expectedSubmissions",
+              "type": "uint32"
+            }
+          ],
+          "name": "openRound",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "submissionRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "admittedRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "aggregateInputRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "checkpointHash",
+              "type": "bytes32"
+            }
+          ],
+          "name": "publishState",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "name": "rounds",
+          "outputs": [
+            {
+              "internalType": "uint32",
+              "name": "expectedSubmissions",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "submissionCount",
+              "type": "uint32"
+            },
+            {
+              "internalType": "bool",
+              "name": "statePublished",
+              "type": "bool"
+            },
+            {
+              "internalType": "bool",
+              "name": "finalized",
+              "type": "bool"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "submissionRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "admittedRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "aggregateInputRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "checkpointHash",
+              "type": "bytes32"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "",
+              "type": "bytes32"
+            }
+          ],
+          "name": "submissions",
+          "outputs": [
+            {
+              "internalType": "bytes32",
+              "name": "",
+              "type": "bytes32"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "clientId",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "updateHash",
+              "type": "bytes32"
+            }
+          ],
+          "name": "submit",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        }
+      ],
+      "bytecode": "60a03461009657601f61063238819003918201601f19168301916001600160401b0383118484101761009b5780849260209460405283398101031261009657516001600160a01b03811680820361009657156100845760805260405161058090816100b282396080518181816095015281816102cb0152818161043c01526104850152f35b60405163a9cb9e0d60e01b8152600490fd5b600080fd5b634e487b7160e01b600052604160045260246000fdfe6080604081815260048036101561001557600080fd5b600092833560e01c90816305261aea1461046b575080630a009097146104275780633c6c750e146103f75780638c65c81f146103785780639901dc46146102a2578063cd607e1d146101b85763cf222d331461007057600080fd5b346101b45760a03660031901126101b4578035916084359160443590602435906064357f00000000000000000000000000000000000000000000000000000000000000006001600160a01b031633036101a557868852876020528488209384549363ffffffff808616908660201c1614801590610199575b6101895780158015610181575b8015610179575b8015610171575b61016157600186015560028501556003840155820184905568ff0000000000000000191668010000000000000000179055519081527f1f2c91ad09190fb0100e5cbb10f6c79fd1460f1d419614a3d7a5c9c37acba82890602090a280f35b865163a9cb9e0d60e01b81528490fd5b508715610103565b5082156100fc565b5081156100f5565b865163baf3f0f760e01b81528490fd5b5060ff85881c166100e8565b508351631af29fe760e31b8152fd5b8280fd5b5091903461029e57606036600319011261029e57823560243591604435828552602091858352808620805463ffffffff9081811615908115610290575b508015610278575b61026857879850857f448a120771c26a1fb749ef0aee1ebafa32cdff1491b28271ab91c397372823149697985260018552828920888a52855283838a205567ffffffff00000000600183549283881c1601861b169067ffffffff00000000191617905551908152a380f35b825163baf3f0f760e01b81528990fd5b506001855282882087895285528288205415156101fd565b60ff915060481c16386101f5565b5080fd5b50346101b457816003193601126101b4578035916024359163ffffffff808416809403610374577f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316330361036557848652856020528286209182549182161580159061035d575b61034f575063ffffffff191683179055519081527fd6edec741a8b54550d9fd18cfde147f722c9b48b0fa04f8765fcc312bd4b233290602090a280f35b835163baf3f0f760e01b8152fd5b508415610312565b509051631af29fe760e31b8152fd5b8580fd5b5090346101b45760203660031901126101b457806101009383358152806020522080549263ffffffff9360ff60018401549160028501549360038601549501549580519780831689528260201c1660208901528282821c1615159088015260481c1615156060860152608085015260a084015260c083015260e0820152f35b50346101b457816003193601126101b4576020928291358152600184528181206024358252845220549051908152f35b50503461029e578160031936011261029e57517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b9291905034610546576020366003190112610546578035927f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316330361053a575082845283602052818420805460ff81851c1615801561052d575b61051d5769ff00000000000000000019166901000000000000000000178155015490519081527ff2f533cf2eb9fa23fbe8b8fec5b08046ae79a77d087f487dc9651207a19f269b90602090a280f35b835163baf3f0f760e01b81528390fd5b5060ff8160481c166104ce565b631af29fe760e31b8152fd5b8380fdfea2646970667358221220684ac0ff1a255d3c8486c5f2f828d8739207a5753b04398aa35b0d20de0fef4a64736f6c63430008180033",
+      "deploymentTx": "a0c344ba3a800f4b0284e519fcff33d6cbb1c8e14a40e07c9221d047e0b33b4b",
+      "deploymentGas": 358656
+    },
+    "EagerVerification": {
+      "address": "0x14A2F1233eB5A115aCc1D6F799A9C93c67b7d844",
+      "abi": [
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "initialCoordinator",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "initialResolver",
+              "type": "address"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "constructor"
+        },
+        {
+          "inputs": [],
+          "name": "CoordinatorOnly",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "DuplicateDecision",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "DuplicateSubmission",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "InvalidArgument",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "InvalidState",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "MissingSubmission",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "ResolverOnly",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "VerificationDeadlineExpired",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "VerificationDeadlineOpen",
+          "type": "error"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "checkpointHash",
+              "type": "bytes32"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint64",
+              "name": "verificationDeadline",
+              "type": "uint64"
+            }
+          ],
+          "name": "CandidatePublished",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "indexed": true,
+              "internalType": "bytes32",
+              "name": "clientId",
+              "type": "bytes32"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint8",
+              "name": "state",
+              "type": "uint8"
+            }
+          ],
+          "name": "DecisionPublished",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "reason",
+              "type": "bytes32"
+            }
+          ],
+          "name": "RoundAborted",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "checkpointHash",
+              "type": "bytes32"
+            }
+          ],
+          "name": "RoundFinalized",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint32",
+              "name": "expectedSubmissions",
+              "type": "uint32"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint32",
+              "name": "verificationBlocks",
+              "type": "uint32"
+            }
+          ],
+          "name": "RoundOpened",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "indexed": true,
+              "internalType": "bytes32",
+              "name": "clientId",
+              "type": "bytes32"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "updateHash",
+              "type": "bytes32"
+            }
+          ],
+          "name": "SubmissionReceived",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "checkpointHash",
+              "type": "bytes32"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "certificateHash",
+              "type": "bytes32"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "evidenceRoot",
+              "type": "bytes32"
+            }
+          ],
+          "name": "VerifiedStateInstalled",
+          "type": "event"
+        },
+        {
+          "inputs": [],
+          "name": "coordinator",
+          "outputs": [
+            {
+              "internalType": "address",
+              "name": "",
+              "type": "address"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "",
+              "type": "bytes32"
+            }
+          ],
+          "name": "decisionState",
+          "outputs": [
+            {
+              "internalType": "uint8",
+              "name": "",
+              "type": "uint8"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            }
+          ],
+          "name": "expireVerification",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            }
+          ],
+          "name": "finalize",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            }
+          ],
+          "name": "getRoundStatus",
+          "outputs": [
+            {
+              "internalType": "enum EagerVerification.Phase",
+              "name": "phase",
+              "type": "uint8"
+            },
+            {
+              "internalType": "bool",
+              "name": "candidatePublished",
+              "type": "bool"
+            },
+            {
+              "internalType": "bool",
+              "name": "verified",
+              "type": "bool"
+            },
+            {
+              "internalType": "uint64",
+              "name": "verificationDeadline",
+              "type": "uint64"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "checkpointHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "certificateHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "evidenceRoot",
+              "type": "bytes32"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "submissionRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "admittedRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "aggregateInputRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "checkpointHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "certificateHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "evidenceRoot",
+              "type": "bytes32"
+            }
+          ],
+          "name": "installVerifiedState",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint32",
+              "name": "expectedSubmissions",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "verificationBlocks",
+              "type": "uint32"
+            }
+          ],
+          "name": "openRound",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "submissionRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "admittedRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "aggregateInputRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "checkpointHash",
+              "type": "bytes32"
+            }
+          ],
+          "name": "publishCandidateState",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32[]",
+              "name": "clientIds",
+              "type": "bytes32[]"
+            },
+            {
+              "internalType": "uint8[]",
+              "name": "states",
+              "type": "uint8[]"
+            }
+          ],
+          "name": "publishDecisions",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "resolver",
+          "outputs": [
+            {
+              "internalType": "address",
+              "name": "",
+              "type": "address"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "name": "rounds",
+          "outputs": [
+            {
+              "internalType": "uint32",
+              "name": "expectedSubmissions",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "submissionCount",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "decisionCount",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "verificationBlocks",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint64",
+              "name": "verificationDeadline",
+              "type": "uint64"
+            },
+            {
+              "internalType": "enum EagerVerification.Phase",
+              "name": "phase",
+              "type": "uint8"
+            },
+            {
+              "internalType": "bool",
+              "name": "candidatePublished",
+              "type": "bool"
+            },
+            {
+              "internalType": "bool",
+              "name": "verified",
+              "type": "bool"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "submissionRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "admittedRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "aggregateInputRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "checkpointHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "certificateHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "evidenceRoot",
+              "type": "bytes32"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "",
+              "type": "bytes32"
+            }
+          ],
+          "name": "submissionHash",
+          "outputs": [
+            {
+              "internalType": "bytes32",
+              "name": "",
+              "type": "bytes32"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "clientId",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "updateHash",
+              "type": "bytes32"
+            }
+          ],
+          "name": "submit",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        }
+      ],
+      "bytecode": "60c0346100cc57601f610ef638819003918201601f19168301916001600160401b038311848410176100d15780849260409485528339810103126100cc57610052602061004b836100e7565b92016100e7565b906001600160a01b03808216159081156100c1575b506100af5760805260a052604051610dfa90816100fc823960805181818161011d0152818161077a01528181610a2a0152610bbc015260a0518181816103800152610cb10152f35b60405163a9cb9e0d60e01b8152600490fd5b905082161538610067565b600080fd5b634e487b7160e01b600052604160045260246000fd5b51906001600160a01b03821682036100cc5756fe608060408181526004918236101561001657600080fd5b600092833560e01c91826304f3bcec14610c9d5750816305261aea14610beb5781630a00909714610ba75781630df77a0114610a065781631086bfdc1461098457816352a12eb514610958578163659882d514610722578163826ffab2146105ba5781638c65c81f146104e65781638d65fcc514610350578163cd607e1d14610238578163f383c289146100e5575063fc89482a146100b457600080fd5b346100e15760ff816020936100c836610d03565b9082526002865282822090825285522054169051908152f35b5080fd5b8383346100e15760603660031901126100e15782359060243563ffffffff8082168092036102345760443590811690818103610230577f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316330361022057848652856020528386209081549060ff8260c01c16600681101561020d576101fd57841580156101f5575b6101e55760601b63ffffffff60601b1678ff0000000000000000ffffffff0000000000000000ffffffff19909116841717600160c01b1790558251918252602082015292935090917fe5f8e81bf1217fea366fe53996f7749a52b80bdf3cab87ac1cbe80fdd054a47e9190a280f35b855163a9cb9e0d60e01b81528990fd5b508315610176565b855163baf3f0f760e01b81528990fd5b634e487b7160e01b895260218a52602489fd5b8351631af29fe760e31b81528790fd5b8580fd5b8480fd5b8383346100e15760603660031901126100e157823560243591604435828552602091858352808620805460ff8160c01c16600681101561020d576001036103405786158015610338575b61031857858852600185528288208789528552828820546103285763ffffffff908180821691871c16101561031857879850857f448a120771c26a1fb749ef0aee1ebafa32cdff1491b28271ab91c397372823149697985260018552828920888a52855283838a205567ffffffff00000000600183549283881c1601861b169067ffffffff00000000191617905551908152a380f35b825163a9cb9e0d60e01b81528990fd5b8251638daa9e4960e01b81528990fd5b508315610282565b825163baf3f0f760e01b81528990fd5b919050346104e25760e03660031901126104e2578135916084359160c4359160a4359060443590602435906064357f00000000000000000000000000000000000000000000000000000000000000006001600160a01b031633036104d457888a5289602052858a209384549360ff8560c01c1660068110156104c1576002148015906104b3575b6104a35767ffffffffffffffff8560801c164311610493578615801561048b575b61047b57928282856104378d60609d9b99977f015e283dd093043f52f250236b9f58fd4f38c893cb230010a66c1e38fdd5fd6b9f9d9b99978298610d75565b600187015560028601556003850155830155600582018390556006820185905562ff00ff60c01b19166201000360c01b17905581519384526020840152820152a280f35b875163a9cb9e0d60e01b81528490fd5b5088156103f8565b8751636234825360e01b81528490fd5b875163baf3f0f760e01b81528490fd5b5060ff8560c81c16156103d7565b634e487b7160e01b8d526021855260248dfd5b50845162f6250b60e81b8152fd5b8280fd5b9050346104e25760203660031901126104e257816101c093823581528060205220805463ffffffff92600183015460028401549060ff6003860154938601549460066005880154970154978951998183168b52818360201c1660208c01528183821c16908b01528160601c1660608a015267ffffffffffffffff8160801c1660808a015261057c60a08a01838360c01c16610ce0565b818160c81c16151560c08a015260d01c16151560e08801526101008701526101208601526101408501526101608401526101808301526101a0820152f35b9050346104e25760208060031936011261071e578135918285528482528385209081549160ff8360c01c16600681101561070b576002036106fc5767ffffffffffffffff92838160801c164311156106ec5760ff60c01b1916600560c01b17905584517f436f6e74657374464c3a65616765722d76657269666965722d74696d656f757484820152808601859052858152606080820193919290918411838510176106d957509186918493828852815190845b8281106106c35750508101836060820152039060025afa156106b7577f6296fcd08c2af60a95c8fcca9184bff9a6ef03f94aacc057bfe2da18473a260c919284519051908152a280f35b505051903d90823e3d90fd5b808401808801519083015287968b96500161066d565b634e487b7160e01b885260419052602487fd5b8651633105e75760e01b81528390fd5b50845163baf3f0f760e01b8152fd5b634e487b7160e01b885260218352602488fd5b8380fd5b919050346104e25760603660031901126104e25767ffffffffffffffff908235602435838111610230576107599036908601610d1e565b949093604435908111610954576107739036908301610d1e565b90939091907f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03163303610947578388526020928884528189209060ff9060ff835460c01c169960068b1015610934576001809b03610924578015801561091a575b61090a578b5b8c8282106107ed5780f35b8a9061080783868f828861080092610d4f565b3594610d4f565b359086821680920361090757808f8d8b93528c528181208482528c522054156108f757898f89818e8a935260028094528d82822090878352522054166108e7578e821080156108dd575b6108cd578f8f9493928c908b8f94937f0ce8f0c7000eadaa4121a291eae9b27138d19bddc5e1ee40cae1d6a2bcd2a9c59486825284528181208782528452208160ff198254161790558a5463ffffffff60401b8d8963ffffffff84831c1601901b169063ffffffff60401b1916178b558b51908152a3016107e2565b885163a9cb9e0d60e01b81528a90fd5b5060038211610851565b88516313a936f760e21b81528a90fd5b875163100f4ec560e11b81528990fd5b80fd5b845163a9cb9e0d60e01b81528690fd5b50818114156107dc565b845163baf3f0f760e01b81528690fd5b634e487b7160e01b8c526021865260248cfd5b51631af29fe760e31b8152fd5b8680fd5b5050346100e1578060209261096c36610d03565b90825260018552828220908252845220549051908152f35b9050346104e25760203660031901126104e2578160e09382358152806020522080549181015467ffffffffffffffff60066005840154930154938551956109d18760ff8460c01c16610ce0565b60ff8260c81c161515602088015260ff8260d01c1615159087015260801c166060850152608084015260a083015260c0820152f35b8383346100e15760a03660031901126100e1578235906084356064356024356044357f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03163303610b9757858752866020528487209283549160ff8360c01c166006811015610b8457600103610b745763ffffffff9384841680868660201c161490811591610b65575b50610b5557610aa887848484610d75565b6001860155600285015560038401558388840155608160c11b918261ffff60c01b1983161760601c164301804311610b425769ffffffffffffffffffff60801b19909116608091821b67ffffffffffffffff60801b16179091179182905583519283521c67ffffffffffffffff1660208201527f0bb4d45a1a747b8eadfa50ff3b4ef2bf3e22a69deedcd6133e88850cefecdeb49190a280f35b634e487b7160e01b885260118952602488fd5b875163baf3f0f760e01b81528b90fd5b905085858a1c1614158c610a97565b865163baf3f0f760e01b81528a90fd5b634e487b7160e01b8a5260218b5260248afd5b8451631af29fe760e31b81528890fd5b5050346100e157816003193601126100e157517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b919050346104e25760203660031901126104e25781359182845283602052818420805460ff8160c01c166006811015610c8a57600314801590610c7c575b610c6c5760ff60c01b1916600160c21b178155015490519081527ff2f533cf2eb9fa23fbe8b8fec5b08046ae79a77d087f487dc9651207a19f269b90602090a280f35b835163baf3f0f760e01b81528390fd5b5060ff8160d01c1615610c29565b634e487b7160e01b875260218452602487fd5b8490346100e157816003193601126100e1577f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b906006821015610ced5752565b634e487b7160e01b600052602160045260246000fd5b6040906003190112610d19576004359060243590565b600080fd5b9181601f84011215610d195782359167ffffffffffffffff8311610d19576020808501948460051b010111610d1957565b9190811015610d5f5760051b0190565b634e487b7160e01b600052603260045260246000fd5b159291908315610dbb575b508215610db2575b508115610da9575b50610d9757565b60405163a9cb9e0d60e01b8152600490fd5b90501538610d90565b15915038610d88565b15925038610d8056fea264697066735822122033ae3247398238859a6557dd2c7ecb8e6a3dd7d47bed87c6b654fb83d9821bdc64736f6c63430008180033",
+      "deploymentTx": "d8cf57662b1bd6925142671cedafa6aef95956a6ebebff8ac6fc43739b921a0b",
+      "deploymentGas": 828718
+    },
+    "SingleShotOptimistic": {
+      "address": "0x5f15cfF17f7E1bB4B606Ec7594e2396Af553F20C",
+      "abi": [
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "initialCoordinator",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "initialResolver",
+              "type": "address"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "constructor"
+        },
+        {
+          "inputs": [],
+          "name": "ChallengeWindowClosed",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "ChallengeWindowOpen",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "CoordinatorOnly",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "DuplicateDecision",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "DuplicateSubmission",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "InvalidArgument",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "InvalidState",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "MissingSubmission",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "OpenChallengesRemain",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "ResolverOnly",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "ResponseDeadlineExpired",
+          "type": "error"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "challengeId",
+              "type": "uint256"
+            },
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "enum SingleShotOptimistic.DecisionKind",
+              "name": "kind",
+              "type": "uint8"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "clientId",
+              "type": "bytes32"
+            }
+          ],
+          "name": "ChallengeOpened",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "challengeId",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "enum SingleShotOptimistic.ChallengeOutcome",
+              "name": "outcome",
+              "type": "uint8"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "certificateHash",
+              "type": "bytes32"
+            }
+          ],
+          "name": "ChallengeResolved",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "indexed": true,
+              "internalType": "bytes32",
+              "name": "clientId",
+              "type": "bytes32"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint8",
+              "name": "state",
+              "type": "uint8"
+            }
+          ],
+          "name": "DecisionPublished",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "checkpointHash",
+              "type": "bytes32"
+            }
+          ],
+          "name": "RoundFinalized",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint32",
+              "name": "expectedSubmissions",
+              "type": "uint32"
+            }
+          ],
+          "name": "RoundOpened",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "checkpointHash",
+              "type": "bytes32"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint64",
+              "name": "challengeEndBlock",
+              "type": "uint64"
+            }
+          ],
+          "name": "StatePublished",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "indexed": true,
+              "internalType": "bytes32",
+              "name": "clientId",
+              "type": "bytes32"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "updateHash",
+              "type": "bytes32"
+            }
+          ],
+          "name": "SubmissionReceived",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "checkpointHash",
+              "type": "bytes32"
+            }
+          ],
+          "name": "TerminalReplacementPublished",
+          "type": "event"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "name": "challenges",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "enum SingleShotOptimistic.DecisionKind",
+              "name": "kind",
+              "type": "uint8"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "clientId",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint8",
+              "name": "claimedState",
+              "type": "uint8"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "evidenceHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "certificateHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint64",
+              "name": "responseDeadline",
+              "type": "uint64"
+            },
+            {
+              "internalType": "enum SingleShotOptimistic.ChallengeOutcome",
+              "name": "outcome",
+              "type": "uint8"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "coordinator",
+          "outputs": [
+            {
+              "internalType": "address",
+              "name": "",
+              "type": "address"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "",
+              "type": "bytes32"
+            }
+          ],
+          "name": "decisionState",
+          "outputs": [
+            {
+              "internalType": "uint8",
+              "name": "",
+              "type": "uint8"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            }
+          ],
+          "name": "finalize",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            }
+          ],
+          "name": "getRoundStatus",
+          "outputs": [
+            {
+              "internalType": "enum SingleShotOptimistic.Phase",
+              "name": "phase",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint32",
+              "name": "openChallenges",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint64",
+              "name": "challengeEndBlock",
+              "type": "uint64"
+            },
+            {
+              "internalType": "bool",
+              "name": "statePublished",
+              "type": "bool"
+            },
+            {
+              "internalType": "bool",
+              "name": "needsReplacement",
+              "type": "bool"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "checkpointHash",
+              "type": "bytes32"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "nextChallengeId",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "enum SingleShotOptimistic.DecisionKind",
+              "name": "kind",
+              "type": "uint8"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "clientId",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint8",
+              "name": "claimedState",
+              "type": "uint8"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "evidenceHash",
+              "type": "bytes32"
+            }
+          ],
+          "name": "openChallenge",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "challengeId",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint32",
+              "name": "expectedSubmissions",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "challengeBlocks",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "responseBlocks",
+              "type": "uint32"
+            }
+          ],
+          "name": "openRound",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32[]",
+              "name": "clientIds",
+              "type": "bytes32[]"
+            },
+            {
+              "internalType": "uint8[]",
+              "name": "states",
+              "type": "uint8[]"
+            }
+          ],
+          "name": "publishDecisions",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "submissionRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "admittedRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "aggregateInputRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "checkpointHash",
+              "type": "bytes32"
+            }
+          ],
+          "name": "publishInitialState",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "submissionRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "admittedRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "aggregateInputRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "checkpointHash",
+              "type": "bytes32"
+            }
+          ],
+          "name": "publishTerminalReplacement",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "challengeId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "enum SingleShotOptimistic.ChallengeOutcome",
+              "name": "outcome",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint8",
+              "name": "correctedState",
+              "type": "uint8"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "certificateHash",
+              "type": "bytes32"
+            }
+          ],
+          "name": "resolveChallenge",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "resolver",
+          "outputs": [
+            {
+              "internalType": "address",
+              "name": "",
+              "type": "address"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "name": "rounds",
+          "outputs": [
+            {
+              "internalType": "uint32",
+              "name": "expectedSubmissions",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "submissionCount",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "decisionCount",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "challengeBlocks",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "responseBlocks",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "openChallenges",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint64",
+              "name": "challengeEndBlock",
+              "type": "uint64"
+            },
+            {
+              "internalType": "enum SingleShotOptimistic.Phase",
+              "name": "phase",
+              "type": "uint8"
+            },
+            {
+              "internalType": "bool",
+              "name": "statePublished",
+              "type": "bool"
+            },
+            {
+              "internalType": "bool",
+              "name": "needsReplacement",
+              "type": "bool"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "submissionRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "admittedRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "aggregateInputRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "checkpointHash",
+              "type": "bytes32"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "",
+              "type": "bytes32"
+            }
+          ],
+          "name": "submissionHash",
+          "outputs": [
+            {
+              "internalType": "bytes32",
+              "name": "",
+              "type": "bytes32"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "clientId",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "updateHash",
+              "type": "bytes32"
+            }
+          ],
+          "name": "submit",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        }
+      ],
+      "bytecode": "60c0346100d857601f6114a638819003918201601f19168301916001600160401b038311848410176100dd5780849260409485528339810103126100d857610052602061004b836100f3565b92016100f3565b6001600055906001600160a01b03808216159081156100cd575b506100bb5760805260a05260405161139e908161010882396080518181816105350152818161082f01528181610d1f01528181610edb0152610f23015260a051818181610a3d01526111b20152f35b60405163a9cb9e0d60e01b8152600490fd5b90508216153861006c565b600080fd5b634e487b7160e01b600052604160045260246000fd5b51906001600160a01b03821682036100d85756fe608060408181526004918236101561001657600080fd5b600092833560e01c91826304f3bcec1461119e5750816305261aea146110665781630735ffac14610f0a5781630a00909714610ec65781631086bfdc14610e5257816352a12eb514610e2657816352f4ed8914610d0657816361cdfec314610a08578163659882d5146107da5781638c65c81f1461070c5781638f1d377614610678578163a023ea0c146104ec578163bc1f99751461025f578163cd607e1d1461012257508063fc67aa50146101065763fc89482a146100d557600080fd5b346101025760ff816020936100e93661122b565b9082526003865282822090825285522054169051908152f35b5080fd5b5034610102578160031936011261010257602091549051908152f35b838334610102576060366003190112610102578235602435916044358285526020916001835280862060ff600182015416600781101561024c5760010361023c5785158015610234575b610224578487526002845281872086885284528187205461021457805463ffffffff908180821691871c16101561020457879850857f448a120771c26a1fb749ef0aee1ebafa32cdff1491b28271ab91c397372823149697985260028552828920888a52855283838a205567ffffffff00000000600183549283881c1601861b169067ffffffff00000000191617905551908152a380f35b825163a9cb9e0d60e01b81528990fd5b8151638daa9e4960e01b81528890fd5b815163a9cb9e0d60e01b81528890fd5b50821561016c565b815163baf3f0f760e01b81528890fd5b634e487b7160e01b885260218952602488fd5b8383346101025760a036600319011261010257823560249283359060038210156104e957604435906064359060ff82168092036104e957848152602097600189528682209260ff60018501541660078110156104d7576002036104c857835460c01c43116104b95760028614158061049f575b610490578254986000198a1461047f5760018a01845567ffffffffffffffff9363ffffffff948061030987895460801c164361128c565b16938b519061010082018281108482111761046d578f908f9493928f918f90835284528d8385019081528d83860190815260608601928352608086019360843585528c60a08801968b885260c089019d8e5260e089019a8c8c528c525289209551865560018601915191600383101561045b5790600696959493929160ff199260ff84835416911617905551600286015560ff600386019251169082541617905551898301555160058201550194511667ffffffffffffffff1985541617845551938085101561044b57505050879389969361040a7f6c93f915c00d63595e3e65564b20fa1cbf5f6686073b8154214472acfc05d57e9794610434946112af565b815463ffffffff60a01b19811660a091821c8316600101909216901b63ffffffff60a01b16179055565b61044083518093611272565b88820152a351908152f35b634e487b7160e01b825260219052fd5b634e487b7160e01b8a5260218d528a8afd5b634e487b7160e01b8552604188528585fd5b634e487b7160e01b84526011835283fd5b50865163100f4ec560e11b8152fd5b5086835260028a528783208584528a5287832054156102d2565b508651631588dee160e11b8152fd5b50865163baf3f0f760e01b8152fd5b634e487b7160e01b8452602183528984fd5b80fd5b905034610674576080366003190112610674578035916024359163ffffffff9081841680940361067057604435908282169283830361066c5760643590811692838203610668577f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316330361065857878952600160205285892092600184019586549560ff871660078110156106455761063557891591821561062c575b508115610623575b506106155750825460609190911b63ffffffff60601b1673ffffffffffffffff0000000000000000ffffffff1990911687171760809190911b63ffffffff60801b1617905560ff19166001179055519081527fd6edec741a8b54550d9fd18cfde147f722c9b48b0fa04f8765fcc312bd4b233290602090a280f35b865163a9cb9e0d60e01b8152fd5b9050153861059a565b15915038610592565b885163baf3f0f760e01b81528390fd5b634e487b7160e01b8d526021845260248dfd5b8551631af29fe760e31b81528390fd5b8880fd5b8780fd5b8580fd5b8280fd5b91905034610674576020366003190112610674578060ff61070a92610100958535815285602052209384549482600182015416916002820154908460038401541690830154916106db600660058601549501549588519a8b5260208b0190611272565b868901526060880152608087015260a086015267ffffffffffffffff811660c086015260e08501921c1661127f565bf35b90503461067457602036600319011261067457816101c0938235815260016020522080549163ffffffff9260ff60018401546002850154926005600387015495870154960154968851988183168a52818360201c1660208b01528183821c16908a0152808260601c1660608a0152808260801c1660808a01528160a01c1660a089015260c01c60c08801526107a660e08801838316611208565b818160081c16151561010088015260101c1615156101208601526101408501526101608401526101808301526101a0820152f35b919050346106745760603660031901126106745767ffffffffffffffff908235602435838111610670576108119036908601611241565b9093604435908111610a045761082a9036908701611241565b9590937f00000000000000000000000000000000000000000000000000000000000000006001600160a01b031633036109f757838852600196602093888552828a209160ff9160ff8b8501541660078110156109e4578b036109d457801580156109ca575b6109ba578b5b8c8282106108a05780f35b8a906108ba83868f82886108b3926112d2565b35946112d2565b35908682168092036104e957808c8a925260028c528181208482528c522054156109aa57898f89818e8a935260038094528d828220908783525220541661099a578e82108015610991575b610981578f8f9493928c908b8f94937f0ce8f0c7000eadaa4121a291eae9b27138d19bddc5e1ee40cae1d6a2bcd2a9c59486825284528181208782528452208160ff198254161790558a5463ffffffff60401b8d8963ffffffff84831c1601901b169063ffffffff60401b1916178b558b51908152a301610895565b885163a9cb9e0d60e01b81528a90fd5b50808211610905565b88516313a936f760e21b81528a90fd5b875163100f4ec560e11b81528990fd5b845163a9cb9e0d60e01b81528690fd5b508181141561088f565b845163baf3f0f760e01b81528690fd5b634e487b7160e01b8d526021875260248dfd5b51631af29fe760e31b8152fd5b8680fd5b8383346101025760803660031901126101025782359060243584811015610d025760443560ff8116809103610cfe57606435907f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03163303610cef57848652602090878252848720906006820191825460ff81891c168b811015610cdc57610ccc5786158015610cc4575b610cb45767ffffffffffffffff164311610ca4578054895260018452868920600181019360ff8554166007811015610c915760028114159081610c85575b50610c755790610aeb88610b1f936112af565b60058301879055805463ffffffff60a01b19811660a091821c63ffffffff166000190190911b63ffffffff60a01b16179055565b60028614610b63575b5050507fa4adfcdfcca4b26695d70c6589a0632d5bdea6b71bb5936b0bef00f409a31e3994959650610b5c8451809461127f565b820152a280f35b60ff6001820154166003811015610c6257600203610bba575b5050805462ffffff19166201000317905594955085947fa4adfcdfcca4b26695d70c6589a0632d5bdea6b71bb5936b0bef00f409a31e398880610b28565b600182108015610c58575b610c48577fa4adfcdfcca4b26695d70c6589a0632d5bdea6b71bb5936b0bef00f409a31e399798995080548a52600384527f0ce8f0c7000eadaa4121a291eae9b27138d19bddc5e1ee40cae1d6a2bcd2a9c584888c209260028101938d855490528252898d208560ff19825416179055549254938951908152a387969589610b7c565b865163a9cb9e0d60e01b81528a90fd5b5060038211610bc5565b634e487b7160e01b8a5260218b5260248afd5b885163baf3f0f760e01b81528c90fd5b6003915014158d610ad8565b634e487b7160e01b8c5260218d5260248cfd5b86516308119c4b60e41b81528a90fd5b875163a9cb9e0d60e01b81528b90fd5b508515610a9a565b875163baf3f0f760e01b81528b90fd5b634e487b7160e01b8b5260218c5260248bfd5b835162f6250b60e81b81528790fd5b8480fd5b8380fd5b9190503461067457610d17366111e1565b9395939493917f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03163303610e16578688526001602052848820936001850194855460ff81166007811015610e035760031490811591610df4575b50610de45763ffffffff815460a01c16610dd457968095936020979593610dc1937f600ee0def2d9f5214d0e495bc53b702141523f4ac5855afa4cf75fb983d39a079a6112f8565b815462ff00ff191617905551908152a280f35b8651635937839560e01b81528590fd5b865163baf3f0f760e01b81528590fd5b60ff915060101c161538610d79565b634e487b7160e01b8c526021875260248cfd5b8451631af29fe760e31b81528390fd5b5050346101025780602092610e3a3661122b565b90825260028552828220908252845220549051908152f35b9050346106745760203660031901126106745760c09282913581526001602052209060ff60018301546005845494015492805194610e9286858516611208565b63ffffffff8160a01c166020870152861c90850152818160081c161515606085015260101c161515608083015260a0820152f35b505034610102578160031936011261010257517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b8391503461010257610f1b366111e1565b9096939490927f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316330361105757858752600160205284872092600184019160ff8354166007811015611044576001036110345784549363ffffffff948581168681818460201c161492831593611025575b50505061101757507f6de6c12a09b294d41b22ee64283ec974072e89977b389da38534b22fa8ffb1ed979899610fcd928792876112f8565b805460ff191660021790558154906001600160c01b031990610ff590606084901c164361128c565b60c01b169060018060c01b031617809155825191825260c01c6020820152a280f35b875163baf3f0f760e01b8152fd5b8b1c16141590508c8681610f95565b865163baf3f0f760e01b81528490fd5b634e487b7160e01b8a526021855260248afd5b508351631af29fe760e31b8152fd5b9190503461067457602036600319011261067457813591828452600160205281842090600182019081549060ff8216600781101561118b5781906002810361113657505083548060c01c4311156111275760a01c63ffffffff1615801590611119575b61110b57506020927ff2f533cf2eb9fa23fbe8b8fec5b08046ae79a77d087f487dc9651207a19f269b9492600580935b60ff191617905501549051908152a280f35b845163baf3f0f760e01b8152fd5b5060ff8260081c16156110c9565b50845163fa7bc54760e01b8152fd5b0361110b5760ff8260081c1615801561117e575b61110b57506020927ff2f533cf2eb9fa23fbe8b8fec5b08046ae79a77d087f487dc9651207a19f269b9492600580936110f9565b5060ff8260101c1661114a565b634e487b7160e01b885260218252602488fd5b8490346101025781600319360112610102577f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b60a0906003190112611203576004359060243590604435906064359060843590565b600080fd5b9060078210156112155752565b634e487b7160e01b600052602160045260246000fd5b6040906003190112611203576004359060243590565b9181601f840112156112035782359167ffffffffffffffff8311611203576020808501948460051b01011161120357565b9060038210156112155752565b9060048210156112155752565b9190820180921161129957565b634e487b7160e01b600052601160045260246000fd5b9060048110156112155760ff60401b82549160401b169060ff60401b1916179055565b91908110156112e25760051b0190565b634e487b7160e01b600052603260045260246000fd5b9290939184158015611360575b8015611358575b8015611350575b61133e5760019460028501556003840155600483015560058201550161010061ff0019825416179055565b60405163a9cb9e0d60e01b8152600490fd5b508215611313565b50811561130c565b50801561130556fea2646970667358221220d84b63980cf800d647986ac4c9a0a50dd0a25b02cbabe9e90c4e00923d2b2f3364736f6c63430008180033",
+      "deploymentTx": "c9e38fce3271081aea9eec581ab72aaa46bd8aa6bb98c427fdf33d14a52da463",
+      "deploymentGas": 1162954
+    },
+    "EvidenceVerifier": {
+      "address": "0xa4874165723121A8e23Da56fB324d95F7dA8f35f",
+      "abi": [
+        {
+          "inputs": [
+            {
+              "internalType": "bytes32",
+              "name": "key",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes",
+              "name": "value",
+              "type": "bytes"
+            },
+            {
+              "internalType": "bool",
+              "name": "exists",
+              "type": "bool"
+            },
+            {
+              "internalType": "bytes32[]",
+              "name": "siblings",
+              "type": "bytes32[]"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "expectedRoot",
+              "type": "bytes32"
+            }
+          ],
+          "name": "verifySparseProof",
+          "outputs": [
+            {
+              "internalType": "bool",
+              "name": "",
+              "type": "bool"
+            }
+          ],
+          "stateMutability": "pure",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "bytes32",
+              "name": "key",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes",
+              "name": "value",
+              "type": "bytes"
+            },
+            {
+              "internalType": "bool",
+              "name": "exists",
+              "type": "bool"
+            },
+            {
+              "internalType": "bytes32[]",
+              "name": "siblings",
+              "type": "bytes32[]"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "expectedRoot",
+              "type": "bytes32"
+            }
+          ],
+          "name": "verifySparseProofOrRevert",
+          "outputs": [
+            {
+              "internalType": "bool",
+              "name": "",
+              "type": "bool"
+            }
+          ],
+          "stateMutability": "pure",
+          "type": "function"
+        }
+      ],
+      "bytecode": "60808060405234610016576105df908161001c8239f35b600080fdfe608060405260048036101561001357600080fd5b6000803560e01c8063200095ef146100cb5763948302481461003457600080fd5b346100c45760a03660031901126100c45767ffffffffffffffff906024358281116100c757366023820112156100c7576100779036906024818701359101610210565b916100806101c4565b916064359182116100c457366023830112156100c45760206100ba8686866100af368885013560248a01610257565b9160843593356102d9565b6040519015158152f35b80fd5b5080fd5b5090346100c75760a03660031901126100c75760249081359267ffffffffffffffff908185116100c457366023860112156100c457848301358281116100c757368582880101116100c75761011e6101c4565b90606435928484116100c457366023850112156100c457838601359485116100c45736878660051b860101116100c4575061016586976101739261017b9798369201610210565b926084359488369201610257565b9185356102d9565b1561018b57602060405160018152f35b601460649260206040519362461bcd60e51b85528401528201527334b73b30b634b21039b830b939b290383937b7b360611b6044820152fd5b6044359081151582036101d357565b600080fd5b90601f8019910116810190811067ffffffffffffffff8211176101fa57604052565b634e487b7160e01b600052604160045260246000fd5b92919267ffffffffffffffff82116101fa576040519161023a601f8201601f1916602001846101d8565b8294818452818301116101d3578281602093846000960137010152565b90929167ffffffffffffffff84116101fa578360051b6020926020604051610281828501826101d8565b80978152019181019283116101d357905b82821061029f5750505050565b81358152908301908301610292565b9081519160005b8381106102c6575050016000815290565b80602080928401015181850152016102b5565b92919282519160088310158061059d575b15610568576101008381039081116105525782901c94600090156104cd5750600061031d602092604051918280926102ae565b039060025afa156104c157600051604051916d21b7b73a32b9ba23261d3632b0b360911b6020840152602e830152604e820152604e8152608081019080821067ffffffffffffffff8311176101fa5781600091602093604052607f199061038483826102ae565b03019060025afa156104c1576000515b926000905b8282106103a857505050501490565b83518210156104ab576020808360051b86010151906001966000888086161460001461044d575061042660009161041b60409561040d87519384928884019091604e926d436f6e74657374464c3a6e6f646560901b8352600e830152602e8201520190565b03601f1981018352826101d8565b8451918280926102ae565b039060025afa1561044357506001906000515b951c910190610399565b513d6000823e3d90fd5b61048b819461041b6040959461040d87519384928884019091604e926d436f6e74657374464c3a6e6f646560901b8352600e830152602e8201520190565b039060025afa156104a157509060019151610439565b51903d90823e3d90fd5b634e487b7160e01b600052603260045260246000fd5b6040513d6000823e3d90fd5b9150506040516040810181811067ffffffffffffffff82111761053e576105216020928492604052601481527321b7b73a32b9ba23261d32b6b83a3c96b632b0b360611b84820152604051918280926102ae565b039060025afa156105325751610394565b604051903d90823e3d90fd5b634e487b7160e01b83526041600452602483fd5b634e487b7160e01b600052601160045260246000fd5b60405162461bcd60e51b815260206004820152600d60248201526c0d2dcecc2d8d2c840c8cae0e8d609b1b6044820152606490fd5b506101008311156102ea56fea26469706673582212201698175ad817db31faa33be59ebd9db4392ac5c8dc600b9f439fcecb7ddca0f464736f6c63430008180033",
+      "deploymentTx": "063704ec265efaa5db73d4fdbbd07a4fa22b6c3ca3237bc4ea53238387b8fc2b",
+      "deploymentGas": 377768
+    },
+    "RootOnlyContestFL": {
+      "address": "0xA2B193c2cFba2eFd83464d8539fDA23f1C47e148",
+      "abi": [
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "initialCoordinator",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "initialResolver",
+              "type": "address"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "constructor"
+        },
+        {
+          "inputs": [],
+          "name": "AdminOnly",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "ChallengeWindowClosed",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "ChallengeWindowOpen",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "CoordinatorOnly",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "InvalidArgument",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "InvalidChallenge",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "InvalidPhase",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "InvalidProof",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "OpenChallengesRemain",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "ResolverOnly",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "ResponseDeadlineExpired",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "RetryExhausted",
+          "type": "error"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "challengeId",
+              "type": "uint256"
+            },
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "indexed": true,
+              "internalType": "uint32",
+              "name": "epoch",
+              "type": "uint32"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "clientId",
+              "type": "bytes32"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint8",
+              "name": "observedState",
+              "type": "uint8"
+            },
+            {
+              "indexed": false,
+              "internalType": "address",
+              "name": "challenger",
+              "type": "address"
+            }
+          ],
+          "name": "ChallengeOpened",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "challengeId",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "enum RootOnlyContestFL.Outcome",
+              "name": "outcome",
+              "type": "uint8"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "certificateHash",
+              "type": "bytes32"
+            }
+          ],
+          "name": "ChallengeResolved",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "address",
+              "name": "coordinator",
+              "type": "address"
+            },
+            {
+              "indexed": true,
+              "internalType": "address",
+              "name": "resolver",
+              "type": "address"
+            }
+          ],
+          "name": "RolesChanged",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "reason",
+              "type": "bytes32"
+            }
+          ],
+          "name": "RoundAborted",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "checkpointHash",
+              "type": "bytes32"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint32",
+              "name": "epoch",
+              "type": "uint32"
+            }
+          ],
+          "name": "RoundFinalized",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint32",
+              "name": "expectedClients",
+              "type": "uint32"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint8",
+              "name": "retryBudget",
+              "type": "uint8"
+            }
+          ],
+          "name": "RoundOpened",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "indexed": true,
+              "internalType": "uint32",
+              "name": "epoch",
+              "type": "uint32"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "submissionRoot",
+              "type": "bytes32"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "decisionRoot",
+              "type": "bytes32"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "aggregateInputRoot",
+              "type": "bytes32"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "checkpointHash",
+              "type": "bytes32"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint64",
+              "name": "challengeEndBlock",
+              "type": "uint64"
+            }
+          ],
+          "name": "StatePublished",
+          "type": "event"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "reason",
+              "type": "bytes32"
+            }
+          ],
+          "name": "abort",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "admin",
+          "outputs": [
+            {
+              "internalType": "address",
+              "name": "",
+              "type": "address"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "name": "aggregateChallenge",
+          "outputs": [
+            {
+              "internalType": "bool",
+              "name": "",
+              "type": "bool"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "name": "challenges",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint32",
+              "name": "epoch",
+              "type": "uint32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "clientId",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint8",
+              "name": "observedState",
+              "type": "uint8"
+            },
+            {
+              "internalType": "address",
+              "name": "challenger",
+              "type": "address"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "reason",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "evidenceHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "certificateHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint64",
+              "name": "openedBlock",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint64",
+              "name": "responseDeadline",
+              "type": "uint64"
+            },
+            {
+              "internalType": "enum RootOnlyContestFL.Outcome",
+              "name": "outcome",
+              "type": "uint8"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "coordinator",
+          "outputs": [
+            {
+              "internalType": "address",
+              "name": "",
+              "type": "address"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "bytes32",
+              "name": "",
+              "type": "bytes32"
+            }
+          ],
+          "name": "duplicateChallenge",
+          "outputs": [
+            {
+              "internalType": "bool",
+              "name": "",
+              "type": "bool"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            }
+          ],
+          "name": "finalize",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "nextChallengeId",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "reason",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "evidenceHash",
+              "type": "bytes32"
+            }
+          ],
+          "name": "openAggregateChallenge",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "challengeId",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "clientId",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint8",
+              "name": "observedState",
+              "type": "uint8"
+            },
+            {
+              "internalType": "bytes32[]",
+              "name": "siblings",
+              "type": "bytes32[]"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "reason",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "evidenceHash",
+              "type": "bytes32"
+            }
+          ],
+          "name": "openDecisionChallenge",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "challengeId",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint32",
+              "name": "expectedClients",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "challengeBlocks",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "responseBlocks",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint8",
+              "name": "retryBudget",
+              "type": "uint8"
+            }
+          ],
+          "name": "openRound",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "roundId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "submissionRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "decisionRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "aggregateInputRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "checkpointHash",
+              "type": "bytes32"
+            }
+          ],
+          "name": "publishInitialState",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "challengeId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "enum RootOnlyContestFL.Outcome",
+              "name": "outcome",
+              "type": "uint8"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "nextDecisionRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "nextAggregateInputRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "nextCheckpointHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "certificateHash",
+              "type": "bytes32"
+            }
+          ],
+          "name": "resolveDecisionChallenge",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "resolver",
+          "outputs": [
+            {
+              "internalType": "address",
+              "name": "",
+              "type": "address"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "name": "rounds",
+          "outputs": [
+            {
+              "internalType": "uint32",
+              "name": "expectedClients",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "challengeBlocks",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "responseBlocks",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "epoch",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "openChallenges",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint8",
+              "name": "retryBudget",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint8",
+              "name": "retriesUsed",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint64",
+              "name": "challengeEndBlock",
+              "type": "uint64"
+            },
+            {
+              "internalType": "enum RootOnlyContestFL.Phase",
+              "name": "phase",
+              "type": "uint8"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "submissionRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "decisionRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "aggregateInputRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "checkpointHash",
+              "type": "bytes32"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "nextCoordinator",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "nextResolver",
+              "type": "address"
+            }
+          ],
+          "name": "setRoles",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "bytes32",
+              "name": "key",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes",
+              "name": "value",
+              "type": "bytes"
+            },
+            {
+              "internalType": "bytes32[]",
+              "name": "siblings",
+              "type": "bytes32[]"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "expectedRoot",
+              "type": "bytes32"
+            }
+          ],
+          "name": "verifySparseProof",
+          "outputs": [
+            {
+              "internalType": "bool",
+              "name": "",
+              "type": "bool"
+            }
+          ],
+          "stateMutability": "pure",
+          "type": "function"
+        }
+      ],
+      "bytecode": "60a034620000ff57601f620018a338819003918201601f19168301916001600160401b0383118484101762000104578084926040948552833981010312620000ff576200005a602062000052836200011a565b92016200011a565b60016002556001600160a01b039182169182158015620000f4575b620000e2573360805260018060a01b031991838360005416176000551680916001541617600155604051917fb0889c5ecf4af869862d2f4b3263cf46f8fb93994a367f4477c21c2972209127600080a3611773908162000130823960805181818161011301526105900152f35b60405163a9cb9e0d60e01b8152600490fd5b508082161562000075565b600080fd5b634e487b7160e01b600052604160045260246000fd5b51906001600160a01b0382168203620000ff5756fe608080604052600436101561001357600080fd5b60003560e01c90816304f3bcec146113be575080630503a2031461128757806305261aea146111a45780630735ffac1461100d5780630a00909714610fe4578063634b1bc814610c8b5780637c2be6f314610c5a5780638c65c81f14610b895780638cee07eb14610aba5780638f1d3776146109fb57806391c16fae14610943578063adad43a014610658578063f37e0abc14610627578063f6072a1014610559578063f63b974014610142578063f851a440146100fd5763fc67aa50146100da57600080fd5b346100f85760003660031901126100f8576020600254604051908152f35b600080fd5b346100f85760003660031901126100f8576040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b346100f85760c03660031901126100f85760443560ff811681036100f857606435906001600160401b0382116100f857366023830112156100f85781600401356001600160401b0381116100f8573660248260051b850101116100f857600435600052600360205260406000209283549160ff8360f01c1660058110156104bc57600103610547576001600160401b038360b01c16431161053557602435158015610528575b801561051b575b6105095760405160ff60f81b8560f81b16602082015260018152604081018181106001600160401b038211176104e1576102439361023a91604052600288015493602436920161142c565b906024356114f4565b156104f7576040519063ffffffff6020830191600435835260601c166040830152602435606083015260843560808301526080825260a08201918083106001600160401b038411176104e157826040525190209081600052600660205260ff604060002054166104d2575060005260066020526040600020600160ff19825416179055600254906102d3826116f1565b6002558254926001600160401b036102f463ffffffff8660401c1643611482565b1663ffffffff60405195610307876113ef565b600435875260601c166020860152602435604086015260ff8316606086015233608086015260843560a086015260a43560c0860152600060e08601526001600160401b034316610100860152610120850152600061014085015282600052600460205261014060076040600020865181556001810163ffffffff60208901511663ffffffff19825416179055604087015160028201556003810160ff606089015116815490610100600160a81b0360808b015160081b16916affffffffffffffffffffff60a81b161717905560a0870151600482015560c0870151600582015560e0870151600682015501946001600160401b036101008201511686549067ffffffffffffffff60401b61012084015160401b16916001600160801b0319161717865501519060048210156104bc5761044763ffffffff926020966114a5565b805463ffffffff60801b198116608091821c8416600101841690911b63ffffffff60801b161781555460601c169060ff6040519160243583521684820152336040820152827f6f059574f5a0f05c5251d97d90bb7d9d36c8f3491bdfbd775d21647e87de7e74606060043593a4604051908152f35b634e487b7160e01b600052602160045260246000fd5b6392fa6fd360e01b8152600490fd5b634e487b7160e01b600052604160045260246000fd5b6040516309bde33960e01b8152600490fd5b60405163a9cb9e0d60e01b8152600490fd5b50600360ff8516116101ef565b50600160ff8516106101e8565b604051631588dee160e11b8152600490fd5b60405163268dbf6760e21b8152600490fd5b346100f85760403660031901126100f8576001600160a01b03600435818116908190036100f857602435918083168093036100f8577f0000000000000000000000000000000000000000000000000000000000000000163303610615578015801561060d575b61050957816bffffffffffffffffffffffff60a01b8281600054161760005560015416176001557fb0889c5ecf4af869862d2f4b3263cf46f8fb93994a367f4477c21c2972209127600080a3005b5081156105bf565b604051633057182d60e21b8152600490fd5b346100f85760203660031901126100f8576004356000526005602052602060ff604060002054166040519015158152f35b346100f85760603660031901126100f85760043560005260036020526040600020805460ff8160f01c1660058110156104bc57600103610547576001600160401b038160b01c16431161053557602435158015610939575b610509576040519063ffffffff6020830191600435835260601c1660408301526000606083015260243560808301526080825260a08201918083106001600160401b038411176104e157826040525190209081600052600660205260ff604060002054166104d2575060005260066020526040600020600160ff1982541617905560025461073d816116f1565b6002558154916001600160401b0361075e63ffffffff8560401c1643611482565b1663ffffffff60405194610771866113ef565b600435865260601c166020850152600060408501526000606085015233608085015260243560a085015260443560c0850152600060e08501526001600160401b034316610100850152610120840152600061014084015281600052600460205261014060076040600020855181556001810163ffffffff60208801511663ffffffff19825416179055604086015160028201556003810160ff606088015116815490610100600160a81b0360808a015160081b16916affffffffffffffffffffff60a81b161717905560a0860151600482015560c0860151600582015560e0860151600682015501936001600160401b036101008201511685549067ffffffffffffffff60401b61012084015160401b16916001600160801b0319161717855501519060048210156104bc576108ae63ffffffff926020956114a5565b60008381526005855260409020805460ff19166001908117909155815463ffffffff60801b198116608091821c85169092018416901b63ffffffff60801b161781555460601c1660405160008152600084820152336040820152827f6f059574f5a0f05c5251d97d90bb7d9d36c8f3491bdfbd775d21647e87de7e74606060043593a4604051908152f35b50604435156106b0565b346100f85760803660031901126100f8576024356001600160401b038082116100f857366023830112156100f85781600401358181116104e15760405192610995601f8301601f19166020018561140b565b81845236602483830101116100f8578160009260246020930183870137840101526044359081116100f857366023820112156100f8576020916109e56109f192369060248160040135910161142c565b606435916004356114f4565b6040519015158152f35b346100f85760203660031901126100f85760043560005260046020526101606040600020610ab881549163ffffffff6001820154166002820154916003810154600482015460058301549160076006850154940154956001600160401b0395604051998a5260208a0152604089015260ff8116606089015260018060a01b039060081c16608088015260a087015260c086015260e08501528082166101008501528160401c1661012084015260ff61014084019160801c166113e2565bf35b346100f85760403660031901126100f857600154600435906001600160a01b03163303610b78578060005260036020526040600020805460ff8160f01c16600581101590816104bc5760038114918215610b6a575b8215610b5b575b50506105475760ff60f01b1916600160f21b17905560405160243581527f6296fcd08c2af60a95c8fcca9184bff9a6ef03f94aacc057bfe2da18473a260c90602090a2005b9091506104bc57158480610b16565b506004811491506000610b0f565b60405162f6250b60e81b8152600490fd5b346100f85760203660031901126100f85760043560005260036020526040600020805463ffffffff9060ff8160f01c169260018101546002820154906001600160401b036004600385015494015494604051968082168852808260201c166020890152808260401c166040890152808260601c1660608901528160801c16608088015260ff8160a01c1660a088015260ff8160a81c1660c088015260b01c1660e086015260058610156104bc576101a095610100860152610120850152610140840152610160830152610180820152f35b346100f85760203660031901126100f8576004356000526006602052602060ff604060002054166040519015158152f35b346100f85760c03660031901126100f85760243560048110156100f85760015460a435906001600160a01b03163303610b7857600435600052600460205260406000206007810190815460ff8160801c1660048110156104bc57610f855760006001861491821580610fd5575b8281610fc4575b506105095785156105095760401c6001600160401b03164311610fb25782546000526003602052604060002093845460ff8160f01c1660058110156104bc5760011490811591610f97575b50610f855786610d59916114a5565b60068301859055835463ffffffff60801b198116608091821c63ffffffff166000190190911b63ffffffff60801b161784556104bc57610dd2575b5050610da360405180936113e2565b60208201527fa4adfcdfcca4b26695d70c6589a0632d5bdea6b71bb5936b0bef00f409a31e39604060043592a2005b815460ff8160a01c1660ff8260a81c161015610f7357610dfe6084356064356044356001870154611700565b600435600052600560205260ff6040600020541680610f53575b610509577f0eae8e0162f0043e0caa85233ac539d397bb289d29e2f15f5106258e515896989060ff60a81b600160ff8360a81c160160a81b1663ffffffff60601b600163ffffffff8360ff60a81b1986161760601c160160601b169169ff0000000000ffffffff60601b1916171780845560028401926044358455610f4960038601916064358355610eee6001600160401b03610ec763ffffffff60048b0197608435895560201c1643611482565b895467ffffffffffffffff60b01b1916911660b01b67ffffffffffffffff60b01b16178855565b5494600187549701549054925493546040519485946001600160401b0363ffffffff8b60601c169a60b01c169386936080936001600160401b03939796929760a0870198875260208701526040860152606085015216910152565b0390a38280610d94565b506002830154604435141580610e18575060038301546064351415610e18565b6040516351f99d0760e11b8152600490fd5b6040516392fa6fd360e01b8152600490fd5b905063ffffffff806001870154169160601c16141588610d4a565b6040516308119c4b60e41b8152600490fd5b90506104bc57600387141582610cff565b50600091506002871415610cf8565b346100f85760003660031901126100f8576000546040516001600160a01b039091168152602090f35b346100f85760a03660031901126100f85760005460443590600435906084359060243590606435906001600160a01b031633036111925783600052600360205260406000209182549060ff8260f01c1660058110156104bc57600214801590611180575b610547578461117b926110a77f0eae8e0162f0043e0caa85233ac539d397bb289d29e2f15f5106258e5158969897868b86611700565b8260018701558860028701558460038701558160048701557fff00ffffffffffffffffffffffffffff00000000ffffffffffffffffffffffff600160601b600160f01b01911617938486556001600160401b039561113a8761111363ffffffff809960201c1643611482565b835467ffffffffffffffff60b01b1916911660b01b67ffffffffffffffff60b01b16178255565b54986040519687968b60601c169a60b01c169386936080936001600160401b03939796929760a0870198875260208701526040860152606085015216910152565b0390a3005b5063ffffffff8260601c161515611071565b604051631af29fe760e31b8152600490fd5b346100f85760203660031901126100f857600054600435906001600160a01b03163303611192578060005260036020526040600020805460ff8160f01c1660058110156104bc576001036105475763ffffffff91828260801c16611275576001600160401b038260b01c16431115611263577fc63d25f3b4efbfba470780b1e42a647850fd4b42752bf948c909e51284e62131926004604093600360f01b9060ff60f01b19161792838155015491835192835260601c166020820152a2005b60405163fa7bc54760e01b8152600490fd5b604051635937839560e01b8152600490fd5b346100f85760a03660031901126100f85760043560243563ffffffff908181168091036100f857604435908282168083036100f857606435938416908185036100f8576084359160ff8316928381036100f8576000546001600160a01b031633036111925787600052600360205260406000209283549260ff8460f01c1660058110156104bc576105475786159182156113b5575b5081156113ac575b50610509577ff695c47e4e69a8d62d4aaf9c829ad446ece9a191a64a837585535f597141e849966bffffffff000000000000000060409767ffffffff0000000088600160f11b9673ff00ffffffffffffffffff00ffffffffffffffff60601b16179160201b161791881b16179060ff60a01b9060a01b161717905582519182526020820152a2005b90501589611324565b1591508a61131c565b346100f85760003660031901126100f8576001546001600160a01b03168152602090f35b9060048210156104bc5752565b61016081019081106001600160401b038211176104e157604052565b90601f801991011681019081106001600160401b038211176104e157604052565b9092916001600160401b0384116104e1578360051b60209260206040516114558285018261140b565b80978152019181019283116100f857905b8282106114735750505050565b81358152908301908301611466565b9190820180921161148f57565b634e487b7160e01b600052601160045260246000fd5b9060048110156104bc57815460ff60801b191660809190911b60ff60801b16179055565b9081519160005b8381106114e1575050016000815290565b80602080928401015181850152016114d0565b908251906008821080156116e6575b6116dc5761010082810390811161148f5783901c9060409081518095602080938361153160009a8b936114c9565b0360029460025afa156116d25786518451916d21b7b73a32b9ba23261d3632b0b360911b85840152602e830152604e820152604e815260808101908082106001600160401b038311176116be5781855283918891607f199061159383826114c9565b03019060025afa156116b45785519686945b8686106115b85750505050505050501490565b81518610156116a0578388818860051b850101519a60019b8c80861614600014611653579061162461162f926116168b519384928884019091604e926d436f6e74657374464c3a6e6f646560901b8352600e830152602e8201520190565b03601f19810183528261140b565b8851918280926114c9565b0390865afa156116495760019088515b991c9501946115a5565b84513d89823e3d90fd5b61162461168c926116168b519384928884019091604e926d436f6e74657374464c3a6e6f646560901b8352600e830152602e8201520190565b0390865afa1561164957600190885161163f565b634e487b7160e01b88526032600452602488fd5b82513d87823e3d90fd5b634e487b7160e01b88526041600452602488fd5b83513d88823e3d90fd5b5050505050600090565b506101008211611503565b600019811461148f5760010190565b159291908315611734575b50821561172b575b508115611722575b5061050957565b9050153861171b565b15915038611713565b1592503861170b56fea264697066735822122004ca7645a7939cda0bafe418da2d54a99e6e77e8f686cf3c28f603f1405d8b4264736f6c63430008180033",
+      "deploymentTx": "e1917ff0ec0b5fee46c97df839acd84afd4e835cd8bdce3bac3fab6a4f1f7083",
+      "deploymentGas": 1421560
+    }
+  }
+}

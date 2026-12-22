@@ -1,0 +1,22 @@
+/home/lmendiboure/formal/../.cache/tla2tools-1.7.4.jar: Réussi
+=== MC_Causal_Coverage.cfg (pass) ===
+MC_Causal_Coverage.cfg: PASS (expected pass, java status 0)
+=== MC_Causal_ContractBudget.cfg (pass) ===
+MC_Causal_ContractBudget.cfg: PASS (expected pass, java status 0)
+=== MC_Causal_NoCoverage.cfg (pass) ===
+MC_Causal_NoCoverage.cfg: PASS (expected pass, java status 0)
+=== MC_Causal_AllAdmitted.cfg (pass) ===
+MC_Causal_AllAdmitted.cfg: PASS (expected pass, java status 0)
+=== MC_Causal_ExpectedFailure.cfg (expected_violation) ===
+MC_Causal_ExpectedFailure.cfg: PASS (expected expected_violation, java status 12)
+=== MC_Causal_NoReopen.cfg (expected_violation) ===
+MC_Causal_NoReopen.cfg: PASS (expected expected_violation, java status 12)
+=== MC_Causal_BrokenRebinding.cfg (expected_violation) ===
+MC_Causal_BrokenRebinding.cfg: PASS (expected expected_violation, java status 12)
+=== MC_Causal_UncheckedRoots.cfg (expected_violation) ===
+MC_Causal_UncheckedRoots.cfg: PASS (expected expected_violation, java status 12)
+=== MC_Causal_Witness_Moot.cfg (expected_violation) ===
+MC_Causal_Witness_Moot.cfg: PASS (expected expected_violation, java status 12)
+=== MC_Causal_Witness_Activation.cfg (expected_violation) ===
+MC_Causal_Witness_Activation.cfg: PASS (expected expected_violation, java status 12)
+PASS: 4 exhaustive positive configurations and 6 expected counterexamples

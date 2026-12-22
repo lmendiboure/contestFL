@@ -1,0 +1,92 @@
+{
+  "coverage": {
+    "pass": true,
+    "states": 2861,
+    "edges": 5653,
+    "nonterminal_acyclic": true,
+    "nonterminal_states": 1937,
+    "terminal_states": {
+      "Final": 634,
+      "Abort": 290
+    },
+    "witnesses": {
+      "witnessed_activate": 1932,
+      "witnessed_moot": 1666,
+      "witnessed_deactivate": 1022,
+      "witnessed_fallback": 580
+    },
+    "scope": "independent Python BFS of same abstract semantics; not TLC"
+  },
+  "contract_budget": {
+    "pass": true,
+    "states": 1376,
+    "edges": 2365,
+    "nonterminal_acyclic": true,
+    "nonterminal_states": 929,
+    "terminal_states": {
+      "Final": 301,
+      "Abort": 146
+    },
+    "witnesses": {
+      "witnessed_activate": 447,
+      "witnessed_moot": 676,
+      "witnessed_deactivate": 527,
+      "witnessed_fallback": 292
+    },
+    "scope": "independent Python BFS of same abstract semantics; not TLC"
+  },
+  "no_coverage": {
+    "pass": false,
+    "violation": [
+      "NoUncoveredInvalidFinalization"
+    ],
+    "trace": [
+      "CloseWindow",
+      "Finalize"
+    ],
+    "states": 614,
+    "edges": 800
+  },
+  "broken_rebinding": {
+    "pass": false,
+    "violation": [
+      "PublishedParentClosure"
+    ],
+    "trace": [
+      "Freeze:A0,G",
+      "ResolveSnapshot",
+      "PublishPaid"
+    ],
+    "states": 395,
+    "edges": 411
+  },
+  "unchecked_roots": {
+    "pass": false,
+    "violation": [
+      "NoStaleFinalization"
+    ],
+    "trace": [
+      "Freeze:A0,G",
+      "ResolveSnapshot",
+      "PublishPaid",
+      "CloseWindow",
+      "Finalize"
+    ],
+    "states": 1265,
+    "edges": 2371
+  },
+  "no_reopen": {
+    "pass": false,
+    "violation": [
+      "NoUncoveredInvalidFinalization"
+    ],
+    "trace": [
+      "Freeze:A0,G",
+      "ResolveSnapshot",
+      "PublishPaid",
+      "Finalize"
+    ],
+    "states": 589,
+    "edges": 605
+  }
+}

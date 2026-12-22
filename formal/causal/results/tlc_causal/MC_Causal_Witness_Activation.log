@@ -1,0 +1,109 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 95 and seed 6824218506002190563 with 1 worker on 32 cores with 14219MB heap and 64MB offheap memory [pid: 174537] (Linux 6.8.0-149-generic amd64, Ubuntu 17.0.21.0.3 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/lmendiboure/formal/ContestFL_Causal.tla
+Parsing file /tmp/Naturals.tla
+Parsing file /tmp/FiniteSets.tla
+Parsing file /tmp/TLC.tla
+Parsing file /tmp/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module ContestFL_Causal
+Starting... (2026-11-13 10:25:44)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Finished computing initial states: 18 distinct states generated at 2026-11-13 10:25:45.
+Error: Invariant NeverSawActivation is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ phase = "Window"
+/\ everActive = {}
+/\ aggIncludeParent = (u :> 0 @@ v :> 0)
+/\ aggregateCorrect = FALSE
+/\ activatedLater = {}
+/\ sawMoot = FALSE
+/\ lastBatch = {}
+/\ aggAdmitParent = (u :> 1 @@ v :> 1)
+/\ frozen = {}
+/\ windows = 1
+/\ certified = FALSE
+/\ finalizedCount = 0
+/\ retries = 0
+/\ freeCredits = 0
+/\ sawActivation = FALSE
+/\ admitVersion = (u :> 1 @@ v :> 1)
+/\ sawDeactivation = FALSE
+/\ includeParent = (u :> 0 @@ v :> 0)
+/\ provisional = TRUE
+/\ included = (u :> 2 @@ v :> 2)
+/\ lastMoot = {}
+/\ aggInputs = {}
+/\ sawFallback = FALSE
+/\ admitted = (u :> FALSE @@ v :> FALSE)
+/\ includeVersion = (u :> 0 @@ v :> 0)
+/\ lastRevised = {}
+
+State 2: <Freeze line 92, col 5 to line 106, col 59 of module ContestFL_Causal>
+/\ phase = "Snapshot"
+/\ everActive = {}
+/\ aggIncludeParent = (u :> 0 @@ v :> 0)
+/\ aggregateCorrect = FALSE
+/\ activatedLater = {}
+/\ sawMoot = FALSE
+/\ lastBatch = {<<"A", u>>, <<"G", "all">>}
+/\ aggAdmitParent = (u :> 1 @@ v :> 1)
+/\ frozen = {<<"A", u>>, <<"G", "all">>}
+/\ windows = 1
+/\ certified = FALSE
+/\ finalizedCount = 0
+/\ retries = 0
+/\ freeCredits = 0
+/\ sawActivation = FALSE
+/\ admitVersion = (u :> 1 @@ v :> 1)
+/\ sawDeactivation = FALSE
+/\ includeParent = (u :> 0 @@ v :> 0)
+/\ provisional = TRUE
+/\ included = (u :> 2 @@ v :> 2)
+/\ lastMoot = {}
+/\ aggInputs = {}
+/\ sawFallback = FALSE
+/\ admitted = (u :> FALSE @@ v :> FALSE)
+/\ includeVersion = (u :> 0 @@ v :> 0)
+/\ lastRevised = {}
+
+State 3: <ResolveSnapshot line 149, col 5 to line 175, col 33 of module ContestFL_Causal>
+/\ phase = "Replace"
+/\ everActive = {u}
+/\ aggIncludeParent = (u :> 0 @@ v :> 0)
+/\ aggregateCorrect = FALSE
+/\ activatedLater = {u}
+/\ sawMoot = TRUE
+/\ lastBatch = {<<"A", u>>, <<"G", "all">>}
+/\ aggAdmitParent = (u :> 1 @@ v :> 1)
+/\ frozen = {}
+/\ windows = 1
+/\ certified = FALSE
+/\ finalizedCount = 0
+/\ retries = 0
+/\ freeCredits = 1
+/\ sawActivation = TRUE
+/\ admitVersion = (u :> 2 @@ v :> 1)
+/\ sawDeactivation = FALSE
+/\ includeParent = (u :> 0 @@ v :> 0)
+/\ provisional = TRUE
+/\ included = (u :> 0 @@ v :> 2)
+/\ lastMoot = {<<"G", "all">>}
+/\ aggInputs = {}
+/\ sawFallback = FALSE
+/\ admitted = (u :> TRUE @@ v :> FALSE)
+/\ includeVersion = (u :> 0 @@ v :> 0)
+/\ lastRevised = {<<"A", u>>}
+
+103 states generated, 103 distinct states found, 83 states left on queue.
+The depth of the complete state graph search is 3.
+The average outdegree of the complete state graph is 5 (minimum is 1, the maximum 16 and the 95th percentile is 16).
+Finished in 00s at (2026-11-13 10:25:45)

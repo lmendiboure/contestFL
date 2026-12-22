@@ -1,0 +1,13 @@
+.git
+.env
+network/
+artifacts/
+review_outputs/
+results/
+figures/
+__pycache__/
+*.pyc
+*.pyo
+*.zip
+*.tar.gz
+*.log

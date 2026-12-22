@@ -1,0 +1,7 @@
+flood_count,quota_per_identity,attempts,honest_successes,rpc_or_setup_errors,median_honest_latency_ms_success_only,flood_mined_success_total,flood_mined_reverted_total,saturated_trials_observed,sustained_saturation_trials_observed,longest_run_80pct_capacity_max,blocks_at_least_80pct_capacity_total,coverage_misses_C1,injected_resolver_timeout_aborts_onchain,honest_latency_p95_all_receipts_ms,honest_latency_p99_all_receipts_ms,max_observed_block_gas_utilization,honest_delay_blocks_p95_success_only
+0,0,8,8,0,1049.629,0,0,0,0,0,0,0,0,1052.6291999999999,1052.92824,0.0409466,1.0
+0,1,8,8,0,998.9884999999999,0,0,0,0,0,0,0,0,1049.21315,1050.10103,0.0454762,1.0
+360,0,8,8,0,945.91,2880,0,8,8,16,128,0,0,954.47825,957.25725,0.9296438,1.0
+360,1,8,8,0,994.417,32,2848,0,0,0,0,0,0,1047.4198000000001,1048.25756,0.464311,1.0
+720,0,8,0,0,,3128,2632,8,8,17,136,0,0,3034.19185,3037.57117,0.9296462,nan
+720,1,8,8,0,945.1815,32,5728,0,0,0,0,0,0,1047.8526,1048.69932,0.7765804,1.0

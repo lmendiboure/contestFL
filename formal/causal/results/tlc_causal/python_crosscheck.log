@@ -1,0 +1,2 @@
+PASS: positive finite-state checks + expected failures in three Python configurations
+NOTE: this cross-check is NOT a TLC execution. Run ./formal/run_causal_tlc.sh separately.
