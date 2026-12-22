@@ -2,6 +2,14 @@
 
 This page summarizes selected results *already present* in the published repository data. It is not a new benchmark report. Consult the raw/summary files for the underlying configurations and repetitions.
 
+## December 2026 recovery experiments
+
+The [December table](../results/reference/recovery_2026_12/summary.csv) separates policy comparisons, network profiles and sequential training. See the [experiment definitions and verification instructions](../results/reference/recovery_2026_12/).
+
+With three staged faults at 100 clients, median gas consumption was 12.10 Mgas for ContestFL, 28.01 Mgas for cached restart and 44.75 Mgas for full restart. Cached restart preserves submissions and republishes decisions. Across the three client counts, savings relative to cached restart ranged from 52.3% to 58.4% using ratios of medians.
+
+At 500 clients, average verifier CPU time was 39.87 ms for ContestFL and 253.77 ms for full-level auditing. Both used the same ledger path and median gas was effectively equal. In five paired sequential Flower trajectories, ContestFL averaged 128.02 rounds/h and eager verification averaged 213.88 rounds/h.
+
 ## Design comparisons and scalability
 
 The reference benchmarks examine single-shot, eager, logging-only, and ContestFL design variants. At 100 clients, the retained comparison reports a ContestFL gas premium over single-shot of approximately 27–31% across the clean and tested fault paths. In the materialized clean-state experiment, gas rises from approximately 1.31 million at 10 clients to 52.94 million at 500 clients.

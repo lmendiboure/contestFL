@@ -24,6 +24,7 @@ else
   echo "Reference figures preserved; set REGENERATE_REFERENCE_FIGURES=1 for explicit regeneration."
 fi
 "$PYTHON_BIN" tools/verify_reference_results.py
+"$PYTHON_BIN" tools/verify_recovery_results.py
 "$PYTHON_BIN" formal/validate_retained_dag.py >/dev/null
 _tmpdir="$(mktemp -d)"
 trap 'rm -rf "$_tmpdir"' EXIT

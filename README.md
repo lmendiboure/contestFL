@@ -22,6 +22,8 @@ The smoke test verifies the workflow; it does not reproduce the full published s
 
 The [extended recovery suite](docs/experiments.md#4-extended-recovery-and-network-experiments) compares recovery with full and cached restarts, measures full-level auditing costs, and runs network and Flower experiments. Run `bash review/run_recovery_suite.sh overnight` on an isolated Docker host for the complete sequence, including pilot checks.
 
+The [December recovery data](results/reference/recovery_2026_12/) include a [summary CSV](results/reference/recovery_2026_12/summary.csv) and six curated archives. Run `python3 tools/verify_recovery_results.py` to check the measurements without Docker.
+
 ## Where to look
 
 | Topic | Location |
