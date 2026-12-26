@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite this version when using the ContestFL software or its archived results."
+type: software
+title: "ContestFL: Accountable post-dispute recovery for cross-organization federated learning"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/lmendiboure/contestFL"
+authors:
+  - family-names: Formery
+    given-names: Yannis
+  - family-names: Mendiboure
+    given-names: Léo
+  - family-names: Villain
+    given-names: Jonathan
+  - family-names: Deniau
+    given-names: Virginie
+  - family-names: Gransart
+    given-names: Christophe
+  - family-names: Chatrie-Roudier
+    given-names: Frédéric
+  - family-names: Didouh
+    given-names: Ahmed
