@@ -1,4 +1,8 @@
-# ContestFL finite-state model
+# ContestFL finite-state models
+
+For Appendix B, use the [causal model and configurations](causal/formal/) and the [verification instructions](../REPRODUCIBILITY_R2.md#appendix-b).
+
+## Recovery-loop abstraction
 
 `ContestFL.tla` abstracts the recovery loop at the level needed for the paper's
 claims: a current checkpoint version, a challenge window, successful revision,

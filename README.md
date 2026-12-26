@@ -2,27 +2,33 @@
 
 **Accountable post-dispute recovery for cross-organization federated learning.**
 
-ContestFL records contestable decisions, manages their dependencies, and supports recovery of a canonical model checkpoint after a successful challenge. This repository contains the Solidity evaluation contract, a Hyperledger Besu/QBFT evaluation harness, Flower integration, formal models, reproducibility scripts, and the data used to produce the paper's experimental comparisons.
+ContestFL repairs a published federated learning decision after a successful challenge. For example, when a client was wrongly rejected, admitting it creates a new inclusion decision. The aggregate must then reflect the corrected input set. ContestFL tracks these dependencies so that unaffected updates can be reused.
 
-## Get started
+[Paper-to-data guide](REPRODUCIBILITY_R2.md) · [December measurements](results/reference/recovery_2026_12/) · [Experiment commands](docs/experiments.md)
 
-Requirements: Linux, Python 3.10+, Bash, GNU Make, and Docker with Compose v2 for blockchain experiments. Java is required for TLA+ TLC. A first run needs Internet access to fetch container images and the configured Solidity compiler.
+## Check the published results offline
+
+From the repository root, use Python 3.10+ and GNU Coreutils. No package installation or blockchain is required.
 
 ```bash
-# Run source checks and validate included reference data (no Docker required)
-./scripts/check_repository.sh
-
-# Run a reduced end-to-end blockchain experiment (Docker required)
-cp .env.example .env
-./scripts/preflight.sh
-./review/run_review_suite.sh smoke
+sha256sum --quiet -c SHA256SUMS
+sha256sum --quiet -c SHA256SUMS_R2
+python3 tools/verify_paper_evidence.py
+python3 tools/verify_recovery_results.py
 ```
 
-The smoke test verifies the workflow; it does not reproduce the full published sample sizes. For a complete reproduction, follow [the experiment guide](docs/experiments.md).
+The first script verifies ten TLC logs and checks 96 admission trials plus four timeouts. The second checks the December measurements against the [summary CSV](results/reference/recovery_2026_12/summary.csv). To regenerate the paired recovery plot, follow the [Figure 4 instructions](REPRODUCIBILITY_R2.md#figure-4).
 
-The [extended recovery suite](docs/experiments.md#4-extended-recovery-and-network-experiments) compares recovery with full and cached restarts, measures full-level auditing costs, and runs network and Flower experiments. Run `bash review/run_recovery_suite.sh overnight` on an isolated Docker host for the complete sequence, including pilot checks.
+## Run a new experiment
 
-The [December recovery data](results/reference/recovery_2026_12/) include a [summary CSV](results/reference/recovery_2026_12/summary.csv) and six curated archives. Run `python3 tools/verify_recovery_results.py` to check the measurements without Docker.
+Follow the [setup guide](docs/reproduce.md) to install the Python dependencies and run the local tests. Use an isolated Linux host with Docker Compose v2 and the stock configuration. The first run downloads images and the Solidity compiler.
+
+```bash
+bash scripts/preflight.sh
+bash review/run_recovery_suite.sh smoke paired
+```
+
+This runs one repetition per paired setting. Check `review_outputs/<run-id>/campaign.log` for failed stages before interpreting the data. For the full recovery campaign, including pilot checks, use `bash review/run_recovery_suite.sh overnight`. Run only one campaign at a time. See [Experiments](docs/experiments.md) for individual workloads and [Results](docs/results.md) for interpretation.
 
 ## Where to look
 
@@ -41,7 +47,7 @@ The `review/` path is retained because the experiment launchers and imports use 
 
 ## Data and reproducibility
 
-The repository includes reference experiment archives under `results/reference/` and small result tables under `evidence/revision_2026_11/`. The larger multi-round Flower traces, EVM receipts, and related evidence are distributed as a separate research artifact; see [Data and provenance](docs/data-and-provenance.md). Results from distinct experimental setups are described separately in the guide, rather than combined into a single benchmark.
+The repository includes reference experiment archives under `results/reference/` and small result tables under `evidence/revision_2026_11/`. The larger multi-round Flower traces, EVM receipts, and related evidence are distributed as Supplement S2; see [Data and provenance](docs/data-and-provenance.md). Results from distinct experimental setups are described separately in the guide, rather than combined into a single benchmark.
 
 **Security:** the Docker/Besu network is an isolated evaluation environment with test accounts. Never connect it to public networks or use it with real assets or production credentials.
 

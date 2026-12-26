@@ -12,8 +12,15 @@ All chain accounts are for an **isolated test network**. Do not expose RPC port 
 
 ## Local checks (no Docker required)
 
+For an offline check of the paper alone, follow the [evidence guide](../REPRODUCIBILITY_R2.md). For development, run the following from the repository root. The example uses Python 3.12. Keep the environment active when launching experiments. Install Git, unzip and flock on the host.
+
 ```bash
-./scripts/check_repository.sh
+python3.12 -m venv ../contestfl-venv
+source ../contestfl-venv/bin/activate
+python -m pip install -r requirements.txt
+sha256sum --quiet -c SHA256SUMS
+sha256sum --quiet -c SHA256SUMS_R2
+bash scripts/check_repository.sh
 python3 tools/verify_reference_results.py
 ```
 
@@ -22,9 +29,9 @@ The repository check performs shell/Python validation, unit tests, reference-dat
 ## Minimal blockchain run
 
 ```bash
-cp .env.example .env
-./scripts/preflight.sh
-./review/run_review_suite.sh smoke
+test -e .env || cp .env.example .env
+bash scripts/preflight.sh
+bash review/run_review_suite.sh smoke
 ```
 
 The run creates logs and stage status information under `review_outputs/`. A failed stage stops the campaign. Inspect the files produced before attributing new observations to an experiment.
@@ -33,10 +40,10 @@ The run creates logs and stage status information under `review_outputs/`. A fai
 
 ```bash
 # Design and reference campaigns
-SUITE=paper ./run_all_from_scratch.sh
+SUITE=paper bash run_all_from_scratch.sh
 
 # Additional dependent-correction, adversarial and multi-round stages
-BASE_RUN_ID=contestfl_full ./review/run_review_suite.sh full
+BASE_RUN_ID=contestfl_full bash review/run_review_suite.sh full
 ```
 
 These commands may recreate the isolated chain. Do not run concurrently. Preserve the generated run directory and environment metadata if results will be reported.

@@ -15,7 +15,7 @@ The source contract used for the additional November on-chain and Flower campaig
 a0f9c03ba39e3ce92ce505e3b3b17c7f6a3c7c7e42da18efa5ee8339d42f567b
 ```
 
-The larger November archive with EVM receipts, complete model checkpoints, and raw traces is **not committed in the Git repository**. The corresponding archived evidence bundle is identified in `provenance/experiment_sources.json`. Make that archive available as a versioned release asset or DOI-backed dataset when publishing the artifact; the source repo alone does not contain every large raw file.
+The larger November archive with EVM receipts, complete model checkpoints, and raw traces is **not committed in the Git repository**. The corresponding archived evidence bundle is identified in `provenance/experiment_sources.json`. Supplement S2 distributes the same bytes under the name `ContestFL_S2_Experimental_Archive.zip` (SHA-256 `f603f545ee3f9d799c45385eb0e887cac7c6bd29908eb8f7236e289b212bdb96`).
 
 ## Validation
 
@@ -23,8 +23,9 @@ The larger November archive with EVM receipts, complete model checkpoints, and r
 ./scripts/check_repository.sh
 python3 tools/verify_reference_results.py
 sha256sum -c SHA256SUMS
+sha256sum -c SHA256SUMS_R2
 ```
 
-`SHA256SUMS` records published repository files (not generated runtime state). The file under `provenance/experiment_sources.json` records the underlying measured-source hashes and the separate evidence-bundle hash. It provides traceability without distributing author correspondence or intermediary working notes.
+The two lists cover the base distribution and the additional evidence respectively. The JSON index in `provenance/source_files.json` covers both lists except itself and the checksum files. The file under `provenance/experiment_sources.json` records the underlying measured-source hashes and the separate evidence-bundle hash. It provides traceability without distributing author correspondence or intermediary working notes.
 
 The reference and additional measurement groups use different configurations. The individual result tables and commands, rather than the repository packaging date, establish the interpretation of each result.
