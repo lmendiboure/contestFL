@@ -7,7 +7,7 @@ source "$ROOT/scripts/common.sh"
 PYTHON_BIN="$(resolve_python)"
 cd "$ROOT"
 
-find . -type f -name '*.sh' -print0 | sort -z | xargs -0 -n1 bash -n
+find . -type d \( -name .git -o -name .venv -o -name venv -o -name review_outputs -o -name results \) -prune -o -type f -name '*.sh' -print0 | sort -z | xargs -0 -n1 bash -n
 "$PYTHON_BIN" -m compileall -q bench ml tools formal review tests
 "$PYTHON_BIN" -m unittest discover -s tests -v
 # Reference PDFs are retained release artifacts. Matplotlib PDF metadata may

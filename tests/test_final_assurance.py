@@ -74,11 +74,11 @@ class HarnessStaticTests(unittest.TestCase):
         self.assertIn('published_checkpoint!=checkpoint',code)
 
     def test_one_besu_network_and_prior_results_unmodified(self):
-        script=(ROOT/'review/run_final_assurance.sh').read_text()
+        script=(ROOT/'scripts/campaigns/cascade.sh').read_text()
         self.assertIn('start_clean_besu',script)
         self.assertIn('liveness_probe',script)
         self.assertIn('compare_${spec}',script)
-        self.assertNotIn('run_v4_extended.sh run',script)
-        self.assertNotIn('run_flower_multiround.sh run',script)
+        self.assertNotIn('extended_v4.sh run',script)
+        self.assertNotIn('flower.sh run',script)
 
 if __name__=='__main__':unittest.main()

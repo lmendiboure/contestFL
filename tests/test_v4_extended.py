@@ -80,11 +80,11 @@ class ConsolidationTests(unittest.TestCase):
             self.assertEqual(r["injected_unresolved_resolver_aborts_onchain"], 1)
 
     def test_launcher_preserves_v3_and_is_explicit_about_scale(self):
-        script=(Path(__file__).resolve().parents[1]/"review/run_v4_extended.sh").read_text()
+        script=(Path(__file__).resolve().parents[1]/"scripts/historical/extended_v4.sh").read_text()
         self.assertIn('n500_d4096_r6', script)
         self.assertIn('EXT_HEAVY_500MB', script)
         self.assertIn('resolver-timeout-probe', script)
-        self.assertNotIn('run_focused_v3.sh focused', script)
+        self.assertNotIn('focused_v3.sh focused', script)
 
 
 if __name__ == "__main__": unittest.main()

@@ -11,7 +11,7 @@ class TargetedExtensionTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.runner = (ROOT / "bench" / "run_scenarios.py").read_text(encoding="utf-8")
         cls.analysis = (ROOT / "bench" / "analyze_targeted_extension.py").read_text(encoding="utf-8")
-        cls.shell = (ROOT / "run_targeted_extension.sh").read_text(encoding="utf-8")
+        cls.shell = (ROOT / "scripts/reference/scaling.sh").read_text(encoding="utf-8")
 
     def test_scenarios_registered(self) -> None:
         self.assertIn('"affected_decisions": scenario_affected_decisions', self.runner)

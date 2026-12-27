@@ -18,10 +18,8 @@ For an offline check of the paper alone, follow the [evidence guide](../REPRODUC
 python3.12 -m venv ../contestfl-venv
 source ../contestfl-venv/bin/activate
 python -m pip install -r requirements.txt
-sha256sum --quiet -c SHA256SUMS
-sha256sum --quiet -c SHA256SUMS_R2
-bash scripts/check_repository.sh
-python3 tools/verify_reference_results.py
+make verify
+make check
 ```
 
 The repository check performs shell/Python validation, unit tests, reference-data integrity checks, and bounded auxiliary formal checks. Docker/Web3-dependent tests can be skipped if optional dependencies are unavailable. This check does not reproduce an on-chain measurement.
@@ -30,23 +28,26 @@ The repository check performs shell/Python validation, unit tests, reference-dat
 
 ```bash
 test -e .env || cp .env.example .env
-bash scripts/preflight.sh
-bash review/run_review_suite.sh smoke
+make setup
+make experiment NAME=recovery PROFILE=smoke
 ```
 
-The run creates logs and stage status information under `review_outputs/`. A failed stage stops the campaign. Inspect the files produced before attributing new observations to an experiment.
+The run creates logs and stage status information under `review_outputs/`. Inspect the final status before using the results.
 
 ## Complete campaigns
 
 ```bash
+# December suite with pilots
+make reproduce
+
 # Design and reference campaigns
-SUITE=paper bash run_all_from_scratch.sh
+SUITE=paper bash scripts/campaigns/reference.sh
 
 # Additional dependent-correction, adversarial and multi-round stages
-BASE_RUN_ID=contestfl_full bash review/run_review_suite.sh full
+BASE_RUN_ID=contestfl_full bash scripts/campaigns/conformance.sh full
 ```
 
-These commands may recreate the isolated chain. Do not run concurrently. Preserve the generated run directory and environment metadata if results will be reported.
+Choose one command. The full integrated campaign includes the reference benchmarks. These commands may recreate the isolated chain. Do not run concurrently. Preserve the generated run directory and environment metadata if results will be reported.
 
 ## Analysis and retained data
 

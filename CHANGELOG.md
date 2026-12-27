@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Add Make targets for evidence checks, command previews and ten experiment profiles.
+- Group launchers under scripts/campaigns, scripts/reference and scripts/historical. Preserve the measured data, contracts, seeds and original output conventions.
+- Run shell dependencies through Bash even on filesystems without executable mode bits.
+
 ## 1.0.0 — 26 December 2026
 
 - Bundle the causal TLA+ model and logs, sustained-load trials and December recovery measurements with offline verification scripts.

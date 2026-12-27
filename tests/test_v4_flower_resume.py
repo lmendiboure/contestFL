@@ -68,7 +68,7 @@ class AuditTrailTests(unittest.TestCase):
             self.assertFalse(manifest['completed_all_stages'])
 
     def test_resume_launcher_refuses_overwriting_prior_results(self):
-        text = (ROOT / 'review/resume_v4_extended_flower.sh').read_text()
+        text = (ROOT / 'scripts/historical/resume_flower_v4.sh').read_text()
         self.assertIn('Refusing to overwrite existing Flower policy CSV', text)
         self.assertIn('REUSE previously measured Flower training', text)
         self.assertIn('resume_network_and_contracts', text)

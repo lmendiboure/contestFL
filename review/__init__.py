@@ -1,1 +1,1 @@
-"""Reviewer-oriented, explicit-scope experiments for ContestFL."""
+"""ContestFL recovery workloads, evidence checks and result analysis."""

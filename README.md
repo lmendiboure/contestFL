@@ -6,7 +6,7 @@ This repository contains the reference implementation, formal models, experiment
 > Yannis Formery, Léo Mendiboure, Jonathan Villain, Virginie Deniau, Christophe Gransart, Frédéric Chatrie-Roudier and Ahmed Didouh  
 > Under review at the *Journal of Information Security and Applications* (JISA).
 
-**Version 1.0.0** preserves the code and measurements from [`f32394a`](https://github.com/lmendiboure/contestFL/tree/f32394ac0e2320319b3ab7debbde62f3cb1c6b8d), the snapshot cited in the manuscript. See [Citation](#citation) for reuse.
+For the exact implementation and data used in the paper, see [`f32394a`](https://github.com/lmendiboure/contestFL/tree/f32394ac0e2320319b3ab7debbde62f3cb1c6b8d). See [Citation](#citation) for reuse.
 
 ContestFL repairs a published federated learning decision after a successful challenge. For example, when a client was wrongly rejected, admitting it creates a new inclusion decision. The aggregate must then reflect the corrected input set. ContestFL tracks these dependencies so that unaffected updates can be reused.
 
@@ -14,27 +14,31 @@ ContestFL repairs a published federated learning decision after a successful cha
 
 ## Check the reported results offline
 
-From the repository root, use Python 3.10+ and GNU Coreutils. No package installation or blockchain is required.
+Run the following command at the repository root with GNU Make, GNU Coreutils and Python 3.10+.
 
 ```bash
-sha256sum --quiet -c SHA256SUMS
-sha256sum --quiet -c SHA256SUMS_R2
-python3 tools/verify_paper_evidence.py
-python3 tools/verify_recovery_results.py
+make verify
 ```
 
-The first script verifies ten TLC logs and checks 96 admission trials plus four timeouts. The second checks the December measurements against the [summary CSV](results/reference/recovery_2026_12/summary.csv). To regenerate the paired recovery plot, follow the [Figure 4 instructions](REPRODUCIBILITY_R2.md#figure-4).
+This checks both checksum lists, ten TLC logs, 96 challenge-admission trials, four resolver timeouts and the [December measurements](results/reference/recovery_2026_12/summary.csv). It needs no Docker daemon or Python packages. The [evidence guide](REPRODUCIBILITY_R2.md) gives the underlying commands and explains how to regenerate Figure 4.
 
 ## Run a new experiment
 
-Follow the [setup guide](docs/reproduce.md) to install the Python dependencies and run the local tests. Use an isolated Linux host with Docker Compose v2 and the stock configuration. The first run downloads images and the Solidity compiler.
+Start with `make help`. You can preview a command before installing any dependencies.
 
 ```bash
-bash scripts/preflight.sh
-bash review/run_recovery_suite.sh smoke paired
+make plan NAME=recovery
 ```
 
-This runs one repetition per paired setting. Check `review_outputs/<run-id>/campaign.log` for failed stages before interpreting the data. For the full recovery campaign, including pilot checks, use `bash review/run_recovery_suite.sh overnight`. Run only one campaign at a time. See [Experiments](docs/experiments.md) for individual workloads and [Results](docs/results.md) for interpretation.
+For measurements, follow the [installation guide](docs/reproduce.md) and use a dedicated Linux host with Docker Compose v2. The launchers may recreate the test network. Run one campaign at a time.
+
+```bash
+make check
+make setup
+make experiment NAME=recovery PROFILE=smoke
+```
+
+The smoke profile runs one repetition per paired setting. Inspect `review_outputs/<run-id>/campaign.log` for failures. Use `PROFILE=full` for the measured repetition counts or `make reproduce` for the six December groups with pilot checks. See the [experiment guide](docs/experiments.md) for workload names, reference campaigns and output paths.
 
 ## Where to look
 
@@ -44,12 +48,13 @@ This runs one repetition per paired setting. Check `review_outputs/<run-id>/camp
 | Blockchain workloads, policies, and analysis | [`bench/`](bench/) and [`review/`](review/) |
 | Flower multi-round workloads | [`ml/`](ml/) and [`review/`](review/) |
 | Formal model and TLC configurations | [`formal/`](formal/) |
+| Campaign orchestration | [Campaigns](scripts/campaigns/) · [Reference benchmarks](scripts/reference/) · [Historical profiles](scripts/historical/) |
 | Experiment commands | [Experiments](docs/experiments.md) |
 | Installation and execution | [Reproduction guide](docs/reproduce.md) |
 | Reference results and result interpretation | [Results](docs/results.md) |
 | Dataset provenance and checksums | [Data and provenance](docs/data-and-provenance.md) |
 
-The `review/` path is retained because the experiment launchers and imports use it. It contains executable research code, not reviewer correspondence.
+The Make targets above are the preferred entry points. Output directories retain their original names so that the analysis and resume tools can read existing runs.
 
 ## Data and reproducibility
 

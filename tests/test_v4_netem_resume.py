@@ -52,7 +52,7 @@ class NetemResumeTests(unittest.TestCase):
             (out/'flower/seed_20261212/paired_flower_policies.csv').unlink()
             with self.assertRaisesRegex(ValueError,'missing Flower'):validate(out)
     def test_launcher_uses_explicit_bash_for_netem(self):
-        for name in ('review/run_v4_extended.sh', 'review/resume_v4_extended_flower.sh', 'review/resume_v4_extended_netem.sh'):
+        for name in ('scripts/historical/extended_v4.sh', 'scripts/historical/resume_flower_v4.sh', 'scripts/historical/resume_network_v4.sh'):
             script=(ROOT/name).read_text()
             self.assertNotIn('step netem_apply tools/netem.sh',script)
             self.assertIn('bash tools/netem.sh apply',script)

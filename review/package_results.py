@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create checksummed run manifest and archive of reviewer-specific output."""
+"""Create checksummed run manifest and archive of campaign outputs."""
 from __future__ import annotations
 
 import argparse

@@ -92,7 +92,7 @@ class ContractAndRunnerTests(unittest.TestCase):
         example = (ROOT / '.env.example')
         self.assertTrue(example.exists())
         self.assertIn('BESU_IMAGE=', example.read_text())
-        launcher = (ROOT / 'review/run_review_suite.sh').read_text()
+        launcher = (ROOT / 'scripts/campaigns/conformance.sh').read_text()
         self.assertIn('late_challenge_flood', launcher)
         self.assertIn('paired_policies', launcher)
         self.assertIn('original_paper_full', launcher)

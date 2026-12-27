@@ -1,4 +1,4 @@
-"""Pure, dependency-free plan for the multi-epoch reviewer causal-chain test."""
+"""Pure, dependency-free plan for the multi-epoch causal-chain test."""
 from __future__ import annotations
 
 import hashlib

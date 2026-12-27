@@ -126,7 +126,7 @@ def main() -> None:
     output_table(args.output_dir / "paired_policies_summary.csv", summary)
     output_table(args.output_dir / "paired_policies_effects.csv", comparisons)
     lines = [
-        "# ContestFL reviewer campaign — paired protocol policy comparison",
+        "# ContestFL paired policy comparison",
         "", "All rows are on-chain observations. **Only successful runs** contribute to",
         "latency/gas medians; failures remain in the success-rate denominator.",
         "Paired differences use identical input update arrays, workload, and seed per repetition.",

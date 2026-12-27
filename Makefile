@@ -43,21 +43,45 @@ DOCKER_TOOL = docker run --rm --env-file .env \
 
 .PHONY: help tools selftest reference-figures bootstrap up status deploy benchmark local optimistic fuzz analyze down logs network-clean smoke campaign-quick campaign-paper campaign-core campaign-stable netem-apply netem-clear netem-probe netem-preflight campaign-network-extension campaign-watcher-extension campaign-bounded-gas-contention
 
-help:
-	@echo "ContestFL evaluation"
-	@echo "  ./run_campaign.sh quick|stable|core|paper|exhaustive"
-	@echo "  ./run_final_extension.sh        # confirmation + 7 validators + replay + RTT"
-	@echo "  ./run_network_extension.sh      # RTT extension only"
-	@echo "  ./run_competitor_extension.sh   # representative competitors + figures"
-	@echo "  ./run_targeted_extension.sh     # final targeted scaling/robustness runs"
-	@echo "  ./run_realism_extensions.sh     # root-only + Flower/MNIST + controlled RTT"
-	@echo "  ./run_watcher_extension.sh      # 30-run 100/1000 MiB watcher statistics"
-	@echo "  ./run_bounded_gas_contention.sh # bounded block-gas + honest finalization"
-	@echo "  make netem-preflight VALIDATORS=4"
-	@echo "  make smoke"
-	@echo "  make selftest"
-	@echo "  make reference-figures"
+.DEFAULT_GOAL := help
+.PHONY: setup verify check experiment plan reproduce figures
+experiment plan: export PROFILE ?= smoke
+experiment plan: export NAME ?=
 
+help:
+	@echo "ContestFL | Run from the repository root"
+	@echo "  make verify                       Check archived results offline (standard library)"
+	@echo "  make check                        Run source checks and local tests"
+	@echo "  make figures                      Rebuild Figure 4 with Matplotlib"
+	@echo "  make setup                        Check Docker, Compose and host tools"
+	@echo "  make smoke                        Run the original quick core campaign"
+	@echo "  make plan NAME=recovery           Preview a command without starting Docker"
+	@echo "  make experiment NAME=recovery     Run one workload (PROFILE=smoke or full)"
+	@echo "  make reproduce                    December suite with pilots (dedicated Docker host)"
+	@echo "  Names: recovery cascade network stress flower scalability congestion monitoring baselines commitments"
+	@echo "  See docs/experiments.md for the other campaigns and results."
+
+setup:
+	@bash scripts/preflight.sh
+
+verify:
+	@sha256sum --quiet -c SHA256SUMS
+	@sha256sum --quiet -c SHA256SUMS_R2
+	@python3 tools/verify_reference_results.py
+	@python3 tools/verify_paper_evidence.py
+	@python3 tools/verify_recovery_results.py
+
+check:
+	@bash scripts/check_repository.sh
+
+figures:
+	@python3 tools/plot_figure4.py
+
+experiment plan:
+	@bash scripts/experiment.sh "$$NAME" "$$PROFILE" $(if $(filter plan,$@),plan,run)
+
+reproduce:
+	@bash scripts/campaigns/recovery.sh overnight
 
 reference-figures: tools
 	@$(DOCKER_TOOL) python tools/plot_reference_results.py
@@ -151,13 +175,13 @@ network-clean: down
 	@rm -rf network/runtime network/work network/contracts.json network/docker-compose.generated.yml
 
 smoke:
-	@./run_campaign.sh quick
+	@bash scripts/reference/core.sh quick
 
 campaign-quick:
-	@./run_campaign.sh quick
+	@bash scripts/reference/core.sh quick
 
 campaign-paper:
-	@./run_campaign.sh paper
+	@bash scripts/reference/core.sh paper
 
 OPTIMISTIC_CLIENTS ?= 10,25,50
 UPDATE_BYTES_LIST ?= 4096,262144,1048576,10485760
@@ -168,11 +192,11 @@ FUZZ_SEQUENCES ?= 10000
 FUZZ_MAX_STEPS ?= 40
 
 campaign-core:
-	@./run_campaign.sh core
+	@bash scripts/reference/core.sh core
 
 .PHONY: campaign-stable
 campaign-stable:
-	@./run_campaign.sh stable
+	@bash scripts/reference/core.sh stable
 
 .PHONY: replay-scaling analyze-final-extension campaign-final-extension
 
@@ -198,7 +222,7 @@ analyze-final-extension: tools
 	@$(DOCKER_TOOL) python bench/analyze_final_extension.py --run-dir $(RESULT_DIR)
 
 campaign-final-extension:
-	@./run_final_extension.sh
+	@bash scripts/reference/committee_replay.sh
 
 
 NETEM_RTT_MS ?= 20
@@ -218,7 +242,7 @@ netem-preflight:
 	@bash tools/netem.sh preflight $(VALIDATORS) $(NETEM_RTT_MS)
 
 campaign-network-extension:
-	@./run_network_extension.sh
+	@bash scripts/reference/rtt.sh
 
 .PHONY: competitor-benchmark analyze-competitors campaign-competitors
 
@@ -252,7 +276,7 @@ analyze-competitors: tools
 	@echo "Bundle:  $(RESULT_DIR).zip"
 
 campaign-competitors:
-	@./run_competitor_extension.sh
+	@bash scripts/reference/baselines.sh
 
 .PHONY: analyze-targeted campaign-targeted
 
@@ -263,7 +287,7 @@ analyze-targeted: tools
 	@echo "Bundle:  $(RESULT_DIR).zip"
 
 campaign-targeted:
-	@./run_targeted_extension.sh
+	@bash scripts/reference/scaling.sh
 
 # --- Realism extensions -------------------------------------------------
 FLOWER_IMAGE ?= contestfl-flower-mnist:local
@@ -294,33 +318,33 @@ analyze-root-only: tools
 	@$(DOCKER_TOOL) python bench/analyze_merkle_gas_audit.py --run-dir $(RESULT_DIR)
 
 campaign-root-only:
-	@./run_root_only_ablation.sh
+	@bash scripts/reference/root_only.sh
 
 flower-image:
 	@docker build -t $(FLOWER_IMAGE) -f Dockerfile.flower .
 
 campaign-flower:
-	@./run_flower_mnist_e2e.sh
+	@bash scripts/reference/flower_round.sh
 
 campaign-network-smoke:
-	@./run_network_smoke.sh
+	@bash scripts/reference/validator_delay.sh
 
 campaign-realism:
-	@./run_realism_extensions.sh
+	@bash scripts/reference/integration.sh
 
 
 campaign-smt-offchain:
-	@./run_smt_offchain.sh
+	@bash scripts/reference/sparse_tree.sh
 
 .PHONY: campaign-root-depth-sensitivity
 campaign-root-depth-sensitivity:
-	@./run_root_depth_sensitivity.sh
+	@bash scripts/reference/merkle_depth.sh
 
 # --- Additional validation campaigns ------------------------------------
 .PHONY: campaign-watcher-extension campaign-bounded-gas-contention
 
 campaign-watcher-extension:
-	@./run_watcher_extension.sh
+	@bash scripts/reference/watcher.sh
 
 campaign-bounded-gas-contention:
-	@./run_bounded_gas_contention.sh
+	@bash scripts/reference/burst.sh

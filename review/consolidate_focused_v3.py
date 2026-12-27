@@ -211,7 +211,7 @@ def write_report(path, outcomes, effects):
               "- The chosen 'sized' window is a projection from measured local watcher time plus modeled bandwidth and object-store RTT; it does **not** prove C1 under adversarial load.",
               "- The 'short' window is a diagnostic sensitivity, not a production design recommendation.",
               "- Gas represents EVM resource use, not monetary cost. The external evidence policy/resolver assumptions remain explicit.",
-              "- If the reviewer claim requires complete FL throughput, use the separate Flower path; do not relabel protocol completions as training throughput.",
+              "- Use the separate Flower experiment for training throughput. Protocol completions exclude training time.",
               "- Conditional medians refer ONLY to runs with an independently checked on-chain correct checkpoint; the correctness counts must accompany any figure.",
               ""]
     path.write_text("\n".join(lines), encoding="utf-8")

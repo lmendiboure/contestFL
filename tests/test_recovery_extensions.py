@@ -77,11 +77,11 @@ class Unattended(unittest.TestCase):
         base = Path(__file__).resolve().parents[1]
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
-            for path in ('review/run_recovery_suite.sh','review/collect_recovery.py',
+            for path in ('scripts/campaigns/recovery.sh','review/collect_recovery.py',
                          'contracts/ContestFLExperiment.sol','.env.example'):
-                (root/path).parent.mkdir(exist_ok=True)
+                (root/path).parent.mkdir(parents=True,exist_ok=True)
                 shutil.copyfile(base/path,root/path)
-            (root/'scripts').mkdir()
+            (root/'scripts/reference').mkdir()
             (root/'scripts/check_repository.sh').write_text('exit 0\n')
             for cmd in ('docker','make','flock','sleep'):
                 fake=root/cmd
@@ -90,20 +90,20 @@ class Unattended(unittest.TestCase):
             for script in ('review/analyze_causal_chain.py','review/analyze_policies.py',
                            'review/check_wan_matrix.py'):
                 (root/script).write_text('pass\n')
-            for name in ('run_final_assurance','run_flower_multiround'):
-                (root/'review'/f'{name}.sh').write_text('echo "$1" >> '+name+'.txt\n')
-            (root/'run_network_smoke.sh').write_text(
+            for name in ('cascade','flower'):
+                (root/'scripts/campaigns'/f'{name}.sh').write_text('echo "$1" >> '+name+'.txt\n')
+            (root/'scripts/reference/validator_delay.sh').write_text(
                 'echo "$CONTESTFL_PROFILE $NETWORK_ROUNDS" >> calls.txt\n'
                 'if [[ "$CONTESTFL_PROFILE" == stress ]]; then exit 31; fi\n'
                 'mkdir -p "results/runs/$RUN_ID"\n'
                 'echo ok > "results/runs/$RUN_ID/test.csv"\n')
-            result=subprocess.run(['bash','review/run_recovery_suite.sh','overnight'],
+            result=subprocess.run(['bash','scripts/campaigns/recovery.sh','overnight'],
                 cwd=root,env=dict(os.environ,PATH=str(root)+':'+os.environ['PATH']),
                 capture_output=True,text=True,timeout=25)
             self.assertEqual(result.returncode,1,result.stderr)
             self.assertEqual((root/'calls.txt').read_text().splitlines(),
                              ['recovery 1','recovery 10','stress 1','scale 10'])
-            self.assertEqual((root/'run_flower_multiround.txt').read_text(),'smoke\nrun\n')
+            self.assertEqual((root/'flower.txt').read_text(),'smoke\nrun\n')
             bundles=list((root/'review_outputs').glob('*_results.zip'))
             self.assertEqual(len(bundles),1)
             with zipfile.ZipFile(bundles[0]) as z:

@@ -1,32 +1,70 @@
 # Experimental evaluation
 
-The repository provides the experiments used to evaluate ContestFL's design choices, recovery behavior, and execution costs. The commands below operate on an isolated Besu/QBFT test network. Their outputs are saved under `results/runs/` or `review_outputs/`; do not interpret a reduced smoke run as a reproduction of the reported sample sizes.
+Choose **one workload** with `make experiment NAME=… PROFILE=…`. The default profile is `smoke`. Preview either profile with `make plan`. A plan prints the exact command without starting containers or creating files.
+
+```bash
+make plan NAME=network PROFILE=full
+make experiment NAME=network PROFILE=smoke
+```
+
+| NAME | Workload | Full profile |
+|---|---|---|
+| `recovery` | Matched restarts, targeted recovery and eager comparison | 15 repetitions per setting |
+| `cascade` | Independent full-level audit and termination probes | December cascade group |
+| `network` | Validator RTT sensitivity | 10 repetitions per cell |
+| `stress` | RTT with configured jitter and loss | 10 repetitions per cell |
+| `flower` | Sequential Flower training | Five paired trajectories |
+| `scalability` | 1,000 logical clients | Feasibility pilot followed by measurements |
+| `congestion` | Finite bursts (Table 11) | 5, 10 and 30 Mgas block limits |
+| `monitoring` | Local watcher costs | Both cache modes |
+| `baselines` | Design comparisons | Clean and faulty rounds |
+| `commitments` | Root-only ablation | 10, 100 and 500 clients |
+
+The first six groups write campaign status and bundles under `review_outputs/`. Network raw data and the four reference workloads use `results/runs/`. A failed run can leave partial files. Use status logs to distinguish completed trials from pilot and interrupted runs.
+
+**Which command should I use?**
+
+- `make verify` checks archived evidence, including the sustained-load admission data in Table 12. The burst experiment in Table 11 measures a different workload.
+- `make smoke` runs the original quick core campaign. For a single group, use `make experiment NAME=…`.
+- `make reproduce` runs the December recovery suite with pilots. The reference benchmarks, November campaigns and formal checks are separate and described below.
+
+For live experiments, use an isolated Docker host. Never run two campaigns against the same network. [Installation and prerequisites](reproduce.md) · [Paper-to-data guide](../REPRODUCIBILITY_R2.md)
+
+### Launcher layout
+
+The dispatcher in [scripts/experiment.sh](../scripts/experiment.sh) chooses a profile. Implementation scripts live in three directories.
+
+- [campaigns](../scripts/campaigns/) coordinates reference runs, conformance, matched recovery, independent auditing, expiry and sequential training.
+- [reference](../scripts/reference/) contains individual benchmarks and network setup for the reference evaluation.
+- [historical](../scripts/historical/) preserves earlier workload definitions and resume tools for existing v3 and v4 runs. Keep their original run IDs and output directories. Never merge partial runs into the December samples.
+
+Existing `run_*.sh` commands at the repository root and shell commands in `review/` forward their arguments and exit status to these scripts. New automation should use Make. The Python package retains its import name so scripts from earlier campaigns can still load it.
 
 ## 1. Design comparisons and scalability
 
 To run the complete reference evaluation:
 
 ```bash
-cp .env.example .env
-SUITE=paper ./run_all_from_scratch.sh
+test -e .env || cp .env.example .env
+SUITE=paper bash scripts/campaigns/reference.sh
 ```
 
 Individual campaigns can be launched separately:
 
 | Experiment | Command | Purpose |
 |---|---|---|
-| Core recovery and fault scenarios | `./run_campaign.sh stable` | Challenge and correction outcomes |
-| Comparison designs | `./run_competitor_extension.sh` | Verification strategies on a common evaluation substrate |
-| Scaling and recovery chains | `./run_targeted_extension.sh` | Client count, dependency and replay effects |
-| Authenticated-state ablation | `./run_root_only_ablation.sh` | Root-only versus materialized state |
-| Merkle depth | `./run_root_depth_sensitivity.sh` | Proof-size/depth sensitivity |
-| Flower integration | `./run_flower_mnist_e2e.sh` | Training-to-checkpoint integration |
-| Network-delay sensitivity | `./run_network_smoke.sh` | Controlled validator delay sensitivity |
-| Off-chain authenticated-state costs | `./run_smt_offchain.sh` | State and proof operations |
-| Watcher work | `./run_watcher_extension.sh` | Inspection time and challenge-window inputs |
-| Bounded contention | `./run_bounded_gas_contention.sh` | Transaction capacity and challenge bursts |
-| Auxiliary formal analysis | `./formal/run_auxiliary_checks.sh` | Bounded rule and dependency checks |
-| TLC configurations | `./formal/run_tlc.sh` | Finite-state lifecycle checks |
+| Core recovery and fault scenarios | `bash scripts/reference/core.sh stable` | Challenge and correction outcomes |
+| Comparison designs | `bash scripts/reference/baselines.sh` | Verification strategies on a common evaluation substrate |
+| Scaling and recovery chains | `bash scripts/reference/scaling.sh` | Client count, dependency and replay effects |
+| Authenticated-state ablation | `bash scripts/reference/root_only.sh` | Root-only versus materialized state |
+| Merkle depth | `bash scripts/reference/merkle_depth.sh` | Proof-size/depth sensitivity |
+| Flower integration | `bash scripts/reference/flower_round.sh` | Training-to-checkpoint integration |
+| Network-delay sensitivity | `bash scripts/reference/validator_delay.sh` | Controlled validator delay sensitivity |
+| Off-chain authenticated-state costs | `bash scripts/reference/sparse_tree.sh` | State and proof operations |
+| Watcher work | `bash scripts/reference/watcher.sh` | Inspection time and challenge-window inputs |
+| Bounded contention | `bash scripts/reference/burst.sh` | Transaction capacity and challenge bursts |
+| Auxiliary formal analysis | `bash formal/run_auxiliary_checks.sh` | Bounded rule and dependency checks |
+| TLC configurations | `bash formal/run_tlc.sh` | Finite-state lifecycle checks |
 
 Raw reference archives and readable summaries are in `results/reference/`. The comparison contracts implement controlled architectural design points. They should not be described as independent reimplementations of named external systems.
 
@@ -36,22 +74,22 @@ The additional workload drivers under `review/` cover dependent corrections, adv
 
 ```bash
 # Source checks and a reduced experiment
-./review/run_review_suite.sh check
-./review/run_review_suite.sh smoke
+bash scripts/campaigns/conformance.sh check
+bash scripts/campaigns/conformance.sh smoke
 
 # Full integrated campaign (substantial runtime and disk usage)
-BASE_RUN_ID=contestfl_reproduction ./review/run_review_suite.sh full
+BASE_RUN_ID=contestfl_reproduction bash scripts/campaigns/conformance.sh full
 ```
 
-Individual drivers can be used where a narrower reproduction is needed, including `review/run_causal_v4.sh`, `review/run_flower_multiround.sh`, `review/run_termination_liveness.sh`, and `review/run_final_assurance.sh`. These entry points may manage or restart the dedicated Besu network. **Do not run multiple blockchain campaigns concurrently against the same Docker environment.**
+Individual drivers can be used where a narrower reproduction is needed, including `scripts/historical/causal_v4.sh`, `scripts/campaigns/flower.sh`, `scripts/campaigns/expiry.sh`, and `scripts/campaigns/cascade.sh`. These entry points may manage or restart the dedicated Besu network. **Do not run multiple blockchain campaigns concurrently against the same Docker environment.**
 
 The full archived EVM receipts and Flower checkpoint files for the reported November campaign are distributed separately. The corresponding compact tables are included in `evidence/revision_2026_11/`. The original reference sweeps and the additional experiments have different configurations/instrumentation; use their respective records for comparisons rather than treating them as directly paired.
 
 ## 3. Formal checks
 
 ```bash
-./formal/run_auxiliary_checks.sh
-./formal/run_tlc.sh
+bash formal/run_auxiliary_checks.sh
+bash formal/run_tlc.sh
 ```
 
 TLC requires Java and downloads the pinned model-checker JAR if absent. See `formal/README.md` for the model's scope and the coverage/structural configurations.
@@ -61,12 +99,12 @@ TLC requires Java and downloads the pinned model-checker JAR if absent. See `for
 Use a fresh clone on a dedicated Linux Docker host with Compose v2, Bash, Make, Python 3.11 or 3.12, NumPy, unzip, flock, sha256sum and tc/netem support. Initial builds require internet access. Leave .env at the stock settings. The scripts rebuild local test chains, clear their disposable runtime and use the repository's Docker network names. Do not run alongside another deployment. Use only disposable test keys.
 
 ```bash
-bash review/run_recovery_suite.sh check
-bash review/run_recovery_suite.sh smoke
-bash review/run_recovery_suite.sh run
+make check
+make experiment NAME=recovery PROFILE=smoke
+make reproduce
 ```
 
-The overnight command runs offline checks, then tests each group with a small pilot before collecting its measurements. It runs paired, cascade, wan, stress, flower and scale sequentially. A failed group is flagged and the next group still runs. Keep Docker available throughout. For a single group, append its name, for example `bash review/run_recovery_suite.sh overnight stress`. The separate modes `check`, `smoke` and `run` remain available. Scale always tests feasibility first. Pilot data stay separate from the measurements.
+The `make reproduce` target (overnight mode) runs offline checks, then tests each group with a small pilot before collecting its measurements. It runs paired, cascade, wan, stress, flower and scale sequentially. A failed group is flagged and the next group still runs. Keep Docker available throughout. For a single group, append its name, for example `bash scripts/campaigns/recovery.sh overnight stress`. The separate modes `check`, `smoke` and `run` remain available. Scale always tests feasibility first. Pilot data stay separate from the measurements.
 
 ### Result bundles
 

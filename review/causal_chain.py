@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reviewer extension: multiple *observed*, evidence-backed causal revisions.
+"""Multiple *observed*, evidence-backed causal revisions.
 
 This is an intentionally adversarial repeated-fault workload, not the average
 failure rate of an FL deployment.  It exercises the experimental contract's
