@@ -42,7 +42,7 @@ class ModelHandoff(unittest.TestCase):
               dict(correct_checkpoint_finalized=True,error='',full_round_wall_ms=2000)]
         self.assertEqual(metrics_summary(rows)['completed_rounds_per_hour'],2400)
 
-class ReviewerRequirements(unittest.TestCase):
+class MultiRoundIsolationTests(unittest.TestCase):
     def test_no_shared_one_round_artefacts(self):
         source=Path(__file__).resolve().parents[1]/'experiments/multiround_flower.py'
         content=source.read_text()

@@ -10,7 +10,7 @@ For the exact implementation and data used in the paper, see [`f32394a`](https:/
 
 ContestFL repairs a published federated learning decision after a successful challenge. For example, when a client was wrongly rejected, admitting it creates a new inclusion decision. The aggregate must then reflect the corrected input set. ContestFL tracks these dependencies so that unaffected updates can be reused.
 
-[Paper-to-data guide](REPRODUCIBILITY_R2.md) · [December measurements](results/reference/recovery_2026_12/) · [Experiment commands](docs/experiments.md)
+[Paper-to-data guide](docs/reproducibility.md) · [December measurements](results/reference/recovery_2026_12/) · [Experiment commands](docs/experiments.md)
 
 ## Check the reported results offline
 
@@ -20,7 +20,7 @@ Run the following command at the repository root with GNU Make, GNU Coreutils an
 make verify
 ```
 
-This checks both checksum lists, ten TLC logs, 96 challenge-admission trials, four resolver timeouts and the [December measurements](results/reference/recovery_2026_12/summary.csv). It needs no Docker daemon or Python packages. The [evidence guide](REPRODUCIBILITY_R2.md) gives the underlying commands and explains how to regenerate Figure 4.
+This checks the distribution checksums, ten TLC logs, 96 challenge-admission trials, four resolver timeouts and the [December measurements](results/reference/recovery_2026_12/summary.csv). It needs no Docker daemon or Python packages. The [evidence guide](docs/reproducibility.md) gives the underlying commands and explains how to regenerate Figure 4.
 
 ## Run a new experiment
 
@@ -30,7 +30,7 @@ Start with `make help`. You can preview a command before installing any dependen
 make plan NAME=recovery
 ```
 
-For measurements, follow the [installation guide](docs/reproduce.md) and use a dedicated Linux host with Docker Compose v2. The launchers may recreate the test network. Run one campaign at a time.
+For measurements, follow the [installation guide](docs/installation.md) and use a dedicated Linux host with Docker Compose v2. The launchers may recreate the test network. Run one campaign at a time.
 
 ```bash
 make check
@@ -50,7 +50,7 @@ The smoke profile runs one repetition per paired setting. Inspect `review_output
 | Formal model and TLC configurations | [`formal/`](formal/) |
 | Campaign orchestration | [Campaigns](scripts/campaigns/) · [Reference benchmarks](scripts/reference/) · [Historical profiles](scripts/historical/) |
 | Experiment commands | [Experiments](docs/experiments.md) |
-| Installation and execution | [Reproduction guide](docs/reproduce.md) |
+| Installation and execution | [Reproduction guide](docs/installation.md) |
 | Reference results and result interpretation | [Results](docs/results.md) |
 | Dataset provenance and checksums | [Data and provenance](docs/data-and-provenance.md) |
 
@@ -58,7 +58,7 @@ The Make targets above are the preferred entry points. Output directories retain
 
 ## Data and reproducibility
 
-The repository includes reference experiment archives under `results/reference/` and small result tables under `evidence/revision_2026_11/`. The larger multi-round Flower traces, EVM receipts, and related evidence are distributed as Supplement S2; see [Data and provenance](docs/data-and-provenance.md). Results from distinct experimental setups are described separately in the guide, rather than combined into a single benchmark.
+The repository includes reference experiment archives under `results/reference/` and small result tables under `results/reference/paired_2026_11/`. The larger multi-round Flower traces, EVM receipts, and related evidence are distributed as Supplement S2; see [Data and provenance](docs/data-and-provenance.md). Results from distinct experimental setups are described separately in the guide, rather than combined into a single benchmark.
 
 **Security:** the Docker/Besu network is an isolated evaluation environment with test accounts. Never connect it to public networks or use it with real assets or production credentials.
 

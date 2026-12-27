@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 EXCLUDED_PARTS = {
-    ".git", ".cache", "artifacts", "results", "review_outputs", "__pycache__", ".pytest_cache",
+    ".git", ".cache", ".venv", "venv", "artifacts", "results", "review_outputs", "__pycache__", ".pytest_cache",
     ".mypy_cache", ".ruff_cache", "node_modules",
 }
 EXCLUDED_NAMES = {".env"}
@@ -29,6 +29,10 @@ def sha256_file(path: Path) -> str:
 def include_source(path: Path, root: Path) -> bool:
     relative = path.relative_to(root)
     if any(part in EXCLUDED_PARTS for part in relative.parts):
+        return False
+    if path.name.startswith(".env.") and path.name != ".env.example":
+        return False
+    if path.is_symlink() or path.suffix in {".pem", ".key", ".p12", ".jks"}:
         return False
     if path.name in EXCLUDED_NAMES or path.suffix in {".pyc", ".pyo"}:
         return False
@@ -117,8 +121,10 @@ def main() -> None:
     make_source_archive(root, source_archive)
 
     for path in [
-        root / "supplementary" / "contestfl_supplement.tex",
-        root / "supplementary" / "ROOT_ONLY_SPECIFICATION.tex",
+        root / "docs" / "reproducibility.md",
+        root / "docs" / "installation.md",
+        root / "formal" / "README.md",
+        root / "formal" / "causal" / "VALIDATION_MANIFEST.json",
         root / "formal" / "ContestFL.tla",
         root / "formal" / "MC_Coverage.cfg",
         root / "formal" / "MC_Structural.cfg",

@@ -1,4 +1,4 @@
-"""Host-only tests of reviewer scripts, data integrity, and declared scope."""
+"""Host-only tests of policy workloads, data integrity, and declared scope."""
 import tempfile
 import unittest
 from pathlib import Path

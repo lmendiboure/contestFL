@@ -33,7 +33,7 @@ docker_tools() {
 }
 step local_v4extended_tests python3 -m unittest discover -s tests -p 'test_v4_extended.py' -v
 step local_v4_tests python3 -m unittest discover -s tests -p 'test_causal_chain_v4.py' -v
-step source_syntax bash -c 'bash -n scripts/historical/extended_v4.sh && python3 -m py_compile experiments/flower_policy_replay.py experiments/consolidate_v4_extended.py experiments/late_challenge_flood.py experiments/causal_chain.py ml/flower_mnist_e2e.py'
+step source_syntax bash -c 'bash -n scripts/historical/extended_v4.sh && python3 -m py_compile experiments/flower_policy_replay.py experiments/historical/consolidate_v4_extended.py experiments/late_challenge_flood.py experiments/causal_chain.py ml/flower_mnist_e2e.py'
 if [[ "$MODE" == check ]]; then echo "CHECK PASSED. No blockchain results produced."; exit 0; fi
 source scripts/common.sh
 ensure_env_file "$ROOT"
@@ -174,10 +174,10 @@ fi
 if [[ -n "$V3_SOURCE" ]]; then
   V3_CSV="$V3_SOURCE/paired_policies/sized/paired_policies_raw.csv"
   if [[ ! -f "$V3_CSV" ]]; then echo "Missing v3 source: $V3_CSV" >&2; exit 2; fi
-  step v3_fault_rate_sensitivity python3 experiments/fault_mix_from_v3.py \
+  step v3_fault_rate_sensitivity python3 experiments/historical/fault_mix_from_v3.py \
     --source "$V3_CSV" --output-dir "$OUT/fault_mix_derived"
 fi
-step consolidate_extended_v4 python3 -m experiments.consolidate_v4_extended --run-dir "$OUT"
+step consolidate_extended_v4 python3 -m experiments.historical.consolidate_v4_extended --run-dir "$OUT"
 step shutdown_chain make down
 # Record the closing status before hashing/archiving (status is checksummed).
 printf 'finalize_manifest\tPASS\t%s\n' "$(date -u +%s)" >> "$STATUS"

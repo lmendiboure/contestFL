@@ -12,7 +12,7 @@ import time
 from pathlib import Path
 from web3 import Web3
 
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0,str(ROOT))
 from bench.run_scenarios import RoundData, load_contracts, private_key

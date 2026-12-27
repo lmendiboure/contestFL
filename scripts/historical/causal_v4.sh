@@ -28,7 +28,7 @@ step() {
   fi
 }
 step review_v4_unit_tests python3 -m unittest discover -s tests -p test_causal_chain_v4.py -v
-step review_v4_static bash -c 'bash -n scripts/historical/causal_v4.sh && python3 -m py_compile experiments/causal_chain.py experiments/analyze_causal_chain.py experiments/deactivation_probe_v4.py'
+step review_v4_static bash -c 'bash -n scripts/historical/causal_v4.sh && python3 -m py_compile experiments/causal_chain.py experiments/analyze_causal_chain.py experiments/historical/deactivation_probe_v4.py'
 if [[ "$MODE" == check ]]; then
   echo 'Static checks passed, no new blockchain observations.'
   exit 0
@@ -76,7 +76,7 @@ step causal_chain_onchain docker compose --profile tools -f network/docker-compo
   --response-blocks "$RESPONSE" --retry-budget 3 --update-dim "$DIM" \
   --tag "${BASE_RUN_ID}_v4_chain" --output-dir "$OUT/causal_chain"
 step admit_to_reject_probe docker compose --profile tools -f network/docker-compose.generated.yml run --rm tools \
-  python experiments/deactivation_probe_v4.py --challenge-blocks "$WINDOW" --output "$OUT/conformance/admit_to_reject.json"
+  python experiments/historical/deactivation_probe_v4.py --challenge-blocks "$WINDOW" --output "$OUT/conformance/admit_to_reject.json"
 step causal_chain_analysis python3 experiments/analyze_causal_chain.py \
   --input "$OUT/causal_chain/causal_chain_raw.csv" \
   --output-dir "$OUT/analysis"

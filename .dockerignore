@@ -11,3 +11,16 @@ __pycache__/
 *.zip
 *.tar.gz
 *.log
+
+# Local experiments
+**/.venv/
+**/venv/
+**/.cache/
+**/.pytest_cache/
+ml/cache/
+.env.*
+**/*.pem
+**/*.key
+**/*.p12
+**/*.jks
+fig_paired_recovery_time.pdf

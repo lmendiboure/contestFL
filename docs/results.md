@@ -26,7 +26,7 @@ Paired causal-recovery runs record median gas savings relative to full abort/res
 
 ## Flower multi-round integration
 
-The additional Flower experiment comprises five trajectories of 20 successive rounds for each policy (200 rounds in total). The recorded mean throughput is **132.04 rounds/hour for ContestFL** and **219.86 rounds/hour for eager verification**. The round-level metrics and paired data are under `evidence/revision_2026_11/`.
+The November Flower experiment comprises five trajectories of 20 successive rounds for each policy (200 rounds in total). The recorded mean throughput is **132.04 rounds/hour for ContestFL** and **219.86 rounds/hour for eager verification**. The round-level metrics and paired data are under `results/reference/paired_2026_11/`.
 
 ## What to reproduce
 

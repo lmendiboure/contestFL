@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 from experiments.timeout_semantics import classify
-from experiments.consolidate_v4_extended import summarize_scale, summarize_flower, summarize_timeouts
+from experiments.historical.consolidate_v4_extended import summarize_scale, summarize_flower, summarize_timeouts
 
 
 def write_csv(path: Path, rows: list[dict]):

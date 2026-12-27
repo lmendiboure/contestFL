@@ -192,10 +192,10 @@ fi
 if [[ -n "$V3_SOURCE" ]]; then
   V3_CSV="$V3_SOURCE/paired_policies/sized/paired_policies_raw.csv"
   if [[ ! -f "$V3_CSV" ]]; then echo "Missing v3 source: $V3_CSV" >&2; exit 2; fi
-  step v3_fault_rate_sensitivity python3 experiments/fault_mix_from_v3.py \
+  step v3_fault_rate_sensitivity python3 experiments/historical/fault_mix_from_v3.py \
     --source "$V3_CSV" --output-dir "$OUT/fault_mix_derived"
 fi
-step consolidate_extended_v4 python3 -m experiments.consolidate_v4_extended --run-dir "$OUT"
+step consolidate_extended_v4 python3 -m experiments.historical.consolidate_v4_extended --run-dir "$OUT"
 step shutdown_chain make down
 # Record that multiple chain instances contribute independent runs.
 python3 - "$OUT" "$failed_seed" <<'PY'

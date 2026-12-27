@@ -32,3 +32,7 @@ For a byte-for-byte reference to the paper's code, use [the cited snapshot](http
 | `run_smt_offchain.sh` | `scripts/reference/sparse_tree.sh` |
 | `run_network_smoke.sh` | `scripts/reference/validator_delay.sh` |
 | `run_watcher_extension.sh` | `scripts/reference/watcher.sh` |
+
+## Archived campaigns and guides
+
+The November paired tables now live in `results/reference/paired_2026_11/`. Historical analysis and resume modules use `experiments.historical`. See [Installation](installation.md) for setup and [Reproducibility](reproducibility.md) for the paper tables. Current checkouts use a single checksum list via `make verify`.

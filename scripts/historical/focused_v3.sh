@@ -151,7 +151,7 @@ step matched_policies_short docker_python experiments/paired_policies.py \
   --response-blocks "$WINDOW_RESPONSE" --retry-budget 2 --update-dim "$UPDATE_DIM" \
   --window-label short --tag="${BASE_RUN_ID}_v3_short" --allow-failures \
   --output-dir "$OUT/paired_policies/short"
-step replace_existing_cost_latency python3 experiments/consolidate_focused_v3.py \
+step replace_existing_cost_latency python3 experiments/historical/consolidate_focused_v3.py \
   --inputs "$OUT/paired_policies/sized/paired_policies_raw.csv" \
   "$OUT/paired_policies/short/paired_policies_raw.csv" \
   --output-dir "$OUT/paper_replacements"

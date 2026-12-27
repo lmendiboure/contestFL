@@ -10,8 +10,6 @@ import shutil
 import stat
 from pathlib import Path
 
-from eth_account import Account
-
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "network" / "work"
 RUNTIME = ROOT / "network" / "runtime"
@@ -21,7 +19,7 @@ COMPOSE = ROOT / "network" / "docker-compose.generated.yml"
 P2P_NETWORK_NAME = os.getenv("P2P_NETWORK_NAME", "contestfl-p2p-net")
 CONTROL_NETWORK_NAME = os.getenv("CONTROL_NETWORK_NAME", "contestfl-control-net")
 P2P_SUBNET = os.getenv("P2P_SUBNET", "172.31.0.0/24")
-CONTROL_SUBNET = os.getenv("CONTROL_SUBNET", "172.32.0.0/24")
+CONTROL_SUBNET = os.getenv("CONTROL_SUBNET", "172.30.0.0/24")
 
 
 def subnet_host(subnet: str, offset: int) -> str:
@@ -49,6 +47,8 @@ def parse_quantity(raw: str, *, name: str) -> int:
 
 
 def account(name: str) -> str:
+    from eth_account import Account
+
     path = SECRETS / f"{name}.key"
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists():
@@ -177,7 +177,6 @@ def generate_compose(validators: int) -> None:
         "    - --rpc-http-port=8545",
         "    - --rpc-http-api=ETH,NET,WEB3,QBFT,ADMIN",
         "    - --host-allowlist=*",
-        "    - --rpc-http-cors-origins=*",
         "    - --p2p-port=30303",
         "    - --logging=INFO",
     ]
@@ -204,9 +203,9 @@ def generate_compose(validators: int) -> None:
             "      - ./runtime/genesis.json:/config/genesis.json:ro",
             f"      - ./runtime/node{node}:/var/lib/besu",
             "    ports:",
-            f'      - "{rpc_port}:8545"',
-            f'      - "{p2p_port}:30303/tcp"',
-            f'      - "{p2p_port}:30303/udp"',
+            f'      - "127.0.0.1:{rpc_port}:8545"',
+            f'      - "127.0.0.1:{p2p_port}:30303/tcp"',
+            f'      - "127.0.0.1:{p2p_port}:30303/udp"',
             "    networks:",
             "      control:",
             f"        ipv4_address: {control_ip}",

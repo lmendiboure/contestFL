@@ -1,4 +1,4 @@
-/home/lmendiboure/formal/../.cache/tla2tools-1.7.4.jar: Réussi
+.cache/tla2tools-1.7.4.jar: Réussi
 === MC_Causal_Coverage.cfg (pass) ===
 MC_Causal_Coverage.cfg: PASS (expected pass, java status 0)
 === MC_Causal_ContractBudget.cfg (pass) ===

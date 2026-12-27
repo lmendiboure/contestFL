@@ -28,3 +28,10 @@ venv/
 *.synctex.gz
 *.fdb_latexmk
 *.fls
+
+# Local experiments
+ml/cache/
+results/cache/
+results/manual/
+fig_paired_recovery_time.pdf
+formal/causal/validation/

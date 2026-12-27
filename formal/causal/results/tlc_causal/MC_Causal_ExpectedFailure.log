@@ -1,6 +1,6 @@
 TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
 Running breadth-first search Model-Checking with fp 11 and seed 3812477978150519122 with 1 worker on 32 cores with 14219MB heap and 64MB offheap memory [pid: 174106] (Linux 6.8.0-149-generic amd64, Ubuntu 17.0.21.0.3 x86_64, MSBDiskFPSet, DiskStateQueue).
-Parsing file /home/lmendiboure/formal/ContestFL_Causal.tla
+Parsing file formal/ContestFL_Causal.tla
 Parsing file /tmp/Naturals.tla
 Parsing file /tmp/FiniteSets.tla
 Parsing file /tmp/TLC.tla

@@ -24,4 +24,4 @@ The blockchain stores commitments and lifecycle transitions. It does not execute
 
 - Solidity sources are in `contracts/`; the currently evaluated contract is `ContestFLExperiment.sol`.
 - Docker and chain parameters live in `.env.example` and `Makefile`.
-- Reference results in `results/reference/` and the paired/multi-round evidence in `evidence/revision_2026_11/` belong to separate measurement groups. See [Data and provenance](data-and-provenance.md).
+- Reference results in `results/reference/` and the paired/multi-round evidence in `results/reference/paired_2026_11/` belong to separate measurement groups. See [Data and provenance](data-and-provenance.md).

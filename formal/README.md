@@ -1,6 +1,6 @@
 # ContestFL finite-state models
 
-For Appendix B, use the [causal model and configurations](causal/formal/) and the [verification instructions](../REPRODUCIBILITY_R2.md#appendix-b).
+For Appendix B, use the [causal model and configurations](causal/formal/) and the [verification instructions](../docs/reproducibility.md#appendix-b).
 
 ## Recovery-loop abstraction
 
@@ -26,7 +26,7 @@ Run:
 The script downloads the official pinned `tla2tools.jar`, checks its published
 SHA-1, runs TLC, retains raw output, and extracts generated/distinct-state counts.
 The finite model is supporting validation. The parameterized claims rely on the
-mathematical proofs in `supplementary/contestfl_supplement.tex`.
+proofs in Appendix A of the manuscript.
 
 ## Reproducibility output
 

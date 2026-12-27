@@ -10,7 +10,7 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates \
  && rm -rf /var/lib/apt/lists/* \
  && pip install --upgrade pip \
- && pip install -r /tmp/requirements.txt \
- && pip install flwr==1.32.1 \
- && pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
+ && python -m pip install --index-url https://download.pytorch.org/whl/cpu -c /tmp/requirements-flower.txt torch torchvision \
+ && python -m pip install -r /tmp/requirements.txt -r /tmp/requirements-flower.txt \
+ && python -m pip check
 CMD ["python", "--version"]

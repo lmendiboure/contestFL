@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from experiments.consolidate_focused_v3 import read_rows, summarize, wilson, boot_ci, write_latex, write_report
+from experiments.historical.consolidate_focused_v3 import read_rows, summarize, wilson, boot_ci, write_latex, write_report
 
 
 def record(policy, rep, *, window="sized", passed=True, latency=1000.0, clients=100):

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Consolidate verification into one checksum list and group archived data by campaign. Preserve the paper snapshot and document the normalized TLC paths.
+- Bind the local test network to loopback and install optional Flower dependencies from their pinned requirements.
+
 - Move Python workloads to experiments and retire the old shell entry points. See the [migration table](docs/migration.md) for updated commands.
 
 - Add Make targets for evidence checks, command previews and ten experiment profiles.

@@ -28,7 +28,7 @@ The first six groups write campaign status and bundles under `review_outputs/`. 
 - `make smoke` runs the original quick core campaign. For a single group, use `make experiment NAME=…`.
 - `make reproduce` runs the December recovery suite with pilots. The reference benchmarks, November campaigns and formal checks are separate and described below.
 
-For live experiments, use an isolated Docker host. Never run two campaigns against the same network. [Installation and prerequisites](reproduce.md) · [Paper-to-data guide](../REPRODUCIBILITY_R2.md)
+For live experiments, use an isolated Docker host. Never run two campaigns against the same network. [Installation and prerequisites](installation.md) · [Paper-to-data guide](reproducibility.md)
 
 ### Launcher layout
 
@@ -83,7 +83,7 @@ BASE_RUN_ID=contestfl_reproduction bash scripts/campaigns/conformance.sh full
 
 Individual drivers can be used where a narrower reproduction is needed, including `scripts/historical/causal_v4.sh`, `scripts/campaigns/flower.sh`, `scripts/campaigns/expiry.sh`, and `scripts/campaigns/cascade.sh`. These entry points may manage or restart the dedicated Besu network. **Do not run multiple blockchain campaigns concurrently against the same Docker environment.**
 
-The full archived EVM receipts and Flower checkpoint files for the reported November campaign are distributed separately. The corresponding compact tables are included in `evidence/revision_2026_11/`. The original reference sweeps and the additional experiments have different configurations/instrumentation; use their respective records for comparisons rather than treating them as directly paired.
+The full archived EVM receipts and Flower checkpoint files for the reported November campaign are distributed separately. The corresponding compact tables are included in `results/reference/paired_2026_11/`. The original reference sweeps and the additional experiments have different configurations/instrumentation; use their respective records for comparisons rather than treating them as directly paired.
 
 ## 3. Formal checks
 

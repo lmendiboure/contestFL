@@ -66,7 +66,6 @@ setup:
 
 verify:
 	@sha256sum --quiet -c SHA256SUMS
-	@sha256sum --quiet -c SHA256SUMS_R2
 	@python3 tools/verify_reference_results.py
 	@python3 tools/verify_paper_evidence.py
 	@python3 tools/verify_recovery_results.py

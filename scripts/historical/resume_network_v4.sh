@@ -12,7 +12,7 @@ fi
 OUT="${1%/}"
 case "$OUT" in review_outputs/*_v4_extended_run) ;; *) echo 'Unexpected result directory' >&2; exit 2 ;; esac
 STATUS="$OUT/STAGE_STATUS.tsv"
-python3 -m experiments.netem_resume_state "$OUT" --flower-reps "${EXT_FLOWER_REPS:-3}"
+python3 -m experiments.historical.netem_resume_state "$OUT" --flower-reps "${EXT_FLOWER_REPS:-3}"
 
 source scripts/common.sh
 ensure_env_file "$ROOT"
@@ -99,10 +99,10 @@ fi
 if [[ -n "$V3_SOURCE" ]]; then
   V3_CSV="$V3_SOURCE/paired_policies/sized/paired_policies_raw.csv"
   if [[ ! -f "$V3_CSV" ]]; then echo "Missing v3 source: $V3_CSV" >&2; exit 2; fi
-  step v3_fault_rate_sensitivity python3 experiments/fault_mix_from_v3.py \
+  step v3_fault_rate_sensitivity python3 experiments/historical/fault_mix_from_v3.py \
     --source "$V3_CSV" --output-dir "$OUT/fault_mix_derived"
 fi
-step consolidate_extended_v4 python3 -m experiments.consolidate_v4_extended --run-dir "$OUT"
+step consolidate_extended_v4 python3 -m experiments.historical.consolidate_v4_extended --run-dir "$OUT"
 step shutdown_chain make down
 python3 - "$OUT" <<'PY'
 import json,sys

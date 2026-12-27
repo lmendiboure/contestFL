@@ -2,7 +2,11 @@
 # Standalone, fail-closed TLC runner; no published state counts are hard-coded.
 set -Eeuo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-OUT="${OUT:-$ROOT/../results/tlc_causal}"
+OUT="${OUT:-$(mktemp -d)}"
+case "$(realpath -m "$OUT")/" in
+    "$(realpath "$ROOT/../results/tlc_causal")/"*) echo "Select a fresh OUT directory for TLC." >&2; exit 2 ;;
+esac
+echo "TLC output: $OUT"
 TLA2TOOLS_VERSION="1.7.4"
 JAR="${TLA2TOOLS_JAR:-$ROOT/../.cache/tla2tools-${TLA2TOOLS_VERSION}.jar}"
 SHA1="bee4a54f3ee3d4afc347c3240ec2d9e93b075104"
@@ -15,7 +19,7 @@ if [[ ! -s "$JAR" ]]; then
 fi
 printf '%s  %s\n' "$SHA1" "$JAR" | sha1sum -c -
 java -version 2> "$OUT/java.txt"
-sha256sum "$ROOT/ContestFL_Causal.tla" "$ROOT"/MC_Causal_*.cfg > "$OUT/SOURCE_SHA256.txt"
+(cd "$ROOT/.." && sha256sum formal/ContestFL_Causal.tla formal/MC_Causal_*.cfg) > "$OUT/SOURCE_SHA256.txt"
 
 run() {
     local cfg="$1" expected="$2" status=0
