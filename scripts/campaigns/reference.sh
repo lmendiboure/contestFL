@@ -116,7 +116,8 @@ fi
   --output "$RELEASE_DIR/environment-after.json" \
   --base-run-id "$BASE_RUN_ID" --suite "$SUITE"
 
-run_step build_artifact_bundle "$PYTHON_BIN" tools/build_artifact_bundle.py \
+# Keep the packager output outside the logs being checksummed.
+"$PYTHON_BIN" tools/build_artifact_bundle.py \
   --root "$ROOT" --base-run-id "$BASE_RUN_ID" --suite "$SUITE" \
   --release-dir "$RELEASE_DIR"
 

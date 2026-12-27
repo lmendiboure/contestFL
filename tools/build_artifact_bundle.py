@@ -4,9 +4,9 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import os
 import shutil
 import tarfile
+import tempfile
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
@@ -49,6 +49,8 @@ def include_source(path: Path, root: Path) -> bool:
 def make_source_archive(root: Path, destination: Path) -> None:
     with tarfile.open(destination, "w:gz") as archive:
         for path in sorted(root.rglob("*")):
+            if path.is_relative_to(destination.parent) or path == Path(f"{destination.parent}.zip"):
+                continue
             if path.is_file() and include_source(path, root):
                 archive.add(path, arcname=Path("contestfl-source") / path.relative_to(root))
 
@@ -71,6 +73,8 @@ def main() -> None:
 
     root = Path(args.root).resolve()
     release = Path(args.release_dir).resolve()
+    if root.is_relative_to(release):
+        parser.error("Choose a release directory separate from the source root.")
     bundles = release / "experiment-bundles"
     reports = release / "selected-reports"
     release.mkdir(parents=True, exist_ok=True)
@@ -79,36 +83,60 @@ def main() -> None:
 
     run_root = root / "results" / "runs"
     run_dirs = sorted(
-        path for path in run_root.glob(f"{args.base_run_id}*") if path.is_dir()
+        path for path in run_root.glob("*")
+        if path.is_dir() and not path.is_symlink()
+        and (path.name == args.base_run_id or path.name.startswith(f"{args.base_run_id}_"))
     )
+    # Keep only current outputs in the release, even when resuming in an old directory.
+    files = {path for path in (release / "logs").rglob("*") if path.is_file()}
+    for name in ("environment-before.json", "environment-after.json"):
+        if (release / name).is_file():
+            files.add(release / name)
+
     copied_runs: list[dict[str, object]] = []
     report_names = {
-        "REPORT.md", "COMPETITOR_EXTENSION_REPORT.md", "TARGETED_EXTENSION_REPORT.md",
-        "ROOT_ONLY_ABLATION_REPORT.md", "MERKLE_GAS_AUDIT.md",
-        "NETWORK_SMOKE_REPORT.md", "SMT_OFFCHAIN_REPORT.md", "ROOT_DEPTH_SENSITIVITY_REPORT.md", "TLC_RESULTS.md",
-        "FLOWER_MNIST_E2E_REPORT.md", "WATCHER_PIPELINE_REPORT.md",
-        "C1_COST_REPORT.md", "BOUNDED_GAS_CONTENTION_REPORT.md", "DAG_EXHAUSTIVE_REPORT.md",
+        "BOUNDED_GAS_CONTENTION_REPORT.md",
+        "C1_COST_REPORT.md",
+        "COMPETITOR_EXTENSION_REPORT.md",
+        "DAG_EXHAUSTIVE_REPORT.md",
+        "FLOWER_MNIST_E2E_REPORT.json",
+        "FLOWER_MNIST_E2E_REPORT.md",
+        "MERKLE_GAS_AUDIT.json",
+        "MERKLE_GAS_AUDIT.md",
+        "NETWORK_SMOKE_REPORT.md",
+        "REPORT.md",
+        "ROOT_DEPTH_SENSITIVITY_REPORT.md",
+        "ROOT_ONLY_ABLATION_REPORT.md",
+        "SMT_OFFCHAIN_REPORT.md",
+        "TARGETED_EXTENSION_REPORT.md",
+        "TLC_RESULTS.json",
+        "TLC_RESULTS.md",
+        "WATCHER_PIPELINE_REPORT.md",
+        "bounded_gas_contention_summary.csv",
+        "c1_cost_model.csv",
+        "dag_exhaustive_results.csv",
+        "network_smoke_summary.csv",
+        "recovery_feature_ablation.csv",
+        "root_depth_sensitivity_summary.csv",
+        "root_only_ablation_comparison.csv",
+        "root_only_ablation_summary.csv",
+        "smt_offchain_summary.csv",
+        "watcher_cost_projection.csv",
+        "watcher_pipeline_summary.csv",
     }
 
     for run_dir in run_dirs:
-        archive = run_dir.with_suffix(".zip")
-        if not archive.is_file():
-            shutil.make_archive(str(run_dir), "zip", root_dir=run_dir)
-        target = bundles / archive.name
-        shutil.copy2(archive, target)
+        # A launcher ZIP can predate a retry. Preserve it and package the live run.
+        target = Path(shutil.make_archive(str(bundles / run_dir.name), "zip", root_dir=run_dir))
+        files.add(target)
         selected: list[str] = []
-        for path in run_dir.rglob("*"):
-            if path.is_file() and (path.name in report_names or path.suffix in {".json", ".csv"} and path.name in {
-                "TLC_RESULTS.json", "MERKLE_GAS_AUDIT.json", "FLOWER_MNIST_E2E_REPORT.json",
-                "root_only_ablation_summary.csv", "root_only_ablation_comparison.csv",
-                "network_smoke_summary.csv", "smt_offchain_summary.csv", "root_depth_sensitivity_summary.csv",
-                "watcher_pipeline_summary.csv", "watcher_cost_projection.csv",
-                "c1_cost_model.csv", "bounded_gas_contention_summary.csv", "recovery_feature_ablation.csv", "dag_exhaustive_results.csv",
-            }):
+        for path in sorted(run_dir.rglob("*")):
+            if path.is_file() and path.name in report_names:
                 rel = path.relative_to(run_dir)
                 dst = reports / run_dir.name / rel
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(path, dst)
+                files.add(dst)
                 selected.append(str(rel))
         copied_runs.append({
             "runId": run_dir.name,
@@ -119,6 +147,7 @@ def main() -> None:
 
     source_archive = release / "contestfl-source.tar.gz"
     make_source_archive(root, source_archive)
+    files.add(source_archive)
 
     for path in [
         root / "docs" / "reproducibility.md",
@@ -133,15 +162,9 @@ def main() -> None:
         root / "docs" / "results.md",
         root / "docs" / "data-and-provenance.md",
     ]:
-        copy_if_present(path, release / "documentation" / path.relative_to(root))
-
-    files = sorted(path for path in release.rglob("*") if path.is_file())
-    checksum_path = release / "SHA256SUMS"
-    with checksum_path.open("w", encoding="utf-8") as handle:
-        for path in files:
-            if path == checksum_path:
-                continue
-            handle.write(f"{sha256_file(path)}  {path.relative_to(release)}\n")
+        destination = release / "documentation" / path.relative_to(root)
+        if copy_if_present(path, destination):
+            files.add(destination)
 
     manifest = {
         "createdAtUtc": datetime.now(timezone.utc).isoformat(),
@@ -173,13 +196,20 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    outer = release.with_suffix(".zip")
-    if outer.exists():
-        outer.unlink()
-    with zipfile.ZipFile(outer, "w", compression=zipfile.ZIP_DEFLATED) as archive:
-        for path in sorted(release.rglob("*")):
-            if path.is_file():
-                archive.write(path, arcname=Path(release.name) / path.relative_to(release))
+    files.update((release / "ARTIFACT_INDEX.json", release / "ARTIFACT_INDEX.md"))
+    checksum_path = release / "SHA256SUMS"
+    with checksum_path.open("w", encoding="utf-8") as handle:
+        for path in sorted(files, key=str):
+            handle.write(f"{sha256_file(path)}  {path.relative_to(release)}\n")
+
+    # Publish only once the complete ZIP is closed, leaving the previous ZIP intact on failure.
+    outer = Path(f"{release}.zip")
+    with tempfile.TemporaryDirectory(dir=release.parent) as temp:
+        pending = Path(temp) / outer.name
+        with zipfile.ZipFile(pending, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+            for path in sorted(files | {checksum_path}, key=str):
+                archive.write(path, arcname=path.relative_to(release.parent))
+        pending.replace(outer)
     print(json.dumps({"releaseDir": str(release), "releaseZip": str(outer)}, indent=2))
 
 

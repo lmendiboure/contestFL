@@ -8,7 +8,7 @@
 - Java 17+ for TLC model checking.
 - For substantial campaigns, plan for at least 16 GiB RAM and 30 GiB free disk. Requirements depend on client count and dataset size.
 
-All chain accounts are for an **isolated test network**. Do not expose RPC port 8545 to an untrusted network. The Docker subnets in `.env.example` may need changing if they overlap with your LAN/VPN.
+All chain accounts are for an **isolated test network**. Do not expose RPC port 8545 to an untrusted network. Before starting Docker, check that the subnets in `.env.example` do not overlap with your LAN, VPN or Docker networks.
 
 ## Local checks (no Docker required)
 
@@ -30,10 +30,13 @@ The optional Flower image uses Python 3.11 and CPU builds of PyTorch and torchvi
 
 ## Minimal blockchain run
 
-Published ports bind to localhost. If you have an older `.env`, compare its subnets with `.env.example` before setup. The template uses distinct private networks for control and peer traffic.
+Published ports bind to localhost. The December launcher (`make reproduce` and the recovery, cascade, network, stress, flower and scalability profiles) requires `.env` to match the distributed `.env.example` byte for byte, including comments. Keep any custom configuration in a separate checkout. If a subnet conflicts, use an isolated host or VM with both subnets available.
+
+The commands below preserve an existing `.env`. If `cmp` reports a difference, stop before setup and use a fresh checkout for this campaign.
 
 ```bash
 test -e .env || cp .env.example .env
+cmp .env.example .env
 make setup
 make experiment NAME=recovery PROFILE=smoke
 ```
