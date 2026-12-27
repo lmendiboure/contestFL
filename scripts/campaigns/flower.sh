@@ -8,7 +8,7 @@ MODE="${1:-check}"
 case "$MODE" in check|smoke|run) ;; *) echo "Usage: $0 check|smoke|run" >&2; exit 2;; esac
 if [[ "$MODE" == check ]]; then
   python3 -m unittest discover -s tests -p 'test_multiround_flower.py' -v
-  python3 -m py_compile review/multiround_flower.py ml/multiround_state.py ml/flower_mnist_e2e.py
+  python3 -m py_compile experiments/multiround_flower.py ml/multiround_state.py ml/flower_mnist_e2e.py
   bash -n "$0"
   exit 0
 fi
@@ -83,7 +83,7 @@ for idx in "${!SEEDS[@]}"; do
       --network "${CONTROL_NETWORK_NAME:-contestfl-control-net}" \
       -e RPC_URL=http://node1:8545 -e HOME=/tmp \
       -v "$ROOT:/workspace" -v "$ROOT/ml/cache:/data" \
-      -w /workspace "$FLOWER_IMAGE" python review/multiround_flower.py \
+      -w /workspace "$FLOWER_IMAGE" python experiments/multiround_flower.py \
       --policy "$policy" --seed "$seed" --rounds "$ROUNDS" \
       --fault-rounds "$FAULTS" --clients 2 --samples-per-client 128 \
       --window-blocks 11 --response-blocks 120 --data-dir /data \
@@ -91,6 +91,6 @@ for idx in "${!SEEDS[@]}"; do
     step "down_${tag}" make down
   done
 done
-step aggregate python3 review/analyze_flower_multiround.py --run-dir "$OUT"
-step package python3 review/package_multiround.py --run-dir "$OUT"
+step aggregate python3 experiments/analyze_flower_multiround.py --run-dir "$OUT"
+step package python3 experiments/package_multiround.py --run-dir "$OUT"
 printf '\nDONE: %s\n' "$OUT"

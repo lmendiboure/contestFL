@@ -33,7 +33,7 @@ step() {
 
 finalize() {
   printf 'finalize_manifest\tPASS\t%s\n' "$(date -u +%s)" >> "$STATUS"
-  if ! python3 review/package_results.py --root "$ROOT" --result-dir "$OUT" --profile "$MODE"; then
+  if ! python3 experiments/package_results.py --root "$ROOT" --result-dir "$OUT" --profile "$MODE"; then
     sed -i '$d' "$STATUS"
     printf 'finalize_manifest\tFAIL\t%s\n' "$(date -u +%s)" >> "$STATUS"
     exit 1
@@ -42,7 +42,7 @@ finalize() {
 }
 
 step host_repository_check bash scripts/check_repository.sh
-step reference_window_check python3 review/window_sensitivity.py \
+step reference_window_check python3 experiments/window_sensitivity.py \
   --watcher-summary results/reference/summaries/watcher_extension/watcher_pipeline_summary.csv \
   --output-dir "$OUT/reference_window_only"
 if [[ "$MODE" == check ]]; then
@@ -80,7 +80,7 @@ if [[ "$MODE" == focused ]]; then
   mkdir -p "$OUT/fresh_watcher"
   cp "results/runs/${BASE_RUN_ID}_v3_watcher/watcher_pipeline_summary.csv" "$OUT/fresh_watcher/"
   cp "results/runs/${BASE_RUN_ID}_v3_watcher/watcher_pipeline_metadata.json" "$OUT/fresh_watcher/" 2>/dev/null || true
-  step derive_window python3 review/window_sensitivity.py \
+  step derive_window python3 experiments/window_sensitivity.py \
     --watcher-summary "$OUT/fresh_watcher/watcher_pipeline_summary.csv" \
     --primary-update-bytes "$((SELECTED_UPDATE_DIM * 4))" \
     --output-dir "$OUT/window_model"
@@ -136,22 +136,22 @@ step onchain_conformance make benchmark \
   SCENARIOS='adversarial_moot_guard,review_quota_dedupe,concurrent_moot,bad_admission,correction_laundering' \
   CHALLENGE_BLOCKS=30 RESPONSE_BLOCKS=120 RETRY_BUDGET=2 \
   TAG=v3_conformance RESULT_DIR="$OUT/conformance"
-step trust_boundary docker_python review/trust_boundary_probe.py \
+step trust_boundary docker_python experiments/trust_boundary_probe.py \
   --output "$OUT/trust_boundary.json" --validators 4
-step matched_policies_sized docker_python review/paired_policies.py \
+step matched_policies_sized docker_python experiments/paired_policies.py \
   --validators 4 --clients "$NCLIENTS" --workloads "$WORKLOADS" \
   --rounds "$REPS" --warmup 1 --challenge-blocks "$SIZED_WINDOW" \
   --response-blocks "$WINDOW_RESPONSE" --retry-budget 2 --update-dim "$UPDATE_DIM" \
   --window-label sized --tag="${BASE_RUN_ID}_v3_sized" \
   --output-dir "$OUT/paired_policies/sized"
 # Deliberate one-block diagnostic. Failures must be retained, not dismissed.
-step matched_policies_short docker_python review/paired_policies.py \
+step matched_policies_short docker_python experiments/paired_policies.py \
   --validators 4 --clients "$NCLIENTS" --workloads 'clean,bad_admission' \
   --rounds "$SHORT_REPS" --warmup 0 --challenge-blocks 1 \
   --response-blocks "$WINDOW_RESPONSE" --retry-budget 2 --update-dim "$UPDATE_DIM" \
   --window-label short --tag="${BASE_RUN_ID}_v3_short" --allow-failures \
   --output-dir "$OUT/paired_policies/short"
-step replace_existing_cost_latency python3 review/consolidate_focused_v3.py \
+step replace_existing_cost_latency python3 experiments/consolidate_focused_v3.py \
   --inputs "$OUT/paired_policies/sized/paired_policies_raw.csv" \
   "$OUT/paired_policies/short/paired_policies_raw.csv" \
   --output-dir "$OUT/paper_replacements"
@@ -159,7 +159,7 @@ step down_protocol make down
 
 # The 5-Mgas network is a deliberately tighter capacity bound, not a new WAN.
 step start_chain_capacity_5m start_chain 5000000
-step honest_challenge_under_load docker_python review/late_challenge_flood.py \
+step honest_challenge_under_load docker_python experiments/late_challenge_flood.py \
   --validators 4 --rounds "$FLOOD_REPS" --flood-counts "$FLOOD_COUNTS" \
   --quotas '0,1' --waves 3 --attacker-identities 4 \
   --challenge-blocks 40 --response-blocks 120 \

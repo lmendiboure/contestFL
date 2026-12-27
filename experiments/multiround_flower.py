@@ -27,8 +27,8 @@ from web3.middleware import ExtraDataToPOAMiddleware
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from bench.run_scenarios import load_contracts, private_key
-from review.flower_policy_replay import prepare_data
-from review.paired_policies import compare_policy
+from experiments.flower_policy_replay import prepare_data
+from experiments.paired_policies import compare_policy
 from ml.multiround_state import model_digest, read_model, schedule, metrics_summary
 
 FIELDS = (

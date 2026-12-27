@@ -29,7 +29,7 @@ step() {
 }
 
 step host_static bash scripts/check_repository.sh
-step window_reference_preflight python3 review/window_sensitivity.py \
+step window_reference_preflight python3 experiments/window_sensitivity.py \
   --watcher-summary results/reference/summaries/watcher_extension/watcher_pipeline_summary.csv \
   --output-dir "$REVIEW_DIR/reference_window_model"
 if [[ "$MODE" == "check" ]]; then
@@ -56,7 +56,7 @@ if [[ "$MODE" == "full" ]]; then
     WATCHER_ROUNDS="${WATCHER_ROUNDS:-30}" WATCHER_WARMUP=2 \
     WATCHER_CACHE_MODES=warm,fadvise WATCHER_RETAIN_DATASETS=0 \
     bash scripts/reference/watcher.sh
-  step window_fresh python3 review/window_sensitivity.py \
+  step window_fresh python3 experiments/window_sensitivity.py \
     --watcher-summary "results/runs/${BASE_RUN_ID}_review_watcher/watcher_pipeline_summary.csv" \
     --output-dir "$REVIEW_DIR/window_model"
 else
@@ -110,14 +110,14 @@ step onchain_conformance make benchmark \
   RESPONSE_BLOCKS="$RESPONSE_BLOCKS" RETRY_BUDGET=2 \
   SCENARIOS='adversarial_moot_guard,review_quota_dedupe,concurrent_moot,bad_admission,correction_laundering' \
   TAG=review_conformance RESULT_DIR="$REVIEW_DIR/conformance"
-step trusted_resolver_boundary docker_python review/trust_boundary_probe.py \
+step trusted_resolver_boundary docker_python experiments/trust_boundary_probe.py \
   --output "$REVIEW_DIR/trust_boundary.json" --validators 4
-step paired_policies docker_python review/paired_policies.py \
+step paired_policies docker_python experiments/paired_policies.py \
   --validators 4 --clients "$CLIENTS" --rounds "$ROUNDS" --warmup 1 \
   --challenge-blocks "$CHALLENGE_WINDOW" --response-blocks "$RESPONSE_BLOCKS" \
   --retry-budget 2 --update-dim "$UPDATE_DIM" \
   --output-dir "$REVIEW_DIR/paired_policies"
-step paired_analysis python3 review/analyze_policies.py \
+step paired_analysis python3 experiments/analyze_policies.py \
   --input "$REVIEW_DIR/paired_policies/paired_policies_raw.csv" \
   --output-dir "$REVIEW_DIR/paired_policies"
 step down_30m make down
@@ -133,7 +133,7 @@ else
   FLOOD_ROUNDS="${REVIEW_FLOOD_ROUNDS:-10}"
   FLOOD_WAVES=3
 fi
-step late_challenge_flood docker_python review/late_challenge_flood.py \
+step late_challenge_flood docker_python experiments/late_challenge_flood.py \
   --validators 4 --rounds "$FLOOD_ROUNDS" \
   --flood-counts "$FLOOD_COUNTS" --quotas '0,1' \
   --waves "$FLOOD_WAVES" --attacker-identities 4 \
@@ -158,7 +158,7 @@ fi
 # Write the final PASS status before calculating checksums; otherwise the
 # manifest would hash a status file that changes after archive creation.
 printf 'finalize_manifest\tPASS\t%s\n' "$(date -u +%s)" >> "$STATUS_FILE"
-if ! python3 review/package_results.py --root "$ROOT" \
+if ! python3 experiments/package_results.py --root "$ROOT" \
       --result-dir "$REVIEW_DIR" --profile "$MODE"; then
   sed -i '$d' "$STATUS_FILE"
   printf 'finalize_manifest\tFAIL\t%s\n' "$(date -u +%s)" >> "$STATUS_FILE"

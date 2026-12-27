@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from review import analyze_causal_chain as stats
+from experiments import analyze_causal_chain as stats
 
 
 class CausalChainAnalysisTests(unittest.TestCase):
@@ -60,7 +60,7 @@ class CausalChainAnalysisTests(unittest.TestCase):
                          stats.bootstrap_median_ci([2, 5, 6], 20))
 
     def test_plan_is_three_successive_correlations(self):
-        from review.causal_chain_plan import chain_plan
+        from experiments.causal_chain_plan import chain_plan
         plan = chain_plan()
         self.assertEqual([step.kind for step in plan], ['ADMIT', 'INCLUDE', 'AGGREGATE'])
         self.assertEqual([step.prior_epoch for step in plan], [0, 1, 2])
@@ -68,7 +68,7 @@ class CausalChainAnalysisTests(unittest.TestCase):
                          [(1, 2), (2, 3)])
 
     def test_generated_candidates_activate_inclusion_then_correct_aggregate(self):
-        from review.causal_chain_plan import candidate, verify_plan
+        from experiments.causal_chain_plan import candidate, verify_plan
         from bench.smt import SparseMerkleMap
         import hashlib
 
@@ -118,7 +118,7 @@ class CausalChainAnalysisTests(unittest.TestCase):
             from bench.run_scenarios import RoundData
         except ImportError as exc:
             self.skipTest(f"Real RoundData requires Web3 dependencies: {exc}")
-        from review.causal_chain_plan import candidate, verify_plan
+        from experiments.causal_chain_plan import candidate, verify_plan
         data = RoundData.generate(10, 1024, 20261111, 32)
         verify_plan(data)
         initial = [3] * 10
@@ -127,7 +127,7 @@ class CausalChainAnalysisTests(unittest.TestCase):
                             data.roots(candidate(initial, 1, data)[0]))
 
     def test_plan_requires_retry_budget_at_least_three(self):
-        s = Path(__file__).resolve().parents[1].joinpath('review/causal_chain.py').read_text()
+        s = Path(__file__).resolve().parents[1].joinpath('experiments/causal_chain.py').read_text()
         self.assertIn('args.retry_budget < 3', s)
         self.assertIn('stage < 2', s)
 

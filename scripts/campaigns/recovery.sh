@@ -39,7 +39,7 @@ finish() {
  local rc=$?
  trap - EXIT
  mark "EXIT $rc"
- python3 review/collect_recovery.py "$BASE_RUN_ID" || { echo "Collection failed"; exit 1; }
+ python3 experiments/collect_recovery.py "$BASE_RUN_ID" || { echo "Collection failed"; exit 1; }
  exit "$rc"
 }
 trap finish EXIT
@@ -60,12 +60,12 @@ paired() (
    depth="${spec#*:}"
    mark "recovery $n faults=$depth"
    dest="$out/n$n/faults_$depth"
-   tool review/causal_chain.py "${common[@]}" --clients "$n" --faults "$depth" --designs contestfl,abort_restart,cached_restart --tag "${BASE_RUN_ID}_n${n}_d${depth}" --output-dir "$dest"
-   python3 review/analyze_causal_chain.py --input "$dest/causal_chain_raw.csv" --output-dir "$dest/analysis"
+   tool experiments/causal_chain.py "${common[@]}" --clients "$n" --faults "$depth" --designs contestfl,abort_restart,cached_restart --tag "${BASE_RUN_ID}_n${n}_d${depth}" --output-dir "$dest"
+   python3 experiments/analyze_causal_chain.py --input "$dest/causal_chain_raw.csv" --output-dir "$dest/analysis"
  done
  mark eager
- tool review/paired_policies.py "${common[@]}" --clients 100 --designs contestfl,eager_full --tag "${BASE_RUN_ID}_eager" --output-dir "$out/eager"
- python3 review/analyze_policies.py --input "$out/eager/paired_policies_raw.csv" --output-dir "$out/eager/analysis"
+ tool experiments/paired_policies.py "${common[@]}" --clients 100 --designs contestfl,eager_full --tag "${BASE_RUN_ID}_eager" --output-dir "$out/eager"
+ python3 experiments/analyze_policies.py --input "$out/eager/paired_policies_raw.csv" --output-dir "$out/eager/analysis"
 )
 run_group() {
  case "$1" in
@@ -74,7 +74,7 @@ run_group() {
   flower) bash scripts/campaigns/flower.sh "$mode" ;;
   wan)
     NETWORK_ROUNDS="$net" RUN_ID="${BASE_RUN_ID}_wan" bash scripts/reference/validator_delay.sh
-    python3 review/check_wan_matrix.py "results/runs/${BASE_RUN_ID}_wan" "$net" ;;
+    python3 experiments/check_wan_matrix.py "results/runs/${BASE_RUN_ID}_wan" "$net" ;;
   stress|scale)
     CONTESTFL_PROFILE="$1" NETWORK_ROUNDS="$net" RUN_ID="${BASE_RUN_ID}_$1" bash scripts/reference/validator_delay.sh ;;
  esac

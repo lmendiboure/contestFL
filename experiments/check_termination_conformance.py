@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 CONTRACT=ROOT/'contracts/ContestFLExperiment.sol'
-LEGACY=ROOT/'review/fixtures/ContestFLExperiment_v4_pre_liveness.sol'
+LEGACY=ROOT/'experiments/fixtures/ContestFLExperiment_v4_pre_liveness.sol'
 
 
 def function_source(source: str, name: str) -> str:

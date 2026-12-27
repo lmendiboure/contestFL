@@ -39,7 +39,7 @@ class FinalAnalysisTests(unittest.TestCase):
             w=csv.DictWriter(f,fieldnames=list(self.rows[0]));w.writeheader();w.writerows(self.rows)
 
     def run_analyzer(self):
-        return subprocess.run([sys.executable,str(ROOT/'review/analyze_final_assurance.py'),
+        return subprocess.run([sys.executable,str(ROOT/'experiments/analyze_final_assurance.py'),
                                '--result-dir',str(self.out)],capture_output=True,text=True)
 
     def test_paired_descriptive_report(self):
@@ -69,7 +69,7 @@ class FinalAnalysisTests(unittest.TestCase):
 
 class HarnessStaticTests(unittest.TestCase):
     def test_independent_audit_reads_onchain_publication(self):
-        code=(ROOT/'review/cascade_runtime.py').read_text()
+        code=(ROOT/'experiments/cascade_runtime.py').read_text()
         self.assertIn('StatePublished().process_receipt',code)
         self.assertIn('published_checkpoint!=checkpoint',code)
 

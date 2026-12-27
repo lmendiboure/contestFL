@@ -12,7 +12,7 @@ fi
 OUT="${1%/}"
 case "$OUT" in review_outputs/*_v4_extended_run) ;; *) echo 'Unexpected result directory' >&2; exit 2 ;; esac
 STATUS="$OUT/STAGE_STATUS.tsv"
-python3 -m review.netem_resume_state "$OUT" --flower-reps "${EXT_FLOWER_REPS:-3}"
+python3 -m experiments.netem_resume_state "$OUT" --flower-reps "${EXT_FLOWER_REPS:-3}"
 
 source scripts/common.sh
 ensure_env_file "$ROOT"
@@ -70,12 +70,12 @@ step netem_preflight make netem-preflight VALIDATORS=4
 NETEM_ACTIVE=1
 step netem_apply bash tools/netem.sh apply 4 "${EXT_NETEM_RTT_MS:-100}" 0
 step netem_probe bash tools/netem.sh probe 4 "${EXT_NETEM_RTT_MS:-100}" "$OUT/netem/network_probe.csv"
-step netem_causal_100 docker_tools python review/causal_chain.py \
+step netem_causal_100 docker_tools python experiments/causal_chain.py \
   --validators 4 --clients 100 --rounds "${EXT_NETEM_REPS:-4}" --warmup 1 \
   --challenge-blocks "${EXT_WINDOW_BLOCKS:-11}" --response-blocks 120 --retry-budget 3 \
   --update-dim 4096 --tag "${OUT##*/}_netem_resumed_${EXT_NETEM_RTT_MS:-100}" \
   --output-dir "$OUT/netem/causal_chain"
-step netem_analyze python3 review/analyze_causal_chain.py \
+step netem_analyze python3 experiments/analyze_causal_chain.py \
   --input "$OUT/netem/causal_chain/causal_chain_raw.csv" --output-dir "$OUT/netem/analysis"
 step netem_clear bash tools/netem.sh clear 4
 NETEM_ACTIVE=0
@@ -99,10 +99,10 @@ fi
 if [[ -n "$V3_SOURCE" ]]; then
   V3_CSV="$V3_SOURCE/paired_policies/sized/paired_policies_raw.csv"
   if [[ ! -f "$V3_CSV" ]]; then echo "Missing v3 source: $V3_CSV" >&2; exit 2; fi
-  step v3_fault_rate_sensitivity python3 review/fault_mix_from_v3.py \
+  step v3_fault_rate_sensitivity python3 experiments/fault_mix_from_v3.py \
     --source "$V3_CSV" --output-dir "$OUT/fault_mix_derived"
 fi
-step consolidate_extended_v4 python3 -m review.consolidate_v4_extended --run-dir "$OUT"
+step consolidate_extended_v4 python3 -m experiments.consolidate_v4_extended --run-dir "$OUT"
 step shutdown_chain make down
 python3 - "$OUT" <<'PY'
 import json,sys
@@ -117,7 +117,7 @@ out=Path(sys.argv[1])
     'attempts':'original and resumed attempt rows retained in STAGE_STATUS.tsv'},indent=2)+'\n')
 PY
 printf 'finalize_manifest\tPASS\t%s\n' "$(date -u +%s)" >> "$STATUS"
-if ! python3 review/package_results.py --root "$ROOT" --result-dir "$OUT" --profile extended >"$OUT/logs/finalize_manifest.log" 2>&1; then
+if ! python3 experiments/package_results.py --root "$ROOT" --result-dir "$OUT" --profile extended >"$OUT/logs/finalize_manifest.log" 2>&1; then
   sed -i '$d' "$STATUS"
   printf 'finalize_manifest\tFAIL\t%s\n' "$(date -u +%s)" >> "$STATUS"
   cat "$OUT/logs/finalize_manifest.log" >&2

@@ -38,8 +38,8 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from bench.run_scenarios import Context, RoundData, load_contracts, private_key
-from review.causal_chain_plan import candidate, chain_plan, verify_plan
-from review.cached_restart import reopen
+from experiments.causal_chain_plan import candidate, chain_plan, verify_plan
+from experiments.cached_restart import reopen
 
 POLICIES = ("contestfl", "abort_restart", "aggregate_reaudit")
 WORKLOAD = "reject_admit_include_aggregate_chain"
@@ -266,7 +266,7 @@ def main() -> int:
     addresses = json.loads((ROOT / "network/secrets/addresses.json").read_text())
     keys = {name: private_key(name) for name in addresses}
     if "cached_restart" in policies:
-        from review.cached_restart import deploy
+        from experiments.cached_restart import deploy
         cached = deploy(w3, keys, args.output_dir)
     measurements: list[dict[str, Any]] = []
     transactions: list[dict[str, Any]] = []

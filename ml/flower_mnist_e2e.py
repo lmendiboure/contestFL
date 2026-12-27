@@ -501,7 +501,7 @@ def main() -> None:
         cursor += count
 
     # Candidate next model: do not adopt as a finalized checkpoint until
-    # review/multiround_flower.py verifies the on-chain finalization receipt.
+    # experiments/multiround_flower.py verifies the on-chain finalization receipt.
     from ml.multiround_state import write_model, model_digest
     next_model_path = output / "CANDIDATE_NEXT_MODEL.npz"
     write_model(next_model_path, next_arrays)

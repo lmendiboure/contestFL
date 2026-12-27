@@ -50,7 +50,7 @@ def build_manifest(root: Path, output: Path, profile: str) -> dict:
             files.append({"file": str(f.relative_to(root)), "bytes": f.stat().st_size,
                           "sha256": sha(f)})
     source_files = []
-    for folder in ("review", "bench", "contracts", "formal", "tests", "scripts", "tools"):
+    for folder in ("experiments", "bench", "contracts", "formal", "tests", "scripts", "tools"):
         for f in sorted((root / folder).rglob("*")):
             if f.is_file() and f.suffix in (".py", ".sol", ".sh"):
                 source_files.append({"file": str(f.relative_to(root)), "sha256": sha(f)})

@@ -10,8 +10,8 @@ ContestFL separates **off-chain evidence verification and model computation** fr
 | Comparison contracts | Controlled design points for logging-only, eager verification, single-shot optimism, and root-only authenticated state | `contracts/` |
 | Evidence adapters | Validate the selected off-chain evidence and supply the corresponding decision/certificate material to the experiment | `bench/adapters.py` |
 | Besu/QBFT harness | Starts the isolated blockchain, deploys contracts, and runs workloads | `Makefile`, `tools/`, `bench/` |
-| Causal and adversarial experiments | Analyze dependent corrections, deadlines, cascade baselines, and challenge floods | `review/` |
-| Flower integration | Produces and consumes training checkpoints across successive rounds | `ml/`, `review/multiround_flower.py` |
+| Causal and adversarial experiments | Analyze dependent corrections, deadlines, cascade baselines, and challenge floods | `experiments/` |
+| Flower integration | Produces and consumes training checkpoints across successive rounds | `ml/`, `experiments/multiround_flower.py` |
 | Formal checks | TLA+ model checking and bounded property-specific analyses | `formal/` |
 
 ## Decision dependencies and recovery

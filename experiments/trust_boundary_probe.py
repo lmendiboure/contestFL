@@ -18,7 +18,7 @@ import time
 from pathlib import Path
 
 from web3 import Web3
-# Direct invocation (`python review/trust_boundary_probe.py`) must resolve the repository packages.
+# Direct invocation (`python experiments/trust_boundary_probe.py`) must resolve the repository packages.
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))

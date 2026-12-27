@@ -14,7 +14,7 @@ import statistics as st
 from collections import defaultdict
 from pathlib import Path
 
-from review.analyze_causal_chain import bootstrap_median_ci, read_rows, summarize
+from experiments.analyze_causal_chain import bootstrap_median_ci, read_rows, summarize
 
 
 def read_csv(path: Path) -> list[dict]:

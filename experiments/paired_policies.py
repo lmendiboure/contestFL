@@ -25,7 +25,7 @@ from typing import Any
 from web3 import Web3
 
 
-# Direct invocation (`python review/paired_policies.py`) must resolve the repository packages.
+# Direct invocation (`python experiments/paired_policies.py`) must resolve the repository packages.
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))

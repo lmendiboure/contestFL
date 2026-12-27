@@ -28,7 +28,7 @@ step() {
   fi
 }
 step review_v4_unit_tests python3 -m unittest discover -s tests -p test_causal_chain_v4.py -v
-step review_v4_static bash -c 'bash -n scripts/historical/causal_v4.sh && python3 -m py_compile review/causal_chain.py review/analyze_causal_chain.py review/deactivation_probe_v4.py'
+step review_v4_static bash -c 'bash -n scripts/historical/causal_v4.sh && python3 -m py_compile experiments/causal_chain.py experiments/analyze_causal_chain.py experiments/deactivation_probe_v4.py'
 if [[ "$MODE" == check ]]; then
   echo 'Static checks passed, no new blockchain observations.'
   exit 0
@@ -71,13 +71,13 @@ if [[ ! "$WARMUP" =~ ^[0-9]+$ ]]; then echo 'WARMUP must be a nonnegative intege
 if (( CLIENTS < 2 )); then echo 'CLIENTS must be >=2' >&2; exit 2; fi
 # 3 on-chain corrections require 3 non-renewable publication retries.
 step causal_chain_onchain docker compose --profile tools -f network/docker-compose.generated.yml run --rm tools \
-  python review/causal_chain.py --validators 4 --clients "$CLIENTS" \
+  python experiments/causal_chain.py --validators 4 --clients "$CLIENTS" \
   --rounds "$REPS" --warmup "$WARMUP" --challenge-blocks "$WINDOW" \
   --response-blocks "$RESPONSE" --retry-budget 3 --update-dim "$DIM" \
   --tag "${BASE_RUN_ID}_v4_chain" --output-dir "$OUT/causal_chain"
 step admit_to_reject_probe docker compose --profile tools -f network/docker-compose.generated.yml run --rm tools \
-  python review/deactivation_probe_v4.py --challenge-blocks "$WINDOW" --output "$OUT/conformance/admit_to_reject.json"
-step causal_chain_analysis python3 review/analyze_causal_chain.py \
+  python experiments/deactivation_probe_v4.py --challenge-blocks "$WINDOW" --output "$OUT/conformance/admit_to_reject.json"
+step causal_chain_analysis python3 experiments/analyze_causal_chain.py \
   --input "$OUT/causal_chain/causal_chain_raw.csv" \
   --output-dir "$OUT/analysis"
 step down_chain make down
@@ -85,7 +85,7 @@ step down_chain make down
 # step() here would modify STAGE_STATUS.tsv after packaging and invalidate its
 # checksum; this is an explicitly integrity-safe finalization.
 printf 'finalize_manifest\tPASS\t%s\n' "$(date -u +%s)" >> "$STATUS"
-if ! python3 review/package_results.py --root "$ROOT" --result-dir "$OUT" --profile causal \
+if ! python3 experiments/package_results.py --root "$ROOT" --result-dir "$OUT" --profile causal \
   >"$OUT/logs/finalize_manifest.log" 2>&1; then
   sed -i '$d' "$STATUS"
   printf 'finalize_manifest\tFAIL\t%s\n' "$(date -u +%s)" >> "$STATUS"

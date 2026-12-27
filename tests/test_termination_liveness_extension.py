@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 SOL=ROOT/'contracts/ContestFLExperiment.sol'
-LEGACY=ROOT/'review/fixtures/ContestFLExperiment_v4_pre_liveness.sol'
+LEGACY=ROOT/'experiments/fixtures/ContestFLExperiment_v4_pre_liveness.sol'
 BASELINE_SHA='9b0e7adc7639627be32ea94b61098be3d64b754a1007d7612a5e81bedb526a3a'
 
 

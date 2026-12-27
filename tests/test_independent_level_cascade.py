@@ -6,7 +6,7 @@ import numpy as np
 ROOT=Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path: sys.path.insert(0,str(ROOT))
 from bench.smt import SparseMerkleMap
-from review.independent_level_cascade import LevelCascadeAuditor, sha256
+from experiments.independent_level_cascade import LevelCascadeAuditor, sha256
 
 class TestIndependentCascade(unittest.TestCase):
     def setUp(self):

@@ -68,20 +68,11 @@ class ExperimentCLI(unittest.TestCase):
                                                      if k not in ("PROFILE", "MAKEFLAGS", "MAKEOVERRIDES")})
                 self.assertEqual(shlex.split(output), self.plan(name, profile))
 
-    def test_compatibility_entry_points(self):
-        wrappers = sorted(ROOT.glob("run_*.sh")) + sorted((ROOT / "review").glob("*.sh"))
-        destinations = set()
-        with tempfile.TemporaryDirectory() as tmp:
-            child = Path(tmp) / "bash"
-            child.write_text('#!/bin/sh\nprintf "%s\\n" "$@"\nexit 31\n')
-            child.chmod(0o755)
-            for wrapper in wrappers:
-                result = subprocess.run(["/bin/bash", wrapper, "smoke", "a b"], cwd=tmp,
-                                        capture_output=True, text=True, timeout=5,
-                                        env=dict(os.environ, PATH=tmp + ":" + os.environ["PATH"]))
-                self.assertEqual(result.returncode, 31, wrapper)
-                path, *args = result.stdout.splitlines()
-                self.assertEqual(args, ["smoke", "a b"])
-                self.assertTrue(Path(path).is_file(), path)
-                destinations.add(Path(path).resolve())
-        self.assertEqual(destinations, set((ROOT / "scripts").glob("*/*.sh")))
+    def test_launchers_reference_installed_paths(self):
+        import re
+        self.assertFalse(list(ROOT.glob("run_*.sh")))
+        for script in [ROOT / "Makefile", *(ROOT / "scripts").rglob("*.sh")]:
+            source = script.read_text()
+            for path in re.findall(r"\b(?:scripts|experiments|formal|tools)/[\w./-]+\.(?:sh|py)\b", source):
+                self.assertTrue((ROOT / path).is_file(), (script, path))
+            self.assertNotRegex(source, r"\breview[./]")

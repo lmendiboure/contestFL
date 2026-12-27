@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 
 from ml.multiround_state import model_digest, read_model, schedule, write_model, metrics_summary
-from review.analyze_flower_multiround import summarize
+from experiments.analyze_flower_multiround import summarize
 
 
 class ModelHandoff(unittest.TestCase):
@@ -44,7 +44,7 @@ class ModelHandoff(unittest.TestCase):
 
 class ReviewerRequirements(unittest.TestCase):
     def test_no_shared_one_round_artefacts(self):
-        source=Path(__file__).resolve().parents[1]/'review/multiround_flower.py'
+        source=Path(__file__).resolve().parents[1]/'experiments/multiround_flower.py'
         content=source.read_text()
         self.assertIn('"--initial-params"',content)
         self.assertIn('if row["error"] or not row["correct_checkpoint_finalized"]:',content)

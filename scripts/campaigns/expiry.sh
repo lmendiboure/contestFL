@@ -7,7 +7,7 @@ cd "$ROOT"
 MODE="${1:-check}"
 case "$MODE" in check|smoke) ;; *) echo 'Usage: ./scripts/campaigns/expiry.sh check|smoke' >&2; exit 2;; esac
 python3 -m unittest discover -s tests -p 'test_termination_liveness_extension.py' -v
-python3 -m py_compile review/termination_liveness_probe.py
+python3 -m py_compile experiments/termination_liveness_probe.py
 bash -n scripts/campaigns/expiry.sh
 if [[ "$MODE" == check ]]; then echo 'LOCAL CHECK PASS (no EVM execution)'; exit 0; fi
 for bin in docker make python3; do command -v "$bin" >/dev/null || { echo "missing: $bin" >&2; exit 2; }; done
@@ -43,7 +43,7 @@ step up make up
 step status make status VALIDATORS=4
 step deploy make deploy
 step probe docker compose --profile tools -f network/docker-compose.generated.yml run --rm tools \
-  python review/termination_liveness_probe.py --output "$OUT/liveness_probe.json"
+  python experiments/termination_liveness_probe.py --output "$OUT/liveness_probe.json"
 step down make down
 trap - EXIT
 printf 'finalize\tPASS\n' >> "$STATUS"

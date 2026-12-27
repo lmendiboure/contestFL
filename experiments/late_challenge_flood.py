@@ -26,14 +26,14 @@ from eth_account import Account
 from web3 import Web3
 from web3.middleware import ExtraDataToPOAMiddleware
 
-# Direct invocation (`python review/late_challenge_flood.py`) must resolve the repository packages.
+# Direct invocation (`python experiments/late_challenge_flood.py`) must resolve the repository packages.
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from bench.run_scenarios import Context, KIND, RoundData, load_contracts, private_key, sha256
-from review.block_bounds import sampled_challenge_blocks
-from review.timeout_semantics import classify
+from experiments.block_bounds import sampled_challenge_blocks
+from experiments.timeout_semantics import classify
 
 
 def sign_call(w3: Web3, call: Any, key: str, nonce: int, gas: int = 400000) -> Any:

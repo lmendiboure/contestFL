@@ -26,7 +26,7 @@ from tools.deploy import private_key, send  # noqa: E402
 
 PHASE_FINALIZED, PHASE_ABORTED, PHASE_RESOLVING = 5, 6, 3
 OUTCOME_REVISED = 2
-BASELINE_PATH = ROOT / 'review/fixtures/ContestFLExperiment_v4_pre_liveness.sol'
+BASELINE_PATH = ROOT / 'experiments/fixtures/ContestFLExperiment_v4_pre_liveness.sol'
 BASELINE_SHA256 = '9b0e7adc7639627be32ea94b61098be3d64b754a1007d7612a5e81bedb526a3a'
 
 

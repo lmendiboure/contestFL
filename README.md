@@ -45,8 +45,8 @@ The smoke profile runs one repetition per paired setting. Inspect `review_output
 | Topic | Location |
 |---|---|
 | Protocol and experimental contract | [`contracts/`](contracts/) · [architecture](docs/architecture.md) |
-| Blockchain workloads, policies, and analysis | [`bench/`](bench/) and [`review/`](review/) |
-| Flower multi-round workloads | [`ml/`](ml/) and [`review/`](review/) |
+| Blockchain workloads, policies, and analysis | [`bench/`](bench/) and [`experiments/`](experiments/) |
+| Flower multi-round workloads | [`ml/`](ml/) and [`experiments/`](experiments/) |
 | Formal model and TLC configurations | [`formal/`](formal/) |
 | Campaign orchestration | [Campaigns](scripts/campaigns/) · [Reference benchmarks](scripts/reference/) · [Historical profiles](scripts/historical/) |
 | Experiment commands | [Experiments](docs/experiments.md) |

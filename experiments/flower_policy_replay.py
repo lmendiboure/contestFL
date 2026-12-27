@@ -24,7 +24,7 @@ from web3.middleware import ExtraDataToPOAMiddleware
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from bench.run_scenarios import RoundData, load_contracts, private_key, sha256
-from review.paired_policies import compare_policy
+from experiments.paired_policies import compare_policy
 from ml.canonical_artifact import parse_artifact
 
 

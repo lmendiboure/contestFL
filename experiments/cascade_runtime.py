@@ -23,7 +23,7 @@ from web3 import Web3
 ROOT=Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
 from bench.run_scenarios import Context, RoundData, load_contracts, private_key
-from review.independent_level_cascade import LevelCascadeAuditor
+from experiments.independent_level_cascade import LevelCascadeAuditor
 
 BAD_CP_DOMAIN=b'ContestFL:chain:wrong-aggregate:v4'
 WORKLOAD='reject_admit_include_aggregate_chain'

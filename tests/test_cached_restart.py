@@ -2,8 +2,8 @@ import tempfile,unittest,zipfile
 from types import SimpleNamespace as NS
 from pathlib import Path
 from unittest.mock import Mock
-from review.cached_restart import build_source,reopen
-from review.collect_recovery import collect
+from experiments.cached_restart import build_source,reopen
+from experiments.collect_recovery import collect
 
 class Recovery(unittest.TestCase):
     def test_variant(self):
@@ -44,7 +44,7 @@ class Recovery(unittest.TestCase):
         # Run the actual policy loop with a simulated ledger and no RPC.
         with patch.dict(sys.modules, {'web3': Mock(), 'bench.run_scenarios': Mock()}):
             run_case = runpy.run_path(str(Path(__file__).resolve().parents[1] /
-                                          'review/causal_chain.py'))['run_case']
+                                          'experiments/causal_chain.py'))['run_case']
         data = NS(client_ids=[b'a', b'b'], checkpoint=bytes,
                   trees=lambda states: [NS(root=r) for r in range(3)])
         args = NS(faults=1, clients=2, challenge_blocks=11, response_blocks=120,

@@ -16,7 +16,7 @@ ROOT=Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0,str(ROOT))
 from bench.run_scenarios import RoundData, load_contracts, private_key
-from review.causal_chain import context
+from experiments.causal_chain import context
 
 
 def main():

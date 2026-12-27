@@ -3,8 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from review.analyze_policies import bootstrap_ci, summarize
-from review.window_sensitivity import choose_rows, compute_window
+from experiments.analyze_policies import bootstrap_ci, summarize
+from experiments.window_sensitivity import choose_rows, compute_window
 
 ROOT = Path(__file__).resolve().parents[1]
 

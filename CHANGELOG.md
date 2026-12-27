@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Move Python workloads to experiments and retire the old shell entry points. See the [migration table](docs/migration.md) for updated commands.
+
 - Add Make targets for evidence checks, command previews and ten experiment profiles.
 - Group launchers under scripts/campaigns, scripts/reference and scripts/historical. Preserve the measured data, contracts, seeds and original output conventions.
 - Run shell dependencies through Bash even on filesystems without executable mode bits.

@@ -11,7 +11,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from review.package_results import build_manifest
+from experiments.package_results import build_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class FlowerPrintingTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        code = (ROOT / 'review/flower_policy_replay.py').read_text()
+        code = (ROOT / 'experiments/flower_policy_replay.py').read_text()
         tree = ast.parse(code)
         func = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == 'first_error_line')
         module = ast.fix_missing_locations(ast.Module(body=[func], type_ignores=[]))

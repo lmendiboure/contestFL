@@ -21,10 +21,10 @@ from web3 import Web3
 ROOT=Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
 from bench.run_scenarios import RoundData, load_contracts, private_key
-from review.causal_chain import run_case as run_contestfl
-from review.causal_chain_plan import candidate, verify_plan
-from review.cascade_runtime import emitted_candidate, run_cascade, ctx_for
-from review.independent_level_cascade import LevelCascadeAuditor
+from experiments.causal_chain import run_case as run_contestfl
+from experiments.causal_chain_plan import candidate, verify_plan
+from experiments.cascade_runtime import emitted_candidate, run_cascade, ctx_for
+from experiments.independent_level_cascade import LevelCascadeAuditor
 
 
 def write_csv(path, rows):

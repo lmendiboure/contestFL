@@ -13,8 +13,8 @@ step_check() {
  python3 -m unittest discover -s tests -p 'test_termination_liveness_extension.py' -v
  python3 -m unittest discover -s tests -p 'test_termination_conformance.py' -v
  python3 -m unittest discover -s tests -p 'test_final_assurance.py' -v
- python3 -m py_compile review/independent_level_cascade.py review/cascade_runtime.py \
-  review/compare_cascade_onchain.py review/analyze_final_assurance.py review/termination_liveness_probe.py
+ python3 -m py_compile experiments/independent_level_cascade.py experiments/cascade_runtime.py \
+  experiments/compare_cascade_onchain.py experiments/analyze_final_assurance.py experiments/termination_liveness_probe.py
  bash -n scripts/campaigns/cascade.sh
 }
 step_check
@@ -60,7 +60,7 @@ start_chain() {
 step start_clean_besu start_chain
 docker_tools() { docker compose --profile tools -f network/docker-compose.generated.yml run --rm tools "$@"; }
 # Validation of old-vs-new bytecode and both missing timeout transitions.
-step liveness_probe docker_tools python review/termination_liveness_probe.py --output "$OUT/liveness/liveness_probe.json"
+step liveness_probe docker_tools python experiments/termination_liveness_probe.py --output "$OUT/liveness/liveness_probe.json"
 if [[ "${CONTESTFL_PROFILE:-reference}" == recovery ]]; then
   if [[ "$MODE" == smoke ]]; then
    CASCADE_SEED=90800101
@@ -80,13 +80,13 @@ fi
 for spec in "${SPECS[@]}"; do
  IFS=_ read -r n r workload <<<"$spec"
  clients="${n#n}";reps="${r#r}"
- step "compare_${spec}" docker_tools python review/compare_cascade_onchain.py \
+ step "compare_${spec}" docker_tools python experiments/compare_cascade_onchain.py \
    --clients "$clients" --rounds "$reps" --warmup 0 --workload "$workload" \
    --update-dim "${FINAL_UPDATE_DIM:-4096}" --seed "$CASCADE_SEED" \
    --challenge-blocks 11 --response-blocks 120 --retry-budget 3 \
    --output-dir "$OUT/cascade/$spec" --tag "${BASE_RUN_ID}_${spec}"
 done
-step analyze python3 review/analyze_final_assurance.py --result-dir "$OUT"
+step analyze python3 experiments/analyze_final_assurance.py --result-dir "$OUT"
 step stop_network make down
 trap - EXIT
 # Final status recorded before checksums to keep manifest stable after creation.
@@ -95,9 +95,9 @@ python3 - "$OUT" <<'PY'
 from pathlib import Path
 import hashlib,json,sys,zipfile
 root=Path(sys.argv[1]); source=Path.cwd()
-source_files=[source/'contracts/ContestFLExperiment.sol',source/'review/independent_level_cascade.py',
-              source/'review/cascade_runtime.py',source/'review/compare_cascade_onchain.py',
-              source/'review/termination_liveness_probe.py']
+source_files=[source/'contracts/ContestFLExperiment.sol',source/'experiments/independent_level_cascade.py',
+              source/'experiments/cascade_runtime.py',source/'experiments/compare_cascade_onchain.py',
+              source/'experiments/termination_liveness_probe.py']
 sha=lambda path:hashlib.sha256(path.read_bytes()).hexdigest()
 files={str(p.relative_to(root)):sha(p) for p in sorted(root.rglob('*')) if p.is_file() and p.name!='MANIFEST.json'}
 manifest={'profile':'final-assurance-v1','complete':True,'files_sha256':files,

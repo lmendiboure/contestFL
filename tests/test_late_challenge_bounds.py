@@ -1,6 +1,6 @@
 """Regression tests for block sampling after an honest transaction receipt."""
 import unittest
-from review.block_bounds import sampled_challenge_blocks
+from experiments.block_bounds import sampled_challenge_blocks
 
 
 class ChallengeBlockWindowTests(unittest.TestCase):

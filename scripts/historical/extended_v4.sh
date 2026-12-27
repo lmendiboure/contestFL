@@ -33,7 +33,7 @@ docker_tools() {
 }
 step local_v4extended_tests python3 -m unittest discover -s tests -p 'test_v4_extended.py' -v
 step local_v4_tests python3 -m unittest discover -s tests -p 'test_causal_chain_v4.py' -v
-step source_syntax bash -c 'bash -n scripts/historical/extended_v4.sh && python3 -m py_compile review/flower_policy_replay.py review/consolidate_v4_extended.py review/late_challenge_flood.py review/causal_chain.py ml/flower_mnist_e2e.py'
+step source_syntax bash -c 'bash -n scripts/historical/extended_v4.sh && python3 -m py_compile experiments/flower_policy_replay.py experiments/consolidate_v4_extended.py experiments/late_challenge_flood.py experiments/causal_chain.py ml/flower_mnist_e2e.py'
 if [[ "$MODE" == check ]]; then echo "CHECK PASSED. No blockchain results produced."; exit 0; fi
 source scripts/common.sh
 ensure_env_file "$ROOT"
@@ -76,11 +76,11 @@ for spec in "${SPECS[@]}"; do
   IFS=_ read -r n d r <<< "$spec"
   clients="${n#n}"; dim="${d#d}"; reps="${r#r}"
   dest="$OUT/scale/$spec"
-  step "causal_${spec}" docker_tools python review/causal_chain.py \
+  step "causal_${spec}" docker_tools python experiments/causal_chain.py \
     --validators 4 --clients "$clients" --rounds "$reps" --warmup 1 \
     --challenge-blocks "${EXT_WINDOW_BLOCKS:-11}" --response-blocks 120 --retry-budget 3 \
     --update-dim "$dim" --tag "${BASE_RUN_ID}_${spec}" --output-dir "$dest"
-  step "analyze_${spec}" python3 review/analyze_causal_chain.py \
+  step "analyze_${spec}" python3 experiments/analyze_causal_chain.py \
     --input "$dest/causal_chain_raw.csv" --output-dir "$OUT/scale_analysis/$spec"
 done
 # A real EVM 256-depth Merkle challenged path; distinct from a complete
@@ -101,7 +101,7 @@ fi
 if [[ "${EXT_TIMEOUTS:-1}" == 1 ]]; then
   if [[ "$MODE" == smoke ]]; then FLOODS=0,8; QUOTAS=0,1; ROUNDS=1
   else FLOODS="${EXT_FLOOD_COUNTS:-0,90,360}"; QUOTAS=0,1; ROUNDS="${EXT_FLOOD_REPS:-4}"; fi
-  step late_challenges_and_timeouts docker_tools python review/late_challenge_flood.py \
+  step late_challenges_and_timeouts docker_tools python experiments/late_challenge_flood.py \
     --validators 4 --flood-counts "$FLOODS" --quotas "$QUOTAS" \
     --rounds "$ROUNDS" --attacker-identities 4 --waves 3 \
     --challenge-blocks 40 --response-blocks "${EXT_RESPONSE_BLOCKS:-12}" \
@@ -130,7 +130,7 @@ if [[ "$MODE" == run && "${EXT_FLOWER:-1}" == 1 ]] || [[ "$MODE" == smoke && "${
       --clients "${EXT_FLOWER_CLIENTS:-4}" --samples-per-client "${EXT_FLOWER_SAMPLES:-128}" \
       --local-epochs 1 --seed "$seed" --data-dir /data --port 8087 \
       --output-dir "$dest"
-    step "flower_policies_${seed}" docker_tools python review/flower_policy_replay.py \
+    step "flower_policies_${seed}" docker_tools python experiments/flower_policy_replay.py \
       --flower-dir "$dest" --window-blocks "${EXT_WINDOW_BLOCKS:-11}" \
       --response-blocks 120 --output "$dest/paired_flower_policies.csv"
   done
@@ -142,12 +142,12 @@ if [[ "$MODE" == run && "${EXT_NETEM:-1}" == 1 ]]; then
   NETEM_ACTIVE=1
   step netem_apply bash tools/netem.sh apply 4 "${EXT_NETEM_RTT_MS:-100}" 0
   step netem_probe bash tools/netem.sh probe 4 "${EXT_NETEM_RTT_MS:-100}" "$OUT/netem/network_probe.csv"
-  step netem_causal_100 docker_tools python review/causal_chain.py \
+  step netem_causal_100 docker_tools python experiments/causal_chain.py \
     --validators 4 --clients 100 --rounds "${EXT_NETEM_REPS:-4}" --warmup 1 \
     --challenge-blocks "${EXT_WINDOW_BLOCKS:-11}" --response-blocks 120 --retry-budget 3 \
     --update-dim 4096 --tag "${BASE_RUN_ID}_netem_${EXT_NETEM_RTT_MS:-100}" \
     --output-dir "$OUT/netem/causal_chain"
-  step netem_analyze python3 review/analyze_causal_chain.py \
+  step netem_analyze python3 experiments/analyze_causal_chain.py \
     --input "$OUT/netem/causal_chain/causal_chain_raw.csv" --output-dir "$OUT/netem/analysis"
   step netem_clear bash tools/netem.sh clear 4
   NETEM_ACTIVE=0
@@ -174,14 +174,14 @@ fi
 if [[ -n "$V3_SOURCE" ]]; then
   V3_CSV="$V3_SOURCE/paired_policies/sized/paired_policies_raw.csv"
   if [[ ! -f "$V3_CSV" ]]; then echo "Missing v3 source: $V3_CSV" >&2; exit 2; fi
-  step v3_fault_rate_sensitivity python3 review/fault_mix_from_v3.py \
+  step v3_fault_rate_sensitivity python3 experiments/fault_mix_from_v3.py \
     --source "$V3_CSV" --output-dir "$OUT/fault_mix_derived"
 fi
-step consolidate_extended_v4 python3 -m review.consolidate_v4_extended --run-dir "$OUT"
+step consolidate_extended_v4 python3 -m experiments.consolidate_v4_extended --run-dir "$OUT"
 step shutdown_chain make down
 # Record the closing status before hashing/archiving (status is checksummed).
 printf 'finalize_manifest\tPASS\t%s\n' "$(date -u +%s)" >> "$STATUS"
-if ! python3 review/package_results.py --root "$ROOT" --result-dir "$OUT" --profile extended >"$OUT/logs/finalize_manifest.log" 2>&1; then
+if ! python3 experiments/package_results.py --root "$ROOT" --result-dir "$OUT" --profile extended >"$OUT/logs/finalize_manifest.log" 2>&1; then
   sed -i '$d' "$STATUS"
   printf 'finalize_manifest\tFAIL\t%s\n' "$(date -u +%s)" >> "$STATUS"
   cat "$OUT/logs/finalize_manifest.log" >&2

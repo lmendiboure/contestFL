@@ -7,8 +7,8 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from review.causal_chain_plan import candidate, chain_plan
-from review.check_wan_matrix import check_extra
+from experiments.causal_chain_plan import candidate, chain_plan
+from experiments.check_wan_matrix import check_extra
 from tools.netem_namespace import apply_delay, probe
 
 
@@ -77,7 +77,7 @@ class Unattended(unittest.TestCase):
         base = Path(__file__).resolve().parents[1]
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
-            for path in ('scripts/campaigns/recovery.sh','review/collect_recovery.py',
+            for path in ('scripts/campaigns/recovery.sh','experiments/collect_recovery.py',
                          'contracts/ContestFLExperiment.sol','.env.example'):
                 (root/path).parent.mkdir(parents=True,exist_ok=True)
                 shutil.copyfile(base/path,root/path)
@@ -87,8 +87,8 @@ class Unattended(unittest.TestCase):
                 fake=root/cmd
                 fake.write_text('#!/bin/bash\nexit 0\n')
                 fake.chmod(0o755)
-            for script in ('review/analyze_causal_chain.py','review/analyze_policies.py',
-                           'review/check_wan_matrix.py'):
+            for script in ('experiments/analyze_causal_chain.py','experiments/analyze_policies.py',
+                           'experiments/check_wan_matrix.py'):
                 (root/script).write_text('pass\n')
             for name in ('cascade','flower'):
                 (root/'scripts/campaigns'/f'{name}.sh').write_text('echo "$1" >> '+name+'.txt\n')

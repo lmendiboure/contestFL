@@ -1,6 +1,6 @@
 import tempfile,unittest,csv
 from pathlib import Path
-from review.check_wan_matrix import check
+from experiments.check_wan_matrix import check
 class Matrix(unittest.TestCase):
     def test_calibration(self):
         for n in (1,10):
